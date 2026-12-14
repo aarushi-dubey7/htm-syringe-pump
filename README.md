@@ -4,6 +4,8 @@ A modular syringe pump and nozzle for tracing vector patterns on a practice boar
 
 [AI Engineering Hub](https://app.notion.com/p/436aeeb338e481a6a799f50d51be410e) (workspace access required) · [Architecture](docs/ARCHITECTURE.md) · [Decision log](docs/DECISIONS.md) · [Parts register](docs/BOM.csv)
 
+[Interactive stroke comparison](cad/layouts/stroke.html) · Download and open locally to move all three plungers.
+
 ![Three proposed layouts for the wrist, remote and bus-servo drives](cad/layouts/comparison.svg)
 
 | Concept | Why consider it | First question to settle |

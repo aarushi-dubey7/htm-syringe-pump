@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1090" viewBox="0 0 1320 1090"><rect width="1320" height="1090" fill="#F4F7F8"/>
+<text x="48" y="48" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">HTM    /    SO-ARM101                                     CONCEPT REVIEW     •     01</text>
+<text x="48" y="102" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="43" font-weight="700">Three ways to move the same plunger</text>
+<text x="48" y="140" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="400">Side elevations  /  mm  /  Pistons advance right. Rotate the tool to point down in use. All sizes are illustrative.</text>
+<rect x="32" y="171" width="1256" height="266" rx="14" fill="white"/>
+<text x="54" y="213" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700">A   /   Direct stepper</text>
+<text x="54" y="246" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">Wrist carries the full mechanism</text>
+<text x="54" y="291" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Short paste path</text>
+<text x="54" y="320" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Check full and empty balance</text>
+<text x="54" y="349" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Watch the carriage for binding</text>
+<text x="54" y="406" fill="#BF521C" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">FALLBACK</text>
+<polygon points="506,379 944,379 944,367 506,367" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="743,367 761,367 761,271 743,271" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="893,367 911,367 911,271 893,271" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="704,325 896,325 896,277 704,277" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<polygon points="896,310 932,310 932,292 896,292" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<polygon points="560,307 728,307 728,295 560,295" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="728,322 740,322 740,280 728,280" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="545,364 560,364 560,286 545,286" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polyline points="560,253 710,253 701,247 710,253 701,259" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="578" y="241" fill="#BF521C" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">50 stroke</text>
+<text x="722" y="256" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Barrel  Ø16 × 64</text>
+<polygon points="410,385 488,385 488,337 410,337" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="488,370 524,370 524,352 488,352" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="524,367 539,367 539,340 524,340" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="524,364 896,364 896,358 524,358" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<text x="410" y="409" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Stepper</text>
+<text x="596" y="409" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Screw axis  −20</text>
+<polygon points="770,391 866,391 866,379 770,379" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<text x="773" y="412" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Wrist</text>
+<polygon points="932,310 977,302.8 977,299.2 932,292" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<text x="980" y="304" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">TCP</text>
+<polyline points="410,286 410,271" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<polyline points="402.5,278.5 417.5,278.5" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="404" y="259" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">X0</text>
+<polyline points="410,217 410,208 977,208 977,217" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="596" y="199" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">X0 to tip  189 mm</text>
+<rect x="32" y="455" width="1256" height="266" rx="14" fill="white"/>
+<text x="54" y="497" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700">B   /   Remote pump</text>
+<text x="54" y="530" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">Bench carries the drive and barrel</text>
+<text x="54" y="575" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Light wrist with a tube clamp</text>
+<text x="54" y="604" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Measure hose pull at the corners</text>
+<text x="54" y="633" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Compare start delay and tail length</text>
+<text x="54" y="690" fill="#BF521C" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">FIRST HOSE TRIAL</text>
+<polygon points="506,663 944,663 944,651 506,651" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="743,651 761,651 761,555 743,555" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="893,651 911,651 911,555 893,555" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="704,609 896,609 896,561 704,561" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<polygon points="896,594 932,594 932,576 896,576" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<polygon points="560,591 728,591 728,579 560,579" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="728,606 740,606 740,564 728,564" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="545,648 560,648 560,570 545,570" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polyline points="560,537 710,537 701,531 710,537 701,543" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="578" y="525" fill="#BF521C" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">50 stroke</text>
+<text x="722" y="540" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Barrel  Ø16 × 64</text>
+<polygon points="410,669 488,669 488,621 410,621" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="488,654 524,654 524,636 488,636" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="524,651 539,651 539,624 524,624" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="524,648 896,648 896,642 524,642" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<text x="410" y="693" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Stepper</text>
+<text x="596" y="693" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Screw axis  −20</text>
+<polyline points="932,585 962,585 986,552 1031,552 1055,585 1085,585" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<polygon points="1061,603 1085,603 1085,567 1061,567" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="1058,633 1106,633 1106,621 1058,621" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="1067,621 1079,621 1079,603 1067,603" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<text x="953" y="531" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Hose • schematic</text>
+<text x="1040" y="663" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Wrist</text>
+<polygon points="1085,594 1130,586.8 1130,583.2 1085,576" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<text x="1133" y="588" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">TCP</text>
+<polyline points="410,570 410,555" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<polyline points="402.5,562.5 417.5,562.5" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="404" y="543" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">X0</text>
+<polyline points="410,501 410,492 1130,492 1130,501" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="596" y="483" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">X0 to tip  240 mm  •  display only</text>
+<rect x="32" y="739" width="1256" height="266" rx="14" fill="white"/>
+<text x="54" y="781" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700">C   /   Bus servo + rack</text>
+<text x="54" y="814" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">Wrist carries a seventh drive</text>
+<text x="54" y="859" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Pinion advances a guided rack</text>
+<text x="54" y="888" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Check available rotation and torque</text>
+<text x="54" y="917" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400">Measure lost travel after reversal</text>
+<text x="54" y="974" fill="#BF521C" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">CONDITIONAL</text>
+<polygon points="506,947 944,947 944,935 506,935" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="743,935 761,935 761,839 743,839" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="893,935 911,935 911,839 893,839" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<polygon points="704,893 896,893 896,845 704,845" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<polygon points="896,878 932,878 932,860 896,860" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<polygon points="560,875 728,875 728,863 560,863" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="728,890 740,890 740,848 728,848" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="545,932 560,932 560,854 545,854" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polyline points="560,821 710,821 701,815 710,821 701,827" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="578" y="809" fill="#BF521C" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">50 stroke</text>
+<text x="722" y="824" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Barrel  Ø16 × 64</text>
+<polygon points="434,962 530,962 530,893 434,893" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="524.0,917.0 523.7946766729715,913.8673713867188 523.1822198309376,910.7883429175395 522.1731087802709,907.8155976232379 520.7846096908265,905.0 519.0404801669896,902.3897257037906 516.9705627484772,900.0294372515228 514.6102742962094,897.9595198330104 512.0,896.2153903091735 509.18440237676214,894.8268912197291 506.21165708246053,893.8177801690624 503.1326286132812,893.2053233270285 500.0,893.0 496.8673713867188,893.2053233270285 493.78834291753947,893.8177801690624 490.81559762323786,894.8268912197291 488.0,896.2153903091735 485.3897257037907,897.9595198330104 483.02943725152284,900.0294372515228 480.95951983301035,902.3897257037906 479.2153903091735,905.0 477.8268912197291,907.8155976232379 476.81778016906236,910.7883429175395 476.20532332702857,913.8673713867188 476.0,917.0 476.20532332702857,920.1326286132812 476.81778016906236,923.2116570824605 477.8268912197291,926.1844023767621 479.2153903091735,929.0 480.95951983301035,931.6102742962092 483.02943725152284,933.9705627484772 485.3897257037907,936.0404801669896 488.0,937.7846096908265 490.81559762323786,939.1731087802709 493.78834291753947,940.1822198309376 496.8673713867188,940.7946766729715 500.0,941.0 503.1326286132812,940.7946766729715 506.2116570824605,940.1822198309376 509.18440237676214,939.1731087802709 512.0,937.7846096908265 514.6102742962092,936.0404801669897 516.9705627484772,933.9705627484772 519.0404801669896,931.6102742962094 520.7846096908265,929.0 522.1731087802709,926.1844023767621 523.1822198309376,923.2116570824605 523.7946766729715,920.1326286132812" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<polygon points="332,893 545,893 545,884 332,884" stroke="#BF521C" stroke-width="2.4" stroke-linejoin="round" fill="#BF521C" fill-opacity=".09"/>
+<text x="410" y="983" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Servo</text>
+<text x="590" y="977" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Pitch radius  8</text>
+<polygon points="770,959 866,959 866,947 770,947" stroke="#112F43" stroke-width="2.4" stroke-linejoin="round" fill="#112F43" fill-opacity=".09"/>
+<text x="773" y="980" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">Wrist</text>
+<polygon points="932,878 977,870.8 977,867.2 932,860" stroke="#007D76" stroke-width="2.4" stroke-linejoin="round" fill="#007D76" fill-opacity=".09"/>
+<text x="980" y="872" fill="#007D76" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">TCP</text>
+<polyline points="410,854 410,839" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<polyline points="402.5,846.5 417.5,846.5" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="404" y="827" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">X0</text>
+<polyline points="410,785 410,776 977,776 977,785" stroke="#68818F" stroke-width="2.4" stroke-linejoin="round" fill="none" fill-opacity=".09"/>
+<text x="596" y="767" fill="#68818F" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="600">X0 to tip  189 mm</text>
+<text x="48" y="1054" fill="#112F43" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="600">[UNVERIFIED — VERIFY BEFORE ORDERING]    Layout envelopes only. No mounting holes, working clearances or hardware ratings implied.</text>
+</svg>
