@@ -26,3 +26,7 @@ Prepared the collaboration rules, subsystem folders and electronics review templ
 ## Update record
 
 For each handoff, add the date, branch and commit, matching hub revision, checks run, evidence links, outstanding differences and next owner. If a guide changes on one surface, identify the pending mirror explicitly.
+
+## Review snapshot
+
+The nine Notion guides mirror the phase-0 review at 214a68c, with [wrist measurements](cad/WRIST_REFERENCE.md) added afterward. Updates are manual. DXF files are reference elevations, not release parts. The local viewer checks ideal travel only. Native modeling, arm simulation, physical tests and final approval are pending.

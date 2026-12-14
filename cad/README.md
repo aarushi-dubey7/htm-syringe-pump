@@ -18,3 +18,5 @@ Name parts HTM-{A,B,C,COMMON}-{part}-rNN. Keep a separate folder per frozen vers
 - [ ] Record W parent link and nozzle TCP [x,y,z,roll,pitch,yaw] in m and rad, fixed-axis XYZ rotations. Include the transform between W and the simulator link.
 - [ ] Record full and empty mass in kg, center in W in m, inertia tensor about the center in W axes in kg m². Include fittings and paste. Report hose forces separately. Subtract removed tooling once.
 - [ ] Attach the interference sweep and approval record. Keep unreviewed exports out of the release.
+
+[Wrist reference measurements](WRIST_REFERENCE.md) · [Interactive travel study](layouts/stroke.html) (open locally)
