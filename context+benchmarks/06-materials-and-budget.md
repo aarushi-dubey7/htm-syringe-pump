@@ -1,5 +1,7 @@
 # Materials & Budget
 
+> **Updated Dec 30, 2026:** the M6 nuts and flat washers below are bought, plus a second pack of nuts and a pack of split lock washers. A headless M6 x 1.0 threaded rod and a 5 mm to 6 mm flexible coupler are now needed. See [08-current-design.md](08-current-design.md).
+
 _Source: "Henna extrusion system with robotic arm" chat, Nov–Dec 2026. Full live list is the Notion page "HTM Materials — What We Still Need"._
 
 **Budget cap:** $60 total (shared with future projects). Preferred stores: Home Depot and Amazon (Micro Center rarely).

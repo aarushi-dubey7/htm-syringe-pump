@@ -1,5 +1,7 @@
 # v1 One-Motor Syringe Pump
 
+> **Updated Dec 30, 2026:** see [08-current-design.md](08-current-design.md) for the current layout and lead screw plan. The head-cutting steps below no longer apply.
+
 _Source: "Henna extrusion system with robotic arm" chat, Nov–Dec 2026. Numbers are estimates; confirm on the bench._
 
 ## How it works
