@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2933">
+<rect width="1200" height="560" fill="#fff"/>
+<text x="40" y="42" font-size="24" font-weight="bold">Pump layout, side view</text>
+<text x="40" y="68" fill="#52606d">Diagram redrawn from the Dec 4 notebook sketch. Not to scale, not CAD.</text>
+<!-- frame -->
+<g fill="#c3d0e6" stroke="#33507f" stroke-width="2">
+<rect x="60" y="370" width="1000" height="22"/>
+<rect x="376" y="250" width="30" height="120"/>
+<rect x="1030" y="170" width="30" height="200"/>
+<path d="M800 370V236h22v134zM960 370V236h22v134z"/>
+</g>
+<!-- guide rods -->
+<g stroke="#2f7d4f" stroke-width="5"><path d="M200 272H1030M200 352H1030"/></g>
+<!-- threaded rod -->
+<rect x="300" y="304" width="730" height="16" fill="#9aa5b1" stroke="#3e4c59"/>
+<path d="M520 304l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m92-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16m4-16l8 16" stroke="#3e4c59" fill="none"/>
+<!-- motor, coupler -->
+<rect x="70" y="250" width="130" height="120" rx="8" fill="#fde3c0" stroke="#c76a12" stroke-width="2"/>
+<rect x="200" y="306" width="40" height="12" fill="#9aa5b1" stroke="#3e4c59"/>
+<rect x="230" y="284" width="100" height="56" rx="6" fill="#fff3a8" stroke="#a58a00" stroke-width="2"/>
+<!-- bearing sleeve washer nuts -->
+<g stroke="#b4371c" stroke-width="2" fill="#f7b9a6"><rect x="376" y="276" width="30" height="24"/><rect x="376" y="324" width="30" height="24"/></g>
+<rect x="372" y="300" width="42" height="24" fill="#f6b4cf" stroke="#a83268" stroke-width="2"/>
+<rect x="416" y="284" width="8" height="56" fill="#52606d"/>
+<g fill="#cbd2d9" stroke="#3e4c59" stroke-width="2"><rect x="428" y="288" width="26" height="48"/><rect x="457" y="288" width="26" height="48"/></g>
+<!-- carriage, plunger, syringe -->
+<path d="M590 170h66v192h-66z" fill="#a9d8b8" stroke="#2f7d4f" stroke-width="2"/>
+<rect x="602" y="290" width="42" height="44" fill="#cbd2d9" stroke="#3e4c59" stroke-width="2"/>
+<rect x="656" y="196" width="150" height="14" fill="#e4e7eb" stroke="#3e4c59" stroke-width="2"/>
+<rect x="656" y="184" width="8" height="38" fill="#e4e7eb" stroke="#3e4c59" stroke-width="2"/>
+<rect x="780" y="176" width="236" height="54" fill="#eef6fb" stroke="#3e4c59" stroke-width="2"/>
+<rect x="818" y="179" width="196" height="48" fill="#b5651d"/>
+<rect x="804" y="179" width="14" height="48" fill="#323f4b"/>
+<rect x="772" y="166" width="9" height="74" fill="#eef6fb" stroke="#3e4c59" stroke-width="2"/>
+<path d="M1016 192h50v22h-50z" fill="#eef6fb" stroke="#3e4c59" stroke-width="2"/>
+<path d="M1066 192l66 8v6l-66 8z" fill="#cfe8d5" stroke="#3e4c59" stroke-width="2"/>
+<!-- labels -->
+<g stroke="#7b8794" fill="none" stroke-width="1.5">
+<path d="M280 284V228M391 276V152M419 284V188M623 170V122M900 176V122M1100 194V152M393 392"/>
+<path d="M455 336V430M391 324V462M560 352V430M930 392V430M700 320V462"/></g>
+<g text-anchor="middle">
+<text x="135" y="306" font-weight="bold">28BYJ-48</text><text x="135" y="328">stepper</text>
+<text x="280" y="218">Flexible coupler</text>
+<text x="391" y="144">608 bearing (in wall)</text>
+<text x="452" y="180">M6 washer</text>
+<text x="623" y="112">Carriage with captive nut</text>
+<text x="900" y="112">5 mL Luer-lock syringe</text>
+<text x="1110" y="144">Tapered tip</text>
+<text x="465" y="448">Jam nuts (x2)</text>
+<text x="370" y="480">Sleeve (stops wobble)</text>
+<text x="590" y="448">Guide rods</text>
+<text x="700" y="480">M6 x 1.0 threaded rod</text>
+<text x="930" y="448">Printed frame and syringe stand</text>
+</g>
+<path d="M680 148h84m-14-8l14 8-14 8" stroke="#1d6fb8" stroke-width="3" fill="none"/><text x="722" y="138" text-anchor="middle" fill="#1d6fb8">push</text>
+<path d="M560 244h-84m14-8l-14 8 14 8" stroke="#c0261c" stroke-width="3" fill="none"/><text x="520" y="232" text-anchor="middle" fill="#c0261c">push-back</text>
+<text x="40" y="530" fill="#c0261c">Push-back path: rod, jam nuts, washer, bearing, frame wall. It should not reach the motor.</text>
+</svg>
