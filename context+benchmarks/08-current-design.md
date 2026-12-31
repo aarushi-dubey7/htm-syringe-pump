@@ -71,7 +71,7 @@ _The threads measure 6.0 mm across._
 - **Swapping syringes:** the sketch leans toward an open-top stand. The clamp is not designed.
 - **Inline or offset:** the sketch asks whether the final version should put the syringe directly in line with the rod. The offset layout is shorter, but it tries to twist the carriage.
 - **Pulling back:** the jam nuts only stop the rod from moving toward the motor. When the plunger retracts to stop drips, the rod is pulled the other way, and only the coupler resists. A collar or nut on the motor side of the bearing would fix this. _This is a review note, not part of the sketch._
-- **Where the pump sits:** on the wrist, or on the bench with a short tube. A separate [three-layout comparison](https://github.com/aarushi-dubey7/htm-syringe-pump/tree/astra/phase-0-bootstrap) leans toward the bench. That branch is not merged, and the choice is not signed off.
+- **Where the pump sits:** on the wrist, or on the bench with a short tube. A separate [three-layout comparison](../phases/phase-0-pump-layouts-for-the-arm.md) leans toward the bench. That choice was never signed off.
 
 ## First extrusion test
 

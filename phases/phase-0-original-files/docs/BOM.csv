@@ -1,0 +1,18 @@
+part,subsystem,quantity,key_spec,why,status,estimated_USD,check
+SO-ARM101 follower,motion,1,Standard reported,Position tip,Owned,0,Confirm labels and calibration
+Waveshare adapter and supply,motion,1,Kit hardware,Arm bus and supply,Owned,0,Confirm voltages and polarity
+Arduino Uno R3,control,1,USB,Local step timing,Owned,0,Test disconnect
+28BYJ-48 and ULN2003,drive,1,Reported 5 V,Drive screw,Owned,0,Motor health and torque pending
+Power MB V2,power,1,Rating pending,Possible bench source,Owned,0,Verify loaded current and droop
+M6 candidate bolt,drive,1,Pitch and shank pending,Translate motion,Owned,0,Verify fit
+Nuts and washers,drive,1 set,Match actual thread,Capture nut and stops,Verify,6.94,[UNVERIFIED — VERIFY BEFORE ORDERING] historical estimate
+608 or matched support,drive,1 set,Verify axial rating,React thrust,Verify,5-7,[UNVERIFIED — VERIFY BEFORE ORDERING] historical pack
+PLA Alloy and TPU,frame,as needed,Fit coupons and grip,Test tolerances,Owned,0,Check creep
+Syringes,fluid,1 pack,5 mL Luer lock,Hold paste,Verify,6-8,[UNVERIFIED — VERIFY BEFORE ORDERING] measure bore and flange
+Tapered tips,fluid,1 pack,18G 20G 22G,Compare flow,Verify,6-8,[UNVERIFIED — VERIFY BEFORE ORDERING] inspect inventory
+Premade henna cones,fluid,1 batch,Practice boards,Test actual paste,Verify,10-15,[UNVERIFIED — VERIFY BEFORE ORDERING] historical estimate
+Hose and fittings,B,1 set,Short removable rated line,Remote feed,Verify,TBD,Measure routing and pressure
+Compact actuator,A,1,Loaded running torque,Direct fallback,Verify,TBD,Check v1 first
+Matched serial servo,C,1,Voltage and travel pending,Explore bus drive,Verify,TBD,Hold until bus audit
+Travel sensors,control,2,Home and empty,Bound travel,Needed,TBD,Verify detection and fault state
+Hardware stop and protected power,power,1 set,Independent shutdown,Stop both drives,Needed,TBD,Check drop and restart behavior
