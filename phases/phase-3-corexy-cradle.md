@@ -1,0 +1,26 @@
+# Phase 3: CoreXY + Rolling Cradle
+
+_Dec 30, 2026 to now. **Current phase.** All results are simulated and nothing has been built._
+
+## What I have
+
+A new machine, chosen on Dec 31 after comparing six types. A frame moves the nozzle over the hand, a cradle rolls the hand, and the nozzle leans to reach the curved sides.
+
+![The six machine types that were compared; the chosen one is top left](../context+benchmarks/images/six-machine-mockups.jpg)
+
+## What was worked out
+
+- It had the smallest simulated line error of the six, if the old printer's wheels are tightened.
+- Front hand and back hand are separate sessions, aimed at bridal henna.
+- About $170 in total was approved.
+
+## Next
+
+Finish the detailed 3D design, build order and parts list.
+
+## Notes from this phase
+
+- [09 CoreXY + cradle design](../context+benchmarks/09-corexy-cradle-design.md)
+- [10 How the design and process changed](../context+benchmarks/10-design-evolution.md)
+- [07 Next steps](../context+benchmarks/07-open-questions-and-next-steps.md)
+- [Build log, day 3](<../Build Logs/Day-work/day3.md>)

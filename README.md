@@ -16,5 +16,6 @@ A frame moves the nozzle over the hand. A cradle rolls the hand and the nozzle l
 - [How the design and process changed](context%2Bbenchmarks/10-design-evolution.md): from gantry, to robot arm, to this
 - [Syringe pump](context%2Bbenchmarks/08-current-design.md): sketch, photos and parts
 - [Open questions and next steps](context%2Bbenchmarks/07-open-questions-and-next-steps.md)
+- [Project phases](phases/README.md): what the project looked like at each stage
 - [Purpose and file index](context%2Bbenchmarks/purpose.md): all project notes
 - [Build logs](Build%20Logs/Day-work/): [day 1](Build%20Logs/Day-work/day1.md), [day 2](Build%20Logs/Day-work/day2.md), [day 3](Build%20Logs/Day-work/day3.md)
