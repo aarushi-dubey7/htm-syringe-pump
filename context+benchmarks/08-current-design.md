@@ -1,6 +1,8 @@
-# Current Design
+# Syringe Pump Design
 
 _Checkpoint: Dec 30, 2026. Where this differs from notes 00 to 07, this file is newer._
+
+> **Updated Dec 31, 2026:** the machine is now a [CoreXY frame with a rolling cradle](09-corexy-cradle-design.md), not the SO-ARM101. This file covers the pump only. The Dec 30 model review also recommended nuts on both sides of the bearing, a carriage that can pull the plunger back, and 3 mm steel guide rods instead of bamboo.
 
 ## The sketch
 

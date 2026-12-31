@@ -1,18 +1,20 @@
 # htm-syringe-pump
 
-HTM (Henna Tattoo Machine) is an SO-ARM101 robotic arm with a syringe pump that extrudes natural henna paste.
+HTM (Henna Tattoo Machine) is a tabletop machine that draws natural henna on a person's hand. The user places a design on a picture of their hand, and the machine draws it while a camera checks the lines.
 
-**Status, Dec 30, 2026:** design and parts stage. No CAD, prints or extrusion tests are recorded yet.
+**Status, Dec 31, 2026:** the design is chosen, a CoreXY frame with a rolling hand cradle, and the detailed 3D design is in progress. Nothing has been built. All results so far are simulated.
 
-![Labeled side view of the pump layout](context%2Bbenchmarks/images/pump-layout-diagram.svg)
+![Mockups of the six machine types that were compared](context%2Bbenchmarks/images/six-machine-mockups.jpg)
 
-_Diagram, not to scale. The original notebook sketch is in the [current design](context%2Bbenchmarks/08-current-design.md)._
+_A, top left, is the chosen design. Layout mockups only._
 
-A stepper motor turns an M6 threaded rod. A nut held in a sliding carriage travels along the rod and pushes the syringe plunger. A bearing and jam nuts pass the push-back force into the frame instead of the motor.
+A frame moves the nozzle over the hand. A cradle rolls the hand and the nozzle leans, so it can reach the curved sides. A motor pushes a syringe to feed the henna.
 
 ## Where to look
 
-- [Current design](context%2Bbenchmarks/08-current-design.md): sketch, photos, parts, and what is still undecided
-- [Purpose and file index](context%2Bbenchmarks/purpose.md): all project notes
+- [Current design](context%2Bbenchmarks/09-corexy-cradle-design.md): how it works, results, cost and unknowns
+- [How the design and process changed](context%2Bbenchmarks/10-design-evolution.md): from gantry, to robot arm, to this
+- [Syringe pump](context%2Bbenchmarks/08-current-design.md): sketch, photos and parts
 - [Open questions and next steps](context%2Bbenchmarks/07-open-questions-and-next-steps.md)
-- `Build Logs/Day-work/`: daily build notes
+- [Purpose and file index](context%2Bbenchmarks/purpose.md): all project notes
+- [Build logs](Build%20Logs/Day-work/): [day 1](Build%20Logs/Day-work/day1.md), [day 2](Build%20Logs/Day-work/day2.md), [day 3](Build%20Logs/Day-work/day3.md)

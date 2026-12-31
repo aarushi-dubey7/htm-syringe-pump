@@ -1,27 +1,24 @@
 # Open Questions & Next Steps
 
-_Updated Dec 30, 2026._
+_Updated Dec 31, 2026, for the [CoreXY + rolling cradle](09-corexy-cradle-design.md)._
 
 ## Next steps
 
-1. Run the stepper LED diagnostic (Uno on USB, pins `8, 10, 9, 11`, speed ≤10). Buy a replacement only if it's confirmed dead; else fall back to the SG90 rack-and-pinion.
-2. Buy must-haves: headless M6 x 1.0 threaded rod, 5 mm to 6 mm flexible coupler, 608 bearings, 5 mL Luer-lock syringes, 18/20/22G tips, natural henna cones (+ PETG if budget allows).
-3. When the rod arrives, run a nut along its full length and measure its diameter → finalize bearing sleeve ID and frame length.
-4. Model the pump in Fusion 360/Onshape; print fit-test pieces (sleeve, nut pocket, syringe clamp) before the full frame.
-5. Bench extrusion tests: fixed tip, paper slid underneath; find tip size, speed, retraction. Log flow (extrude 60 s, weigh).
-6. Then decide bench + short tube vs wrist mount, and design the tool plate with a floating nozzle.
+1. Finish the detailed 3D design, then the build order and final parts list. **In progress.**
+2. Confirm real part prices against the approved budget of about $170.
+3. Measure how much the LK4's nozzle wobbles, with nothing taken apart.
+4. Run each LK4 motor from the printer's screen and note any that skip or grind.
+5. Push real henna through an 18G tip with the syringe standing on a kitchen scale, to replace the guessed paste values.
+6. Buy parts only once the design is final.
 
 ## Open questions
 
-_Mechanical design choices are listed in [08-current-design.md](08-current-design.md)._
-
-- Is the 28BYJ-48 actually dead?
-- STS3215 variant on the arm (7.4 V vs 12 V)? Sets the torque budget.
-- Actual plunger force needed for the chosen cones and tips.
-- Final tool mass and center of mass on the wrist (target ≤150 g).
-- Cutoff method: retraction alone, or add a pinch valve?
-- Software: IK from the SO-101 URDF and a path-following loop (LeRobot doesn't do exact paths); pump command protocol (PUSH / PULL / STOP over serial).
-- Hand-surface height compensation and safety (e-stop, stall detection) before any skin testing.
+- How long does real henna take to start and stop flowing?
+- How much does a loaded cradle sag and twist?
+- Which motor drives the pump? The 28BYJ-48 is still suspected dead and has not been confirmed.
+- Can the fingertips (43% reached) and hand edges (62%) be improved, or should designs avoid them?
+- Who will do the safety check before the machine touches anyone's skin?
+- What is causing the SO-ARM101 teleop or voltage issue? It no longer blocks the machine.
 
 ## Benchmarks to record (fill in as measured)
 
@@ -32,4 +29,5 @@ _Mechanical design choices are listed in [08-current-design.md](08-current-desig
 | Line width (18G / 20G / 22G) | 0.5–1 mm | — |
 | Start delay after PUSH | minimal | — |
 | Ooze after STOP (with/without retraction) | none | — |
-| Pump module mass with paste | ≤150 g | est. 80–110 g |
+| LK4 nozzle wobble | as small as possible | — |
+| Repeatability, same drawing twice | ≤0.5 mm | — (0.45 mm simulated) |

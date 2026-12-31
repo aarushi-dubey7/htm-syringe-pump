@@ -1,23 +1,23 @@
 # Purpose
 
-**HTM (Henna Tattoo Machine):** an SO-ARM101 desktop robotic arm with an attachable syringe-pump end-effector that extrudes natural henna paste onto skin.
+**HTM (Henna Tattoo Machine):** a tabletop machine that draws natural henna on the front and back of a person's hand. The user places the design on a screen, and a camera checks and adjusts the lines as it draws.
 
 This folder holds checkpoint updates for the project: context, design decisions, test results and benchmarks. Day-to-day build notes go in `Build Logs/Day-work/`. Project tracking lives in Notion ("HTM w/ SO-ARM101").
 
-## Current direction (v1 proof of concept)
+## Current direction (Dec 31, 2026)
 
-- **Motion:** SO-ARM101 (standard kit, not Pro) instead of the earlier Cartesian gantry idea.
-- **Extrusion:** one-motor positive-displacement syringe pump: 28BYJ-48 stepper → M6×1.0 lead screw → nut carriage → 5 mL Luer-lock syringe → 18–22G tapered tip.
-- **Paste:** natural premade henna cones, loaded into syringes from the back (no powder mixing or straining).
-- **Build order:** prove extrusion on the bench first, then mount to the arm (short tube from bench, or the whole pump on the wrist if it stays under ~150 g).
-- **Control:** laptop commands the arm (Waveshare bus-servo board) and the pump (Arduino Uno) separately, synced per stroke.
+- **Motion:** CoreXY frame with a rolling hand cradle and a leaning nozzle ([09](09-corexy-cradle-design.md)). It replaces the SO-ARM101 plan.
+- **Extrusion:** motor-driven syringe pump with an M6 x 1.0 lead screw ([08](08-current-design.md)), feeding the nozzle through a tube with a pinch valve.
+- **Paste:** natural premade henna cones, loaded into syringes from the back.
+- **Target style:** bridal henna, in separate front-hand and back-hand sessions.
+- **Budget:** about $170 for everything, $200 hard cap.
+- **Deadline:** before May 15, 2027.
 
-## Current status (Dec 30, 2026)
+## Current status
 
-- Pump layout sketched (see [08](08-current-design.md)). No CAD or prints recorded yet.
-- M6 nuts and washers bought. The nuts bind on the existing M6 bolt, so a new threaded rod is needed.
-- 28BYJ-48 stepper test run; motor **suspected dead**, LED diagnostic still to do (see [04](04-stepper-test-and-wiring.md)).
-- Materials list built; ~$60 budget cap (see [06](06-materials-and-budget.md)).
+- Design chosen after comparing six machine types in simulation. Detailed 3D design in progress.
+- Nothing has been built, and no real henna has been tested.
+- M6 nuts and washers bought. No other parts until the design is final.
 
 ## Files
 
@@ -31,4 +31,6 @@ This folder holds checkpoint updates for the project: context, design decisions,
 | [05-paste-and-syringe-loading.md](05-paste-and-syringe-loading.md) | Cone vs syringe decision, bubble-free loading from henna cones |
 | [06-materials-and-budget.md](06-materials-and-budget.md) | Filament choice, shopping list, store findings |
 | [07-open-questions-and-next-steps.md](07-open-questions-and-next-steps.md) | What's still unknown and what to do next |
-| [08-current-design.md](08-current-design.md) | **Start here.** Current pump design with sketch, photos, parts and open choices |
+| [08-current-design.md](08-current-design.md) | Syringe pump design with sketch, photos, parts and open choices |
+| [09-corexy-cradle-design.md](09-corexy-cradle-design.md) | **Start here.** The chosen machine: how it works, simulated results, cost and unknowns |
+| [10-design-evolution.md](10-design-evolution.md) | How the ideas and the process changed, and why |
