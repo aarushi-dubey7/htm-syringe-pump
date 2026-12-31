@@ -1,5 +1,7 @@
 # Hardware & Inventory
 
+> **Updated Dec 31, 2026:** the machine is now a [CoreXY frame with a rolling cradle](09-corexy-cradle-design.md). A working Longer LK4 3D printer is also owned, and its motors, control board, power supply and frame parts are planned for reuse. The SO-ARM101 is no longer the drawing machine, and both arms have an unsolved teleop or voltage issue.
+
 _Source: "Henna extrusion system with robotic arm" chat, Nov–Dec 2026._
 
 ## Fabrication and tools

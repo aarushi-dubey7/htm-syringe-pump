@@ -1,5 +1,7 @@
 # v1 Design Review: Concepts, Blind Spots, Solutions
 
+> **Updated Dec 31, 2026:** the machine is now a [CoreXY frame with a rolling cradle](09-corexy-cradle-design.md). The arm-specific notes below are kept for reference. The henna flow notes still apply.
+
 _Source: "Henna extrusion system with robotic arm" chat, Nov–Dec 2026. Numbers are estimates until measured on the bench._
 
 ## Key concepts

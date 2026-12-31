@@ -1,5 +1,7 @@
 # Materials & Budget
 
+> **Updated Dec 31, 2026:** the machine is now a [CoreXY frame with a rolling cradle](09-corexy-cradle-design.md). The budget is about $170 for everything, with a $200 hard cap, and it replaces the $60 cap below. Hold off on buying until the final parts list is ready.
+
 > **Updated Dec 30, 2026:** the M6 nuts and flat washers below are bought, plus a second pack of nuts and a pack of split lock washers. A headless M6 x 1.0 threaded rod and a 5 mm to 6 mm flexible coupler are now needed. See [08-current-design.md](08-current-design.md).
 
 _Source: "Henna extrusion system with robotic arm" chat, Nov–Dec 2026. Full live list is the Notion page "HTM Materials — What We Still Need"._
