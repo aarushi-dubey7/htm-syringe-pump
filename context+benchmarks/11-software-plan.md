@@ -144,13 +144,13 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Tip or nozzle holder to pad and cradle | Refuse below 3 mm (*start*) |
 | Cradle roll, palm down | −45° to +15° |
 | Cradle roll, palm up | −15° to +45° |
-| Lift travel with the tap dispenser | −15 to 66 mm |
+| Lift travel with the tap dispenser | −15 to 62 mm |
 | Lift above 60 mm | Forward-back position must be 0 or more |
 | Roll or lean change | Only with the nozzle raised clear of everything |
 | Full lean and full roll the same way | Forbidden with the lift under 20 mm, because the tap servo can hit the cradle |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 66 mm in the current model. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm in the current model. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
 
 ### What happens when something goes wrong
 
@@ -220,7 +220,7 @@ All six fit in the working copy of the 3D model, which isn’t published yet. Th
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
 - [ ] **Flat spots for four printed markers** on the cradle rim, about 15 mm square, visible to the cameras as the cradle rolls.
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
-- [ ] **One of your two 5 V relay modules** wired into the stop circuit and worked by the Pico.
+- [ ] **One of your two 5 V relay modules** wired in series with the restart circuit, powered from the Pico’s USB supply. Losing USB power should drop it. Check on the bench that the Pico’s 3.3 V signal switches it fully off, because some 5 V modules don’t release at 3.3 V.
 - [ ] **Space and power** for the Linux computer, if it’s a Raspberry Pi.
 
 ### The LK4 board label
