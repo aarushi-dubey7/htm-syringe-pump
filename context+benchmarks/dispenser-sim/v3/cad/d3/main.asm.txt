@@ -258,7 +258,7 @@ assembly "Henna machine with whole-cone bottle" {
   joint tip_place = fixed(nozzle.tip_end, tip.opening, same_way: true)
   use tap = part("tap.part")
   joint tap_place = fixed(nozzle.tip_end, tap.opening, same_way: true)
-  use tap_servo = part("servo.part")
+  use tap_servo = part("tap_servo.part")
   joint tap_servo_place = fixed(nozzle.tap_servo_seat, tap_servo.ears_top, same_way: true)
   use tap_key = part("tap_key.part")
   joint tap_turn = revolute(nozzle.tap_axis, tap_key.servo_end, same_way: true, limit: 0..90 deg, at: 0 deg)
@@ -281,6 +281,10 @@ assembly "Henna machine with whole-cone bottle" {
   joint pod_cap_place = fixed(lift.pod_outlet, pod_cap.outlet, same_way: true)
   use pod_spigot = part("pod_spigot.part")
   joint pod_spigot_place = fixed(lift.pod_outlet, pod_spigot.outlet, same_way: true)
+  use pod_nut = part("pod_nut.part")
+  joint pod_nut_place = fixed(lift.pod_outlet, pod_nut.outlet, same_way: true)
+  use pod_water_fitting = part("pod_water_fitting.part")
+  joint pod_water_fitting_place = fixed(lift.pod_outlet, pod_water_fitting.outlet, same_way: true)
   use pod_cone = part("pod_cone.part")
   joint pod_cone_place = fixed(lift.pod_outlet, pod_cone.outlet, same_way: true)
   use water_line = part("water_line.part")
@@ -440,6 +444,7 @@ assembly "Henna machine with whole-cone bottle" {
   fit thread_block_screw_c = threaded(block_screw_c, rail_block)
   fit thread_block_screw_d = threaded(block_screw_d, rail_block)
 
-  pose parked = [beam_slide: 185 mm, head_slide: 100 mm, lift_slide: 62 mm, lean: 0 deg, roll: 0 deg]
+  // why: parked on the left, because the electronics lid and its wire gap are under the right side and henna or water could drip there.
+  pose parked = [beam_slide: 185 mm, head_slide: -100 mm, lift_slide: 62 mm, lean: 0 deg, roll: 0 deg]
   pose drawing = [beam_slide: 60 mm, head_slide: 0 mm, lift_slide: 27 mm, lean: 0 deg, roll: 0 deg]
 }

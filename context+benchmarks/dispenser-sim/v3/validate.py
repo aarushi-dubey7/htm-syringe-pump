@@ -27,7 +27,7 @@ for t0,t1 in zip(edges,edges[1:]):
         g[NT]-=r*close/Cc; g[-1]=(F[NT]-q-r*close)/Cb; return g
     s=solve_ivp(rhs,(t0,t1),y,method='LSODA',rtol=1e-6,atol=1e-7,max_step=.05,dense_output=True); tt=np.arange(np.ceil(t0*100+.5)/100-.005,t1,.01)
     if len(tt): ts+=list(tt); qs+=[f(x,Tt) for x in s.sol(tt)[-1]]
-    y=s.y[:,-1]; o=min(1,max(0,o+r*(t1-t0)))
+    y=s.y[:,-1]; o=round(min(1,max(0,o+r*(t1-t0))),9)
 q,_=run(*a,S,T,20,30,2.5e-4,40,0.); tm=(np.arange(len(q))+.5)*.01; z=np.interp(tm,ts,qs); m=(tm>50)&(tm<T-.02)
 print('3 second solver: henna volume %.3f vs %.3f uL; typical flow gap %.2f%% of set flow'%(q[m].sum()*.01,z[m].sum()*.01,100*np.median(abs(q[m]-z[m]))/Q0))
 for dt in(5e-4,1.25e-4):

@@ -10,9 +10,9 @@ part "Henna cone" {
   color "#2f7d4f"
   let cut_part = full_length * 7 / 22.5
   sketch nose on xy(12 mm) { outline = circle(d: 7.2 mm) }
-  sketch wide_end on xy(12 mm + full_length - cut_part) { outline = ellipse(wide, deep) }
+  sketch wide_end on xy(12 mm + full_length - cut_part) { outline = ellipse(deep, wide) }
   skin = loft([nose, wide_end])
   sketch room on xy(20.3 mm) { outline = circle(d: 6.4 mm) }
   nose_room = cut(room, depth: 9 mm)
-  frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame outlet = place(origin: [-3 mm, 0, 0], z: [0, 0, 1])
 }

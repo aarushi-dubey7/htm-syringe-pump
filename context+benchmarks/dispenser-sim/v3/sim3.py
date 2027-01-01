@@ -11,6 +11,7 @@ Paste thickness is still NOT measured on real henna. See calibrate.py for the ki
 import numpy as np, sys, json, os
 from numba import njit
 V=float(os.environ.get('SPEED','6')); W0=.6; H=.4; AREA=W0*H*np.pi/4; Q0=V*AREA; P0=101.3; NT=5
+PLIM=float(os.environ.get('PLIM',180.))
 SI=3000.; PP=1.3e6; PC=2.3e6; PTFE=5e5        # Young's moduli, kPa
 A_PUMP=np.pi*14.5**2/4
 def cpl(ri,ro,E): return 3*ro**2/(E*(ro**2-ri**2))   # relative bore growth per kPa, thick wall tube
@@ -63,6 +64,7 @@ def run(C0,Va,Cc,Cb,T1,Tv,Tt,Qs,lash,close,rel,pd,slew,lead,lag,wob,pulse,sched,
             for e in range(len(sched)):
                 if sched[e,0]-lead<=t<sched[e,1]-lag: u=Q0*(sched[e,1]-sched[e,0])/max(.05,(sched[e,1]-lag)-(sched[e,0]-lead)); want=1.
         if slack<lash and u>0: slack+=u*dt; u=0.
+        if P[0]>PLIM: u=0.        # pressure cut-off: a listed stopcock is rated 200 kPa (29 psi), so the pump must stop below that
         u*=1+pulse*np.sin(2*np.pi*t/24.)
         step=max(-dt/slew,min(dt/slew,want-op)); op+=step
         # squeeze sleeve: pressed before the tap opens, let go only after the tap is shut
@@ -87,7 +89,7 @@ def run(C0,Va,Cc,Cb,T1,Tv,Tt,Qs,lash,close,rel,pd,slew,lead,lag,wob,pulse,sched,
         if dv<0 and P[N+1]<-25: dv=0.
         P[N+1]+=(dt*(F[N]-q)+dv)/Cb; P[N]+=-step*close/Cc
         acc+=max(q,0.)*dt
-        if t>t4+t1: pk=max(pk,P[0])
+        pk=max(pk,P[0])
         if i%every==every-1: out[i//every]=acc/(dt*every); acc=0.
     return out,pk
 def nominal(): return dict(ty=.12,K=.045,n=.40,drift=1.,air=60.,micro=.01,lash=.05,wob=.0005,pulse=.01,dclose=1.,drel=1.,softE=1.,dead=1.)
@@ -111,10 +113,10 @@ def prime(d,p,tu):
     '''Automatic priming: push until the test stripe is within 5% of its set width, then stop.'''
     ev=np.array([[1e9,2e9]]); best=None
     for t4 in (40,):
-        q,_=run(*setup(d,p,tu,DT*2),ev,t4+360,t4,360,DT*2,int(round(.01/(DT*2))),0.)
+        q,_=run(*setup(d,p,tu,DT*2),ev,t4+1000,t4,1000,DT*2,int(round(.01/(DT*2))),0.)
         m=q[:len(q)//500*500].reshape(-1,500).mean(1)/Q0; k0=int(t4/5)
         ok=[k for k in range(k0+1,len(m)) if np.all(abs(m[k-1:k+1]-1)<.05)]
-        t1=(ok[0]+1)*5-t4 if ok else 360
+        t1=(ok[0]+1)*5-t4 if ok else 1000
         if best is None or t4+t1<sum(best): best=(t4,t1)
     return best
 def schedule(r,t0):
@@ -130,13 +132,12 @@ def metrics(q,S,w=.01):
         if e: pre=q[(t>=prev+.1)&(t<a)].sum()*w
         l=(t>=a)&(t<b); x=q[l]/Q0
         nxt=q[(t>=b)&(t<b+.1)].sum()*w
-        if e<2: continue
         on=np.where(x>.5)[0]; R['start'].append((on[0]*w*V) if len(on) else (b-a)*V)
         dot=lambda v: float(np.sqrt(W0**2+4*max(v,0)/(np.pi*H)))
         R['sdot'].append(dot(pre)); R['edot'].append(dot(nxt))
-        k=max(1,int(round(.25/V/w))); xs=np.convolve(x,np.ones(k)/k,'same') if len(x)>k else x
+        k=max(1,int(round(.25/V/w))); xs=np.convolve(x,np.ones(k),'same')/np.convolve(np.ones(len(x)),np.ones(k),'same') if len(x)>k else x
         R['bad'].append(float(np.mean(abs(xs-1)>.2))*(b-a)*V); R['miss'].append(float(np.mean(xs<.3))*(b-a)*V); R['W']+=list((xs-1)*W0)
-    R['len']=float(sum(b-a for a,b in S[2:])*V); return R
+    R['len']=float(sum(b-a for a,b in S)*V); return R
 def score(R): return np.mean(R['bad'])+2*np.sqrt(np.mean((np.array(R['sdot'])-W0)**2))+2*np.sqrt(np.mean((np.array(R['edot'])-W0)**2))
 DT=float(os.environ.get('DT','2.5e-4')); T4=float(os.environ.get('PRIME4','40')); T1_=float(os.environ.get('PRIME1','30'))
 def sim(d,p,tu,seed,dt=None,t4=None,t1=None):

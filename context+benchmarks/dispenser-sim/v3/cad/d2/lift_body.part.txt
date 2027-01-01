@@ -39,8 +39,18 @@ part "Lift body" {
 
   // Clip for the henna pod. The two arms pass outside the rail block screws, so those stay reachable.
   // why: printed in one piece with the lift, so the pod cannot rock against the nozzle.
-  sketch pod_clip_plan on xy(119.5 mm) { outline = rect(4 mm, 45.00 mm, center: [-15.3 mm, -53.50 mm]) + rect(4 mm, 45.00 mm, center: [15.3 mm, -53.50 mm]) + rect(34.6 mm, 6 mm, center: [0, -66 mm]) + circle(d: 26.5 mm, center: [0, -76 mm]) - circle(d: 18.8 mm, center: [0, -76 mm]) - polygon([[-8.25 mm, -81.09 mm], [8.25 mm, -81.09 mm], [11.25 mm, -95.25 mm], [-11.25 mm, -95.25 mm]]) }
+  sketch pod_clip_plan on xy(119.5 mm) { outline = rect(4 mm, 45.00 mm, center: [-15.3 mm, -53.50 mm]) + rect(4 mm, 45.00 mm, center: [15.3 mm, -53.50 mm]) + rect(34.6 mm, 6 mm, center: [0, -66 mm]) + circle(d: 27.4 mm, center: [0, -76 mm]) - circle(d: 18.900000000000002 mm, center: [0, -76 mm]) - polygon([[-8.25 mm, -81.11 mm], [8.25 mm, -81.11 mm], [11.25 mm, -95.3 mm], [-11.25 mm, -95.3 mm]]) }
   pod_clip = extrude(pod_clip_plan, 13.5 mm)
+
+  // Ledge under the shoulder of the barrel, so the pod cannot slide down onto the nozzle.
+  sketch pod_web_plan on xy(116.6 mm) { outline = (circle(d: 26.5 mm, center: [0, -76 mm]) & rect(40 mm, 21 mm, center: [0, -71 mm])) - circle(d: 20 mm, center: [0, -76 mm]) }
+  pod_web = extrude(pod_web_plan, 3.2 mm)
+  sketch pod_ledge_plan on xy(116.6 mm) { outline = (circle(d: 26.5 mm, center: [0, -76 mm]) & rect(40 mm, 21 mm, center: [0, -71 mm])) - circle(d: 10.6 mm, center: [0, -76 mm]) - rect(10.6 mm, 20 mm, center: [0, -86 mm]) }
+  pod_ledge = extrude(pod_ledge_plan, 1.7 mm)
+
+  // Tab for a light spring up to the motor shelf. It is meant to carry most of the weight of the lift, so the tip presses lightly if it touches skin.
+  sketch spring_tab_plan on xy(129 mm) { outline = rect(10 mm, 9 mm, center: [-21 mm, -36 mm], corner: 2 mm) - circle(d: 3 mm, center: [-22.5 mm, -36 mm]) }
+  spring_tab = extrude(spring_tab_plan, 4 mm)
 
   // The screw passes right through.
   sketch screw_bore_plan on xy(107 mm) { outline = circle(d: 7.4 mm, center: [0, -39 mm]) }

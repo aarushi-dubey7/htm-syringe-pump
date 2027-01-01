@@ -220,10 +220,10 @@ assembly "Henna machine with turning tap" {
   use slip_spring = part("spring.part")
   joint slip_spring_place = fixed(pusher.spring_floor, slip_spring.foot, same_way: true)
 
-  // why: the lift stops at 66 mm, not 90, so that the top of the pod stays under the lid.
+  // why: the lift stops at 62 mm, not 90, so that the top of the pod stays under the lid.
   // Lift. The nut pushes it up, and only its weight brings it down.
   use lift = part("lift_body.part")
-  joint lift_slide = prismatic(head.lift_way, lift.home, same_way: true, limit: -15..66 mm, at: 45 mm)
+  joint lift_slide = prismatic(head.lift_way, lift.home, same_way: true, limit: -15..62 mm, at: 45 mm)
   use rail_block = part("rail_block.part")
   joint rail_block_place = fixed(lift.rail_block_seat, rail_block.top, same_way: true)
   use block_screw_a = part("m3_cap.part", length: 16 mm)
@@ -258,7 +258,7 @@ assembly "Henna machine with turning tap" {
   joint tip_place = fixed(nozzle.tip_end, tip.opening, same_way: true)
   use tap = part("tap.part")
   joint tap_place = fixed(nozzle.tip_end, tap.opening, same_way: true)
-  use tap_servo = part("servo.part")
+  use tap_servo = part("tap_servo.part")
   joint tap_servo_place = fixed(nozzle.tap_servo_seat, tap_servo.ears_top, same_way: true)
   use tap_key = part("tap_key.part")
   joint tap_turn = revolute(nozzle.tap_axis, tap_key.servo_end, same_way: true, limit: 0..90 deg, at: 0 deg)
@@ -435,6 +435,7 @@ assembly "Henna machine with turning tap" {
   fit thread_block_screw_c = threaded(block_screw_c, rail_block)
   fit thread_block_screw_d = threaded(block_screw_d, rail_block)
 
-  pose parked = [beam_slide: 185 mm, head_slide: 100 mm, lift_slide: 62 mm, lean: 0 deg, roll: 0 deg]
+  // why: parked on the left, because the electronics lid and its wire gap are under the right side and henna or water could drip there.
+  pose parked = [beam_slide: 185 mm, head_slide: -100 mm, lift_slide: 58 mm, lean: 0 deg, roll: 0 deg]
   pose drawing = [beam_slide: 60 mm, head_slide: 0 mm, lift_slide: 27 mm, lean: 0 deg, roll: 0 deg]
 }

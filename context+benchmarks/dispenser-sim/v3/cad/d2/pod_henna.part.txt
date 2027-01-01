@@ -4,7 +4,7 @@ part "Henna" {
   bought
   designation "Henna from any cone, squeezed in"
   color "#6b3f1d"
-  sketch half on xz { body = polygon([[0, 1 mm], [0.9 mm, 1 mm], [0.9 mm, 7.1 mm], [7.8 mm, 12.6 mm], [7.8 mm, 50 mm], [0, 50 mm]]) }
+  sketch half on xz { body = polygon([[0, 1 mm], [0.9 mm, 1 mm], [0.9 mm, 7.1 mm], [7.7 mm, 12.6 mm], [7.7 mm, 50 mm], [0, 50 mm]]) }
   paste = revolve(half, axis: y)
   frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

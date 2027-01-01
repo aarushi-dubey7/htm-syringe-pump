@@ -2,7 +2,7 @@ partdown 3
 part "Three-way tap" {
   material "Polycarbonate"
   bought
-  designation "3-way luer-lock stopcock, disposable, clear (buy a pack)"
+  designation "3-way luer-lock stopcock, rated 200 psi if possible (buy a pack)"
   // rough: outside sizes are typical ones, not measured. Measure yours before printing the holder.
   color "#dfe8ee"
   sketch ring_plan on xy(26 mm) { outline = circle(d: 10 mm) - circle(d: 2 mm) }
