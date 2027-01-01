@@ -150,7 +150,7 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Full lean and full roll the same way | Forbidden with the lift under 20 mm, because the tap servo can hit the cradle |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set Klipper’s own travel limits for each motor. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 66 mm in the current model. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
 
 ### What happens when something goes wrong
 
@@ -214,7 +214,9 @@ Write `planner` and `gatekeeper` with a preview that draws the planned path on s
 
 ### Changes this plan asks of the machine
 
-- [ ] **A mount for a small line laser** on the webcam bracket, angled about 30 to 40° from the camera’s view.
+All six fit in the working copy of the 3D model, which isn’t published yet. The touch plate, test card and waste cup share a stand to the right of the hand. The main electronics box has room to swap the LK4 board for a single ESP32 controller later.
+
+- [ ] **A mount for a small line laser** on the webcam bracket, 35° from upright, with its line running along the hand.
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
 - [ ] **Flat spots for four printed markers** on the cradle rim, about 15 mm square, visible to the cameras as the cradle rolls.
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
