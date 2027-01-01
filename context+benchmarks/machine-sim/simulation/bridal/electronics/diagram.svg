@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120" role="img" aria-labelledby="title desc">
+<title id="title">A2 motion controller and hardwired stop</title>
+<desc id="desc">Two linked contacts on the latching stop open motor and servo positives directly. A third opens the monitored restart loop. The USB-powered ESP32 times five step drivers and two servo signals.</desc>
+<defs>
+ <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#304b61"/></marker>
+ <marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08736e"/></marker>
+ <style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#19364b;font-size:19px}
+ .title{font-size:38px;font-weight:700;letter-spacing:-1px}
+ .sec{font-size:17px;font-weight:700;letter-spacing:2px;fill:#526779}
+ .label{font-size:21px;font-weight:700}
+ .small{font-size:17px;fill:#395166}
+ .note{font-size:18px;fill:#425e71}
+ .red{fill:#a22b22;font-weight:700}
+ .green{fill:#05675f;font-weight:700}
+ .power,.data,.cut,.control{stroke-width:1.6;rx:9}
+ .power{fill:#f1f5f8;stroke:#96aebb}
+ .data{fill:#edfaf7;stroke:#73b8af}
+ .cut{fill:#fff3ef;stroke:#d56e5a}
+ .control{fill:#fff9ed;stroke:#c8a265}
+ .wire,.sig,.bus{stroke:#304b61;stroke-width:2.5;fill:none;stroke-linejoin:round}
+ .wire{marker-end:url(#a)}
+ .sig{stroke:#08736e;marker-end:url(#b)}
+ </style>
+</defs>
+<rect width="1480" height="1120" fill="#ffffff"/>
+<text class="title" x="48" y="62">A2   /   Power and motion control</text>
+<text class="note" x="1432" y="59" text-anchor="end">Proposed connections  ·  check on the real part</text>
+<path d="M48 88H1432 M48 677H1432 M48 1030H1432" stroke="#cedae0" stroke-width="2"/>
+<text x="48" y="126" class="sec">01   POWER DISTRIBUTION</text>
+<text x="1432" y="126" text-anchor="end" class="red">S0a, S0b and S0c share one 22 mm latching button</text>
+<!-- Motor and servo positives. The vertical line at x=293 is the fused 24 V bus. -->
+<path class="bus" d="M250 203H293V577"/>
+<path class="wire" d="M293 203H333"/>
+<path class="wire" d="M293 326H333"/>
+<path class="wire" d="M293 448H333"/>
+<path class="wire" d="M293 577H333"/>
+<g fill="#304b61"><circle cx="293" cy="203" r="5"/><circle cx="293" cy="326" r="5"/><circle cx="293" cy="448" r="5"/></g>
+<rect class="power" x="48" y="158" width="202" height="90"/>
+<text x="149" y="195" text-anchor="middle" class="label">24 V supply</text>
+<text x="149" y="224" text-anchor="middle">F0  10 A</text>
+<g text-anchor="middle">
+<rect class="power" x="335" y="158" width="262" height="90"/>
+<text class="label" x="466" y="195">FM  6.3 A</text><text x="466" y="224">Motor feed  ·  24 V</text>
+<rect class="power" x="335" y="281" width="262" height="90"/>
+<text class="label" x="466" y="317">FB  2 A   →   5 V buck</text><text x="466" y="347">FS  4 A on output</text>
+<path class="wire" d="M597 203H647"/>
+<path class="wire" d="M597 326H647"/>
+<path class="wire" d="M831 203H882"/>
+<path class="wire" d="M831 326H882"/>
+<path class="wire" d="M1048 203H1097"/>
+<path class="wire" d="M1048 326H1097"/>
+<rect class="cut" x="649" y="158" width="182" height="90"/>
+<text x="740" y="195" class="red">S0a  ·  NC</text><text x="740" y="224">Opens 24 V</text>
+<rect class="cut" x="649" y="281" width="182" height="90"/>
+<text x="740" y="318" class="red">S0b  ·  NC</text><text x="740" y="347">Opens 5 V</text>
+<rect class="power" x="884" y="158" width="164" height="90"/>
+<text class="label" x="966" y="195">K1  ·  NO</text><text x="966" y="224">Pole 1</text>
+<rect class="power" x="884" y="281" width="164" height="90"/>
+<text class="label" x="966" y="318">K1  ·  NO</text><text x="966" y="347">Pole 2</text>
+<rect class="power" x="1099" y="158" width="333" height="90"/>
+<text class="label" x="1265" y="195">M+   /   Five drivers</text><text x="1265" y="224">F1–F5  ·  1.5 A each</text>
+<rect class="power" x="1099" y="281" width="333" height="90"/>
+<text class="label" x="1265" y="318">S+   /   Servos and U2</text><text x="1265" y="347">FS1–FS2  ·  2 A per servo</text>
+<rect class="power" x="335" y="408" width="262" height="80"/>
+<text class="label" x="466" y="441">FL  1 A</text><text x="466" y="469">24 V LED strip</text>
+<rect class="control" x="335" y="532" width="262" height="90"/>
+<text class="label" x="466" y="569">FC  0.5 A</text><text x="466" y="598">24 V control supply</text>
+<path class="wire" d="M597 577H647"/>
+<path class="wire" d="M910 577H954"/>
+<path class="wire" d="M1200 577H1244"/>
+<rect class="cut" x="649" y="532" width="261" height="90"/>
+<text class="red" x="779" y="568">S0c + tip switch</text><text x="779" y="597">Both NC + WD healthy</text>
+<rect class="control" x="956" y="532" width="244" height="90"/>
+<text class="label" x="1078" y="569">R1 reset module</text><text x="1078" y="598">Monitored reset</text>
+<rect class="control" x="1246" y="532" width="186" height="90"/>
+<text class="label" x="1339" y="569">K1 coil</text><text x="1339" y="598">Both poles</text>
+</g>
+<text x="650" y="435" class="label">The stop leaves the LED, buck, control supply and USB logic live.</text>
+<text x="650" y="466" class="note">R1 requires a fresh RESET and K1 mirror feedback. WD checks controller pulses.</text>
+<text x="48" y="654" class="small">NC = normally closed.   NO = normally open.   Route returns to common 0 V.   See wiring.csv for relay loops, individual fuses and discharge paths.</text>
+<text x="48" y="716" class="sec">02   COMMANDS AND FEEDBACK</text>
+<text x="1432" y="716" class="green" text-anchor="end">One timer drives the coordinated moves</text>
+<g text-anchor="middle">
+<rect class="data" x="48" y="749" width="305" height="112"/>
+<text class="label" x="200" y="783">Laptop + cameras</text>
+<text x="200" y="812">Phone and USB webcam</text>
+<text x="200" y="840">10 corrections per second</text>
+<path class="sig" d="M353 805H492"/>
+<path class="sig" d="M353 951H492"/>
+<path class="sig" d="M839 805H939"/>
+<path class="sig" d="M839 951H939"/>
+<path class="sig" d="M1180 805H1228"/>
+<path class="sig" d="M1180 951H1228"/>
+<text class="green" x="422" y="791">USB</text>
+<rect class="data" x="48" y="895" width="305" height="112"/>
+<text class="label" x="200" y="929">Position inputs</text>
+<text x="200" y="957">5 limits + roll Hall</text>
+<text x="200" y="984">Servo proofs + K1 status</text>
+<text class="green" x="422" y="937">3.3 V</text>
+<rect class="data" x="494" y="749" width="345" height="258"/>
+<text class="label" x="666" y="788">ESP32 WROOM-32</text>
+<text x="666" y="823">180 ms motion queue</text>
+<text x="666" y="853">5 ms correction updates</text>
+<text x="666" y="883">GPIO4 pulses to WD</text>
+<path d="M520 908H813" stroke="#9bcfc5"/>
+<text class="green" x="666" y="945">U1  ·  I²C expander</text>
+<text x="666" y="975">Extra inputs and driver enable</text>
+<text class="small" x="889" y="790">STEP/DIR</text>
+<text class="small" x="889" y="936">PWM</text>
+<rect class="data" x="941" y="749" width="239" height="112"/>
+<text class="label" x="1060" y="783">M+   /   D1–D5</text>
+<text x="1060" y="812">4 × A4988</text><text x="1060" y="840">1 × TMC2209</text>
+<rect class="data" x="941" y="895" width="239" height="112"/>
+<text class="label" x="1060" y="929">S+   /   U2</text>
+<text x="1060" y="957">3.3 to 5 V buffer</text><text x="1060" y="984">Off-state isolation</text>
+<rect class="data" x="1230" y="749" width="202" height="112"/>
+<text class="label" x="1331" y="783">Steppers</text><text x="1331" y="812">A, B, lift, roll</text><text x="1331" y="840">and pump</text>
+<rect class="data" x="1230" y="895" width="202" height="112"/>
+<text class="label" x="1331" y="929">Servos</text><text x="1331" y="957">Nozzle lean</text><text x="1331" y="984">and pinch valve</text>
+</g>
+<text class="label" x="48" y="1071">Before connecting loads</text>
+<text x="320" y="1071">Measure both switched rails with S0 pressed. Check for residual charge and signal backfeed.</text>
+</svg>

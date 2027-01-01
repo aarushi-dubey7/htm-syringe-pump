@@ -1,0 +1,6649 @@
+{
+  "joint_order": [
+    "cradle",
+    "beam",
+    "head",
+    "lift",
+    "nozzle"
+  ],
+  "units": "mm, degrees, percent of row area",
+  "sampled_hull_points": [
+    32768,
+    65536
+  ],
+  "seeds": [
+    812,
+    1312
+  ],
+  "roll_grid_deg": 1,
+  "method": "Conditional pose reach. Unobstructed 1 mm normal offset, angle and travel. Excludes path, sight and withdrawal requirements.",
+  "motion": "Joint linear, max 2 mm per axis and 1 degree, lifts at 82 mm. Pull 360 mm along -Y every tenth sample plus final park.",
+  "box_xyz": [
+    [
+      -215,
+      -150,
+      -98
+    ],
+    [
+      215,
+      292,
+      270
+    ]
+  ],
+  "sessions": {
+    "small_down": {
+      "assembly": {
+        "shaft_stop_gap": 3.0,
+        "ring_lateral_ridge_to_plate": 0.0,
+        "stop_to_post_y": 12.0,
+        "middle_to_stop_y": 37.8294,
+        "slab_above_plate": 0.3,
+        "lowest_finger_above_ridge": 0.00237,
+        "minimal_finger_ridge_sweep_gap": 3.84621,
+        "pivot_pin_gap": 1.0,
+        "servo_to_slide": 1.0,
+        "side_to_base": 0.2,
+        "ray_taper_distances_from_tip": [
+          1.0808955866238357,
+          0.15805518711481104
+        ],
+        "loose_at_zero_tolerance": [
+          "lean_servo.0",
+          "nozzle.0",
+          "nozzle.1",
+          "nozzle.2",
+          "nozzle.3",
+          "nozcam.0",
+          "nozcam.1",
+          "side.0",
+          "phone_arm.0",
+          "phone_arm.1",
+          "phone.0"
+        ],
+        "allowed_home_contacts": [
+          "floor.0/roller_blocks.0",
+          "floor.0/roller_blocks.1",
+          "floor.0/end_post.0",
+          "floor.0/roll_motor.3",
+          "floor.0/frame.0",
+          "floor.0/frame.1",
+          "floor.0/frame.2",
+          "floor.0/frame.3",
+          "floor.0/front.0",
+          "floor.0/front.1",
+          "cradle.25/rollers.0",
+          "cradle.34/rollers.1",
+          "shaft.0/end_post.0",
+          "shaft.1/roll_belt.0",
+          "shaft.1/roll_belt.1",
+          "hand.6/forearm.0",
+          "rollers.0/roller_blocks.2",
+          "rollers.1/roller_blocks.3",
+          "roll_motor.2/roll_belt.0",
+          "roll_motor.2/roll_belt.1",
+          "frame.4/xy_motors.0",
+          "frame.4/belts.4",
+          "frame.4/beam.3",
+          "frame.4/beam.4",
+          "frame.5/xy_motors.1",
+          "frame.5/belts.5",
+          "frame.5/beam.5",
+          "frame.5/beam.6",
+          "xy_motors.2/belts.0",
+          "xy_motors.2/belts.2",
+          "xy_motors.3/belts.1",
+          "xy_motors.3/belts.3",
+          "belts.0/x_belt.1",
+          "belts.3/x_belt.2",
+          "beam.0/x_belt.1",
+          "beam.0/x_belt.2",
+          "beam.0/x_belt.3",
+          "beam.0/x_belt.4",
+          "beam.0/head.1",
+          "beam.0/head.2",
+          "beam.0/head.3",
+          "beam.0/head.4",
+          "x_belt.0/head.8",
+          "head.6/lift.0",
+          "nozzle.3/nozcam.1",
+          "front.1/stop.0",
+          "side.0/phone_arm.0",
+          "phone_arm.1/phone.0"
+        ]
+      },
+      "path": {
+        "poses": 2973,
+        "midpoints": 1486,
+        "pulls": 299,
+        "draws": 398,
+        "steps": {
+          "park": 7,
+          "depart": 6,
+          "roll": 16,
+          "flip": 200,
+          "transfer": 516,
+          "lower": 898,
+          "draw": 398,
+          "lift": 892,
+          "return": 40
+        },
+        "strokes": [
+          {
+            "name": "edge ulnar",
+            "angle": 27.485,
+            "start": [
+              4.0,
+              95.93011,
+              -82.61762,
+              -5.83542,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              59.79081,
+              -82.61762,
+              -5.83542,
+              -50.0
+            ],
+            "length": 36.139
+          },
+          {
+            "name": "index ulnar",
+            "angle": 15.203,
+            "start": [
+              4.0,
+              127.14951,
+              -23.63375,
+              -7.52908,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              153.33221,
+              -15.95376,
+              -9.33238,
+              -50.0
+            ],
+            "length": 27.345
+          },
+          {
+            "name": "middle ulnar",
+            "angle": 4.673,
+            "start": [
+              4.0,
+              157.28383,
+              -44.40422,
+              -7.06703,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              133.33837,
+              -45.74018,
+              -5.98259,
+              -50.0
+            ],
+            "length": 24.007
+          },
+          {
+            "name": "ring ulnar",
+            "angle": 5.348,
+            "start": [
+              4.0,
+              126.96285,
+              -66.59865,
+              -4.76726,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              154.41122,
+              -70.34025,
+              -5.77189,
+              -50.0
+            ],
+            "length": 27.72
+          },
+          {
+            "name": "little ulnar",
+            "angle": 15.334,
+            "start": [
+              4.0,
+              133.00067,
+              -92.51281,
+              -5.37071,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              112.13271,
+              -84.66651,
+              -4.76481,
+              -50.0
+            ],
+            "length": 22.303
+          },
+          {
+            "name": "back4",
+            "angle": 15.25,
+            "start": [
+              -0.0,
+              96.38757,
+              24.45199,
+              22.76657,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              57.04605,
+              24.45199,
+              22.76657,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back5",
+            "angle": 9.127,
+            "start": [
+              -0.0,
+              57.04605,
+              19.37379,
+              23.83871,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              96.38757,
+              19.37379,
+              23.83871,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back6",
+            "angle": 4.557,
+            "start": [
+              -0.0,
+              96.38757,
+              13.22588,
+              24.55344,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              57.04605,
+              13.22588,
+              24.55344,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back7",
+            "angle": 1.038,
+            "start": [
+              -0.0,
+              57.04605,
+              4.92512,
+              24.91095,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              96.38757,
+              4.92512,
+              24.91095,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back8",
+            "angle": 1.038,
+            "start": [
+              -0.0,
+              96.38757,
+              -4.92512,
+              24.91095,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              57.04605,
+              -4.92512,
+              24.91095,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back9",
+            "angle": 4.557,
+            "start": [
+              -0.0,
+              57.04605,
+              -13.22588,
+              24.55344,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              96.38757,
+              -13.22588,
+              24.55344,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back10",
+            "angle": 9.127,
+            "start": [
+              -0.0,
+              96.38757,
+              -19.37379,
+              23.83871,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              57.04605,
+              -19.37379,
+              23.83871,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "back11",
+            "angle": 15.25,
+            "start": [
+              -0.0,
+              57.04605,
+              -24.45199,
+              22.76657,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              96.38757,
+              -24.45199,
+              22.76657,
+              0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "thumb top",
+            "angle": 11.947,
+            "start": [
+              -0.0,
+              70.91187,
+              50.8761,
+              17.7671,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              42.63993,
+              38.17387,
+              19.92893,
+              0.0
+            ],
+            "length": 31.07
+          },
+          {
+            "name": "index top",
+            "angle": 11.75,
+            "start": [
+              -0.0,
+              111.79136,
+              28.6254,
+              20.67112,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              151.37371,
+              39.10996,
+              18.265,
+              0.0
+            ],
+            "length": 41.018
+          },
+          {
+            "name": "middle top",
+            "angle": 11.649,
+            "start": [
+              -0.0,
+              157.07567,
+              10.9954,
+              18.61469,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              117.80432,
+              9.74303,
+              20.67219,
+              0.0
+            ],
+            "length": 39.345
+          },
+          {
+            "name": "ring top",
+            "angle": 11.736,
+            "start": [
+              -0.0,
+              114.69049,
+              -8.98576,
+              20.24392,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              155.65536,
+              -15.69694,
+              17.83778,
+              0.0
+            ],
+            "length": 41.581
+          },
+          {
+            "name": "little top",
+            "angle": 11.825,
+            "start": [
+              -0.0,
+              135.66358,
+              -38.74463,
+              16.49426,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              104.71789,
+              -26.21208,
+              18.60532,
+              0.0
+            ],
+            "length": 33.454
+          },
+          {
+            "name": "edge radial",
+            "angle": 27.485,
+            "start": [
+              -4.0,
+              95.93011,
+              82.61762,
+              -5.83542,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              87.23838,
+              82.61762,
+              -5.83542,
+              50.0
+            ],
+            "length": 8.692
+          },
+          {
+            "name": "thumb radial",
+            "angle": 17.236,
+            "start": [
+              -4.0,
+              68.41945,
+              103.32538,
+              -4.27827,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              42.6116,
+              92.33064,
+              -3.50566,
+              50.0
+            ],
+            "length": 28.063
+          },
+          {
+            "name": "index radial",
+            "angle": 10.119,
+            "start": [
+              -4.0,
+              123.47599,
+              84.48916,
+              -3.27366,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              150.00759,
+              91.06118,
+              -4.08036,
+              50.0
+            ],
+            "length": 27.345
+          },
+          {
+            "name": "middle radial",
+            "angle": 2.395,
+            "start": [
+              -4.0,
+              156.80313,
+              63.2943,
+              -5.7461,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              132.81906,
+              62.86099,
+              -4.78538,
+              50.0
+            ],
+            "length": 24.007
+          },
+          {
+            "name": "ring radial",
+            "angle": 10.198,
+            "start": [
+              -4.0,
+              129.04172,
+              41.15987,
+              -6.54611,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              156.2819,
+              36.28027,
+              -8.1536,
+              50.0
+            ],
+            "length": 27.72
+          },
+          {
+            "name": "little radial",
+            "angle": 20.605,
+            "start": [
+              -4.0,
+              137.15606,
+              12.85159,
+              -10.94117,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              116.65871,
+              21.4641,
+              -9.18435,
+              50.0
+            ],
+            "length": 22.303
+          }
+        ],
+        "max_angle": 27.4851,
+        "max_surface_error": 3.197442310920451e-14,
+        "camera_blocks": {
+          "nozzle.0": 2973
+        },
+        "skin_occlusions": [],
+        "strict_loose": {
+          "lean_servo.0": 2973,
+          "nozzle.0": 2973,
+          "nozzle.1": 2973,
+          "nozzle.2": 2973,
+          "nozzle.3": 2973,
+          "nozcam.0": 2973,
+          "nozcam.1": 2973,
+          "side.0": 2973,
+          "phone_arm.0": 2973,
+          "phone_arm.1": 2973,
+          "phone.0": 2973,
+          "cradle.0": 12,
+          "cradle.1": 12,
+          "cradle.2": 12,
+          "cradle.3": 12,
+          "cradle.4": 12,
+          "cradle.5": 12,
+          "cradle.6": 12,
+          "cradle.7": 12,
+          "cradle.8": 12,
+          "cradle.9": 12,
+          "cradle.10": 12,
+          "cradle.11": 12,
+          "cradle.12": 12,
+          "cradle.13": 12,
+          "cradle.14": 12,
+          "cradle.15": 12,
+          "cradle.16": 12,
+          "cradle.17": 12,
+          "cradle.18": 12,
+          "cradle.19": 12,
+          "cradle.20": 12,
+          "cradle.21": 12,
+          "cradle.22": 12,
+          "cradle.23": 12,
+          "cradle.24": 12,
+          "cradle.25": 12,
+          "cradle.26": 12,
+          "cradle.27": 12,
+          "cradle.28": 12,
+          "cradle.29": 12,
+          "cradle.30": 12,
+          "cradle.31": 12,
+          "cradle.32": 12,
+          "cradle.33": 12,
+          "cradle.34": 12,
+          "cradle.35": 12,
+          "cradle.36": 12,
+          "cradle.37": 12,
+          "cradle.38": 12,
+          "cradle.39": 12,
+          "cradle.40": 12,
+          "cradle.41": 12,
+          "cradle.42": 12,
+          "cradle.43": 12,
+          "cradle.44": 12,
+          "cradle.45": 12,
+          "cradle.46": 12,
+          "cradle.47": 12,
+          "cradle.48": 12,
+          "cradle.49": 12
+        },
+        "counts": {
+          "outside": {
+            "forearm.0": 2973,
+            "side.0": 2973,
+            "stop.0": 2973,
+            "stop.1": 2973,
+            "phone_arm.0": 2973,
+            "phone_arm.1": 2973,
+            "phone.0": 2973
+          }
+        },
+        "first": {
+          "outside": {
+            "forearm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "side.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "hardware_bounds": [
+          [
+            -221.2,
+            -174.0,
+            -98.0
+          ],
+          [
+            215.0,
+            292.0,
+            307.0
+          ]
+        ],
+        "roll_lean_travel": [
+          16.0,
+          200.0
+        ]
+      },
+      "stress": {
+        "rejected_draws": [],
+        "front_probe": {
+          "q": [
+            0.0,
+            -30.0,
+            0.0,
+            82.0,
+            0.0
+          ],
+          "hits": [
+            "nozcam.0/front.2"
+          ],
+          "camera": [
+            -12.0,
+            -158.0,
+            128.0,
+            12.0,
+            -136.0,
+            150.0
+          ],
+          "header": [
+            -95.0,
+            -150.0,
+            110.0,
+            95.0,
+            -144.0,
+            270.0
+          ],
+          "after_beam_minus15": []
+        },
+        "low_beam": {
+          "q": [
+            0.0,
+            -70.0,
+            0.0,
+            60.0,
+            0.0
+          ],
+          "hits": [
+            "nozzle.3/front.2",
+            "nozcam.1/front.2"
+          ]
+        },
+        "escape": {
+          "counts": {
+            "tested": 2563
+          },
+          "first": {}
+        }
+      },
+      "reach": {
+        "back": {
+          "area_mm2": 4870.31,
+          "samples": 8557,
+          "20": {
+            "reached": 100.0
+          },
+          "30": {
+            "reached": 100.0
+          }
+        },
+        "finger sides": {
+          "area_mm2": 2474.14,
+          "samples": 4347,
+          "20": {
+            "reached": 65.723,
+            "angle": 18.956,
+            "thumb/nozcam": 4.164,
+            "palm slab/nozzle": 2.346,
+            "little/nozzle": 0.851,
+            "middle/nozzle": 0.207,
+            "index/nozzle": 3.842,
+            "ring/nozzle": 3.911
+          },
+          "30": {
+            "reached": 84.058,
+            "palm slab/nozzle": 3.865,
+            "thumb/nozcam": 2.346,
+            "little/nozzle": 0.207,
+            "palm slab/nozcam": 2.761,
+            "index/nozzle": 2.116,
+            "ring/nozzle": 2.369,
+            "middle/nozzle": 2.277
+          }
+        },
+        "fingertips": {
+          "area_mm2": 479.23,
+          "samples": 842,
+          "20": {
+            "reached": 33.729,
+            "angle": 66.271
+          },
+          "30": {
+            "reached": 48.812,
+            "angle": 51.188
+          }
+        },
+        "flat cap ends": {
+          "area_mm2": 7.97,
+          "samples": 14,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "flat slab ends": {
+          "area_mm2": 552.94,
+          "samples": 1943,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "hand edges": {
+          "area_mm2": 885.04,
+          "samples": 1555,
+          "20": {
+            "reached": 80.257,
+            "angle": 13.955,
+            "thumb/nozzle": 5.788
+          },
+          "30": {
+            "reached": 96.334,
+            "thumb/nozzle": 3.666
+          }
+        },
+        "thumb": {
+          "area_mm2": 1524.21,
+          "samples": 2678,
+          "20": {
+            "angle": 38.125,
+            "reached": 61.464,
+            "palm slab/nozzle": 0.411
+          },
+          "30": {
+            "reached": 80.209,
+            "palm slab/nozzle": 5.676,
+            "angle": 14.115
+          }
+        },
+        "tops": {
+          "area_mm2": 2486.09,
+          "samples": 4368,
+          "20": {
+            "reached": 98.329,
+            "palm slab/nozzle": 1.671
+          },
+          "30": {
+            "reached": 98.329,
+            "palm slab/nozzle": 1.671
+          }
+        },
+        "wrist": {
+          "area_mm2": 832.11,
+          "samples": 1462,
+          "20": {
+            "angle": 25.718,
+            "reached": 72.435,
+            "palm slab/nozzle": 1.847
+          },
+          "30": {
+            "reached": 92.476,
+            "palm slab/nozzle": 1.984,
+            "angle": 5.54
+          }
+        },
+        "total": {
+          "area_mm2": 14112.05,
+          "samples": 25766,
+          "20": {
+            "reached": 80.445,
+            "angle": 16.058,
+            "palm slab/nozzle": 0.859,
+            "thumb/nozcam": 0.73,
+            "little/nozzle": 0.149,
+            "middle/nozzle": 0.036,
+            "index/nozzle": 0.674,
+            "ring/nozzle": 0.686,
+            "thumb/nozzle": 0.363
+          },
+          "30": {
+            "reached": 88.387,
+            "angle": 7.564,
+            "palm slab/nozzle": 1.702,
+            "thumb/nozcam": 0.411,
+            "little/nozzle": 0.036,
+            "palm slab/nozcam": 0.484,
+            "index/nozzle": 0.371,
+            "thumb/nozzle": 0.23,
+            "ring/nozzle": 0.415,
+            "middle/nozzle": 0.399
+          }
+        },
+        "excluding_flat": {
+          "area_mm2": 13551.15,
+          "samples": 23809,
+          "20": {
+            "reached": 83.775,
+            "palm slab/nozzle": 0.895,
+            "angle": 12.583,
+            "thumb/nozcam": 0.76,
+            "little/nozzle": 0.155,
+            "middle/nozzle": 0.038,
+            "index/nozzle": 0.701,
+            "ring/nozzle": 0.714,
+            "thumb/nozzle": 0.378
+          },
+          "30": {
+            "reached": 92.045,
+            "palm slab/nozzle": 1.772,
+            "angle": 3.738,
+            "thumb/nozcam": 0.428,
+            "little/nozzle": 0.038,
+            "palm slab/nozcam": 0.504,
+            "index/nozzle": 0.386,
+            "thumb/nozzle": 0.239,
+            "ring/nozzle": 0.433,
+            "middle/nozzle": 0.416
+          }
+        },
+        "half_count": {
+          "area_mm2": 14114.62,
+          "samples": 12882,
+          "20": {
+            "reached": 80.406,
+            "angle": 15.997,
+            "palm slab/nozzle": 0.944,
+            "thumb/nozcam": 0.71,
+            "little/nozzle": 0.177,
+            "middle/nozzle": 0.032,
+            "index/nozzle": 0.686,
+            "ring/nozzle": 0.669,
+            "thumb/nozzle": 0.379
+          },
+          "30": {
+            "reached": 88.366,
+            "angle": 7.52,
+            "palm slab/nozzle": 1.726,
+            "thumb/nozcam": 0.411,
+            "little/nozzle": 0.04,
+            "palm slab/nozcam": 0.492,
+            "index/nozzle": 0.379,
+            "thumb/nozzle": 0.242,
+            "ring/nozzle": 0.395,
+            "middle/nozzle": 0.427
+          }
+        }
+      },
+      "other_seed": {
+        "area_mm2": 14081.6,
+        "samples": 12849,
+        "20": {
+          "reached": 80.555,
+          "index/nozzle": 0.703,
+          "little/nozzle": 0.146,
+          "angle": 15.961,
+          "thumb/nozzle": 0.34,
+          "thumb/nozcam": 0.728,
+          "palm slab/nozzle": 0.833,
+          "ring/nozzle": 0.687,
+          "middle/nozzle": 0.049
+        },
+        "30": {
+          "reached": 88.428,
+          "palm slab/nozzle": 1.778,
+          "thumb/nozzle": 0.251,
+          "angle": 7.449,
+          "palm slab/nozcam": 0.437,
+          "thumb/nozcam": 0.404,
+          "ring/nozzle": 0.396,
+          "middle/nozzle": 0.428,
+          "index/nozzle": 0.38,
+          "little/nozzle": 0.049
+        }
+      },
+      "max_relative_change_pct": 0.13673938715894543
+    },
+    "small_up": {
+      "assembly": {
+        "shaft_stop_gap": 3.0,
+        "ring_lateral_ridge_to_plate": 0.0,
+        "stop_to_post_y": 12.0,
+        "middle_to_stop_y": 37.8294,
+        "slab_above_plate": 13.789,
+        "lowest_finger_above_ridge": 12.60312,
+        "minimal_finger_ridge_sweep_gap": 17.1966,
+        "pivot_pin_gap": 1.0,
+        "servo_to_slide": 1.0,
+        "side_to_base": 0.2,
+        "ray_taper_distances_from_tip": [
+          1.0808955866238357,
+          0.15805518711481104
+        ],
+        "loose_at_zero_tolerance": [
+          "lean_servo.0",
+          "nozzle.0",
+          "nozzle.1",
+          "nozzle.2",
+          "nozzle.3",
+          "nozcam.0",
+          "nozcam.1",
+          "side.0",
+          "phone_arm.0",
+          "phone_arm.1",
+          "phone.0"
+        ],
+        "allowed_home_contacts": [
+          "floor.0/roller_blocks.0",
+          "floor.0/roller_blocks.1",
+          "floor.0/end_post.0",
+          "floor.0/roll_motor.3",
+          "floor.0/frame.0",
+          "floor.0/frame.1",
+          "floor.0/frame.2",
+          "floor.0/frame.3",
+          "floor.0/front.0",
+          "floor.0/front.1",
+          "cradle.25/rollers.0",
+          "cradle.34/rollers.1",
+          "shaft.0/end_post.0",
+          "shaft.1/roll_belt.0",
+          "shaft.1/roll_belt.1",
+          "hand.6/forearm.0",
+          "rollers.0/roller_blocks.2",
+          "rollers.1/roller_blocks.3",
+          "roll_motor.2/roll_belt.0",
+          "roll_motor.2/roll_belt.1",
+          "frame.4/xy_motors.0",
+          "frame.4/belts.4",
+          "frame.4/beam.3",
+          "frame.4/beam.4",
+          "frame.5/xy_motors.1",
+          "frame.5/belts.5",
+          "frame.5/beam.5",
+          "frame.5/beam.6",
+          "xy_motors.2/belts.0",
+          "xy_motors.2/belts.2",
+          "xy_motors.3/belts.1",
+          "xy_motors.3/belts.3",
+          "belts.0/x_belt.1",
+          "belts.3/x_belt.2",
+          "beam.0/x_belt.1",
+          "beam.0/x_belt.2",
+          "beam.0/x_belt.3",
+          "beam.0/x_belt.4",
+          "beam.0/head.1",
+          "beam.0/head.2",
+          "beam.0/head.3",
+          "beam.0/head.4",
+          "x_belt.0/head.8",
+          "head.6/lift.0",
+          "nozzle.3/nozcam.1",
+          "front.1/stop.0",
+          "side.0/phone_arm.0",
+          "phone_arm.1/phone.0"
+        ]
+      },
+      "path": {
+        "poses": 2591,
+        "midpoints": 1295,
+        "pulls": 260,
+        "draws": 400,
+        "steps": {
+          "park": 7,
+          "depart": 6,
+          "roll": 16,
+          "flip": 200,
+          "transfer": 466,
+          "lower": 716,
+          "draw": 400,
+          "lift": 718,
+          "return": 62
+        },
+        "strokes": [
+          {
+            "name": "edge ulnar",
+            "angle": 27.485,
+            "start": [
+              -4.0,
+              95.93011,
+              81.67667,
+              7.62072,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              59.79081,
+              81.67667,
+              7.62072,
+              50.0
+            ],
+            "length": 36.139
+          },
+          {
+            "name": "index ulnar",
+            "angle": 13.328,
+            "start": [
+              -4.0,
+              126.87855,
+              22.70889,
+              6.74972,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              153.08698,
+              14.90785,
+              6.5775,
+              50.0
+            ],
+            "length": 27.345
+          },
+          {
+            "name": "middle ulnar",
+            "angle": 3.259,
+            "start": [
+              -4.0,
+              157.05236,
+              43.32539,
+              8.48377,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              133.08831,
+              44.75133,
+              8.29138,
+              50.0
+            ],
+            "length": 24.007
+          },
+          {
+            "name": "ring ulnar",
+            "angle": 7.016,
+            "start": [
+              -4.0,
+              126.70343,
+              65.55964,
+              9.50352,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              154.17778,
+              69.19125,
+              10.13074,
+              50.0
+            ],
+            "length": 27.72
+          },
+          {
+            "name": "little ulnar",
+            "angle": 17.57,
+            "start": [
+              -4.0,
+              132.74533,
+              91.17498,
+              12.30111,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              111.8546,
+              83.43371,
+              11.2748,
+              50.0
+            ],
+            "length": 22.303
+          },
+          {
+            "name": "palm4",
+            "angle": 15.25,
+            "start": [
+              0.0,
+              96.38757,
+              -24.45199,
+              36.25558,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              57.04605,
+              -24.45199,
+              36.25558,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm5",
+            "angle": 9.127,
+            "start": [
+              0.0,
+              57.04605,
+              -19.37379,
+              37.32772,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              96.38757,
+              -19.37379,
+              37.32772,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm6",
+            "angle": 4.557,
+            "start": [
+              0.0,
+              96.38757,
+              -13.22588,
+              38.04245,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              57.04605,
+              -13.22588,
+              38.04245,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm7",
+            "angle": 1.038,
+            "start": [
+              0.0,
+              57.04605,
+              -4.92512,
+              38.39996,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              96.38757,
+              -4.92512,
+              38.39996,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm8",
+            "angle": 1.038,
+            "start": [
+              0.0,
+              96.38757,
+              4.92512,
+              38.39996,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              57.04605,
+              4.92512,
+              38.39996,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm9",
+            "angle": 4.557,
+            "start": [
+              0.0,
+              57.04605,
+              13.22588,
+              38.04245,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              96.38757,
+              13.22588,
+              38.04245,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm10",
+            "angle": 9.127,
+            "start": [
+              0.0,
+              96.38757,
+              19.37379,
+              37.32772,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              57.04605,
+              19.37379,
+              37.32772,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "palm11",
+            "angle": 15.25,
+            "start": [
+              0.0,
+              57.04605,
+              24.45199,
+              36.25558,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              96.38757,
+              24.45199,
+              36.25558,
+              -0.0
+            ],
+            "length": 39.342
+          },
+          {
+            "name": "thumb underside",
+            "angle": 11.243,
+            "start": [
+              0.0,
+              70.34515,
+              -50.61683,
+              37.26747,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              42.00476,
+              -37.88328,
+              37.22485,
+              -0.0
+            ],
+            "length": 31.07
+          },
+          {
+            "name": "index underside",
+            "angle": 11.245,
+            "start": [
+              0.0,
+              111.2903,
+              -28.4896,
+              34.16188,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              150.9408,
+              -38.99263,
+              34.20909,
+              -0.0
+            ],
+            "length": 41.018
+          },
+          {
+            "name": "middle underside",
+            "angle": 11.246,
+            "start": [
+              0.0,
+              156.66702,
+              -10.98028,
+              34.20286,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              117.3419,
+              -9.72592,
+              34.16258,
+              -0.0
+            ],
+            "length": 39.345
+          },
+          {
+            "name": "ring underside",
+            "angle": 11.245,
+            "start": [
+              0.0,
+              114.20959,
+              8.90977,
+              33.73463,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              155.24325,
+              15.63182,
+              33.78183,
+              -0.0
+            ],
+            "length": 41.581
+          },
+          {
+            "name": "little underside",
+            "angle": 11.258,
+            "start": [
+              0.0,
+              135.21281,
+              38.56483,
+              34.21635,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              104.20681,
+              26.00823,
+              33.87407,
+              -0.0
+            ],
+            "length": 33.454
+          },
+          {
+            "name": "edge radial",
+            "angle": 27.485,
+            "start": [
+              4.0,
+              95.93011,
+              -81.67667,
+              7.62072,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              87.23838,
+              -81.67667,
+              7.62072,
+              -50.0
+            ],
+            "length": 8.692
+          },
+          {
+            "name": "thumb radial",
+            "angle": 19.391,
+            "start": [
+              4.0,
+              68.09843,
+              -101.8186,
+              15.16434,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              42.25556,
+              -90.94677,
+              13.94958,
+              -50.0
+            ],
+            "length": 28.063
+          },
+          {
+            "name": "index radial",
+            "angle": 11.918,
+            "start": [
+              4.0,
+              123.20503,
+              -83.41779,
+              10.9949,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              149.76237,
+              -89.88267,
+              11.82025,
+              -50.0
+            ],
+            "length": 27.345
+          },
+          {
+            "name": "middle radial",
+            "angle": 2.484,
+            "start": [
+              4.0,
+              156.57165,
+              -62.19838,
+              9.8035,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              132.569,
+              -61.85367,
+              9.48729,
+              -50.0
+            ],
+            "length": 24.007
+          },
+          {
+            "name": "ring radial",
+            "angle": 8.371,
+            "start": [
+              4.0,
+              128.7823,
+              -40.20266,
+              7.73038,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              156.04846,
+              -35.20487,
+              7.75418,
+              -50.0
+            ],
+            "length": 27.72
+          },
+          {
+            "name": "little radial",
+            "angle": 18.304,
+            "start": [
+              4.0,
+              136.90072,
+              -11.71696,
+              6.74486,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              116.3806,
+              -20.45262,
+              6.87074,
+              -50.0
+            ],
+            "length": 22.303
+          }
+        ],
+        "max_angle": 27.4851,
+        "max_surface_error": 6.557875280851203e-14,
+        "camera_blocks": {
+          "nozzle.0": 2591,
+          "hand.1": 2
+        },
+        "skin_occlusions": [
+          {
+            "index": 1899,
+            "move": "draw",
+            "q": [
+              4.0,
+              88.687,
+              -81.67667,
+              7.62072,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              20.92326458606272,
+              20.067236794858683
+            ]
+          },
+          {
+            "index": 1900,
+            "move": "draw",
+            "q": [
+              4.0,
+              87.23838,
+              -81.67667,
+              7.62072,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              21.396024826970024,
+              16.93027323128635
+            ]
+          }
+        ],
+        "strict_loose": {
+          "lean_servo.0": 2591,
+          "nozzle.0": 2591,
+          "nozzle.1": 2591,
+          "nozzle.2": 2591,
+          "nozzle.3": 2591,
+          "nozcam.0": 2591,
+          "nozcam.1": 2591,
+          "side.0": 2591,
+          "phone_arm.0": 2591,
+          "phone_arm.1": 2591,
+          "phone.0": 2591,
+          "cradle.0": 12,
+          "cradle.1": 12,
+          "cradle.2": 12,
+          "cradle.3": 12,
+          "cradle.4": 12,
+          "cradle.5": 12,
+          "cradle.6": 12,
+          "cradle.7": 12,
+          "cradle.8": 12,
+          "cradle.9": 12,
+          "cradle.10": 12,
+          "cradle.11": 12,
+          "cradle.12": 12,
+          "cradle.13": 12,
+          "cradle.14": 12,
+          "cradle.15": 12,
+          "cradle.16": 12,
+          "cradle.17": 12,
+          "cradle.18": 12,
+          "cradle.19": 12,
+          "cradle.20": 12,
+          "cradle.21": 12,
+          "cradle.22": 12,
+          "cradle.23": 12,
+          "cradle.24": 12,
+          "cradle.25": 12,
+          "cradle.26": 12,
+          "cradle.27": 12,
+          "cradle.28": 12,
+          "cradle.29": 12,
+          "cradle.30": 12,
+          "cradle.31": 12,
+          "cradle.32": 12,
+          "cradle.33": 12,
+          "cradle.34": 12,
+          "cradle.35": 12,
+          "cradle.36": 12,
+          "cradle.37": 12,
+          "cradle.38": 12,
+          "cradle.39": 12,
+          "cradle.40": 12,
+          "cradle.41": 12,
+          "cradle.42": 12,
+          "cradle.43": 12,
+          "cradle.44": 12,
+          "cradle.45": 12,
+          "cradle.46": 12,
+          "cradle.47": 12,
+          "cradle.48": 12,
+          "cradle.49": 12
+        },
+        "counts": {
+          "outside": {
+            "forearm.0": 2591,
+            "side.0": 2591,
+            "stop.0": 2591,
+            "stop.1": 2591,
+            "phone_arm.0": 2591,
+            "phone_arm.1": 2591,
+            "phone.0": 2591
+          },
+          "ray_other": {
+            "hand.1": 2
+          }
+        },
+        "first": {
+          "outside": {
+            "forearm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "side.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            }
+          },
+          "ray_other": {
+            "hand.1": {
+              "index": 1899,
+              "move": "draw",
+              "q": [
+                4.0,
+                88.687,
+                -81.67667,
+                7.62072,
+                -50.0
+              ]
+            }
+          }
+        },
+        "hardware_bounds": [
+          [
+            -221.2,
+            -174.0,
+            -98.0
+          ],
+          [
+            215.0,
+            292.0,
+            307.0
+          ]
+        ],
+        "roll_lean_travel": [
+          16.0,
+          200.0
+        ]
+      },
+      "stress": {
+        "rejected_draws": [
+          {
+            "index": 1916,
+            "move": "draw",
+            "q": [
+              12.0,
+              81.29141,
+              -79.07996,
+              12.21961,
+              -50.0
+            ],
+            "stroke": "edge radial",
+            "hit": "hand.1/nozzle.0",
+            "angle": 19.4851
+          }
+        ],
+        "front_probe": {
+          "q": [
+            0.0,
+            -30.0,
+            0.0,
+            82.0,
+            0.0
+          ],
+          "hits": [
+            "nozcam.0/front.2"
+          ],
+          "camera": [
+            -12.0,
+            -158.0,
+            128.0,
+            12.0,
+            -136.0,
+            150.0
+          ],
+          "header": [
+            -95.0,
+            -150.0,
+            110.0,
+            95.0,
+            -144.0,
+            270.0
+          ],
+          "after_beam_minus15": []
+        },
+        "low_beam": {
+          "q": [
+            0.0,
+            -70.0,
+            0.0,
+            60.0,
+            0.0
+          ],
+          "hits": [
+            "nozzle.3/front.2",
+            "nozcam.1/front.2"
+          ]
+        },
+        "escape": {
+          "counts": {
+            "tested": 2707
+          },
+          "first": {}
+        }
+      },
+      "reach": {
+        "finger sides": {
+          "area_mm2": 2464.47,
+          "samples": 4330,
+          "20": {
+            "palm slab/nozzle": 2.402,
+            "reached": 67.46,
+            "ring/nozzle": 4.111,
+            "little/nozzle": 3.002,
+            "angle": 14.758,
+            "thumb/nozcam": 4.042,
+            "index/nozzle": 4.088,
+            "middle/nozzle": 0.139
+          },
+          "30": {
+            "palm slab/nozzle": 3.857,
+            "reached": 85.404,
+            "ring/nozzle": 2.379,
+            "middle/nozzle": 2.102,
+            "index/nozzle": 2.217,
+            "thumb/nozcam": 2.286,
+            "palm slab/nozcam": 0.554,
+            "little/nozzle": 1.201
+          }
+        },
+        "fingertips": {
+          "area_mm2": 478.09,
+          "samples": 840,
+          "20": {
+            "reached": 35.238,
+            "angle": 64.762
+          },
+          "30": {
+            "reached": 49.881,
+            "angle": 50.119
+          }
+        },
+        "flat cap ends": {
+          "area_mm2": 19.92,
+          "samples": 35,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "flat slab ends": {
+          "area_mm2": 552.94,
+          "samples": 1943,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "hand edges": {
+          "area_mm2": 827.56,
+          "samples": 1454,
+          "20": {
+            "reached": 73.934,
+            "thumb/nozzle": 11.073,
+            "angle": 14.993
+          },
+          "30": {
+            "reached": 90.853,
+            "thumb/nozzle": 9.147
+          }
+        },
+        "palm": {
+          "area_mm2": 5035.93,
+          "samples": 8848,
+          "20": {
+            "reached": 99.808,
+            "thumb/nozzle": 0.192
+          },
+          "30": {
+            "reached": 99.842,
+            "thumb/nozzle": 0.158
+          }
+        },
+        "thumb": {
+          "area_mm2": 1615.85,
+          "samples": 2839,
+          "20": {
+            "reached": 60.796,
+            "angle": 39.204
+          },
+          "30": {
+            "reached": 83.022,
+            "angle": 13.385,
+            "palm slab/nozzle": 3.593
+          }
+        },
+        "undersides": {
+          "area_mm2": 2469.59,
+          "samples": 4339,
+          "20": {
+            "reached": 98.11,
+            "palm slab/nozzle": 1.89
+          },
+          "30": {
+            "reached": 98.11,
+            "palm slab/nozzle": 1.89
+          }
+        },
+        "wrist": {
+          "area_mm2": 922.04,
+          "samples": 1620,
+          "20": {
+            "reached": 93.889,
+            "palm slab/nozzle": 5.988,
+            "thumb/nozzle": 0.123
+          },
+          "30": {
+            "reached": 94.136,
+            "palm slab/nozzle": 5.864
+          }
+        },
+        "total": {
+          "area_mm2": 14386.39,
+          "samples": 26248,
+          "20": {
+            "reached": 81.605,
+            "palm slab/nozzle": 1.12,
+            "angle": 13.928,
+            "ring/nozzle": 0.704,
+            "little/nozzle": 0.514,
+            "thumb/nozzle": 0.712,
+            "thumb/nozcam": 0.692,
+            "index/nozzle": 0.7,
+            "middle/nozzle": 0.024
+          },
+          "30": {
+            "reached": 88.663,
+            "palm slab/nozzle": 1.764,
+            "angle": 7.151,
+            "ring/nozzle": 0.407,
+            "middle/nozzle": 0.36,
+            "thumb/nozzle": 0.582,
+            "index/nozzle": 0.38,
+            "thumb/nozcam": 0.392,
+            "palm slab/nozcam": 0.095,
+            "little/nozzle": 0.206
+          }
+        },
+        "excluding_flat": {
+          "area_mm2": 13813.53,
+          "samples": 24270,
+          "20": {
+            "reached": 84.99,
+            "palm slab/nozzle": 1.166,
+            "angle": 10.358,
+            "ring/nozzle": 0.733,
+            "little/nozzle": 0.536,
+            "thumb/nozzle": 0.742,
+            "thumb/nozcam": 0.721,
+            "index/nozzle": 0.729,
+            "middle/nozzle": 0.025
+          },
+          "30": {
+            "reached": 92.34,
+            "palm slab/nozzle": 1.838,
+            "angle": 3.3,
+            "ring/nozzle": 0.424,
+            "middle/nozzle": 0.375,
+            "thumb/nozzle": 0.606,
+            "index/nozzle": 0.396,
+            "thumb/nozcam": 0.408,
+            "palm slab/nozcam": 0.099,
+            "little/nozzle": 0.214
+          }
+        },
+        "half_count": {
+          "area_mm2": 14390.09,
+          "samples": 13124,
+          "20": {
+            "reached": 81.557,
+            "palm slab/nozzle": 1.139,
+            "angle": 13.903,
+            "ring/nozzle": 0.704,
+            "little/nozzle": 0.506,
+            "thumb/nozzle": 0.728,
+            "thumb/nozcam": 0.728,
+            "index/nozzle": 0.712,
+            "middle/nozzle": 0.024
+          },
+          "30": {
+            "reached": 88.66,
+            "palm slab/nozzle": 1.748,
+            "angle": 7.131,
+            "ring/nozzle": 0.427,
+            "middle/nozzle": 0.364,
+            "thumb/nozzle": 0.593,
+            "index/nozzle": 0.372,
+            "thumb/nozcam": 0.403,
+            "palm slab/nozcam": 0.103,
+            "little/nozzle": 0.198
+          }
+        }
+      },
+      "other_seed": {
+        "area_mm2": 14379.84,
+        "samples": 13111,
+        "20": {
+          "reached": 81.544,
+          "ring/nozzle": 0.681,
+          "angle": 13.952,
+          "index/nozzle": 0.689,
+          "palm slab/nozzle": 1.148,
+          "thumb/nozcam": 0.689,
+          "thumb/nozzle": 0.784,
+          "little/nozzle": 0.483,
+          "middle/nozzle": 0.032
+        },
+        "30": {
+          "reached": 88.597,
+          "angle": 7.136,
+          "index/nozzle": 0.356,
+          "ring/nozzle": 0.396,
+          "palm slab/nozzle": 1.813,
+          "thumb/nozzle": 0.633,
+          "thumb/nozcam": 0.404,
+          "middle/nozzle": 0.388,
+          "little/nozzle": 0.19,
+          "palm slab/nozcam": 0.087
+        }
+      },
+      "max_relative_change_pct": 0.07475032167147484
+    },
+    "medium_down": {
+      "assembly": {
+        "shaft_stop_gap": 3.0,
+        "ring_lateral_ridge_to_plate": 0.0,
+        "stop_to_post_y": 12.0,
+        "middle_to_stop_y": 16.5603,
+        "slab_above_plate": 0.3,
+        "lowest_finger_above_ridge": 0.50234,
+        "minimal_finger_ridge_sweep_gap": 5.44599,
+        "pivot_pin_gap": 1.0,
+        "servo_to_slide": 1.0,
+        "side_to_base": 0.2,
+        "ray_taper_distances_from_tip": [
+          1.0808955866238357,
+          0.15805518711481104
+        ],
+        "loose_at_zero_tolerance": [
+          "lean_servo.0",
+          "nozzle.0",
+          "nozzle.1",
+          "nozzle.2",
+          "nozzle.3",
+          "nozcam.0",
+          "nozcam.1",
+          "side.0",
+          "phone_arm.0",
+          "phone_arm.1",
+          "phone.0"
+        ],
+        "allowed_home_contacts": [
+          "floor.0/roller_blocks.0",
+          "floor.0/roller_blocks.1",
+          "floor.0/end_post.0",
+          "floor.0/roll_motor.3",
+          "floor.0/frame.0",
+          "floor.0/frame.1",
+          "floor.0/frame.2",
+          "floor.0/frame.3",
+          "floor.0/front.0",
+          "floor.0/front.1",
+          "cradle.25/rollers.0",
+          "cradle.34/rollers.1",
+          "shaft.0/end_post.0",
+          "shaft.1/roll_belt.0",
+          "shaft.1/roll_belt.1",
+          "hand.6/forearm.0",
+          "rollers.0/roller_blocks.2",
+          "rollers.1/roller_blocks.3",
+          "roll_motor.2/roll_belt.0",
+          "roll_motor.2/roll_belt.1",
+          "frame.4/xy_motors.0",
+          "frame.4/belts.4",
+          "frame.4/beam.3",
+          "frame.4/beam.4",
+          "frame.5/xy_motors.1",
+          "frame.5/belts.5",
+          "frame.5/beam.5",
+          "frame.5/beam.6",
+          "xy_motors.2/belts.0",
+          "xy_motors.2/belts.2",
+          "xy_motors.3/belts.1",
+          "xy_motors.3/belts.3",
+          "belts.0/x_belt.1",
+          "belts.3/x_belt.2",
+          "beam.0/x_belt.1",
+          "beam.0/x_belt.2",
+          "beam.0/x_belt.3",
+          "beam.0/x_belt.4",
+          "beam.0/head.1",
+          "beam.0/head.2",
+          "beam.0/head.3",
+          "beam.0/head.4",
+          "x_belt.0/head.8",
+          "head.6/lift.0",
+          "nozzle.3/nozcam.1",
+          "front.1/stop.0",
+          "side.0/phone_arm.0",
+          "phone_arm.1/phone.0"
+        ]
+      },
+      "path": {
+        "poses": 3111,
+        "midpoints": 1555,
+        "pulls": 312,
+        "draws": 512,
+        "steps": {
+          "park": 7,
+          "depart": 6,
+          "roll": 16,
+          "flip": 200,
+          "transfer": 590,
+          "lower": 866,
+          "draw": 512,
+          "lift": 870,
+          "return": 44
+        },
+        "strokes": [
+          {
+            "name": "edge ulnar",
+            "angle": 26.797,
+            "start": [
+              4.0,
+              101.18,
+              -89.92174,
+              -3.59524,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              52.2,
+              -89.92174,
+              -3.59524,
+              -50.0
+            ],
+            "length": 48.98
+          },
+          {
+            "name": "index ulnar",
+            "angle": 15.155,
+            "start": [
+              4.0,
+              139.27488,
+              -17.66134,
+              -5.97578,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              170.73557,
+              -8.39296,
+              -8.04847,
+              -50.0
+            ],
+            "length": 32.863
+          },
+          {
+            "name": "middle ulnar",
+            "angle": 4.561,
+            "start": [
+              4.0,
+              175.61479,
+              -42.92965,
+              -5.32315,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              146.84659,
+              -44.51438,
+              -4.09741,
+              -50.0
+            ],
+            "length": 28.838
+          },
+          {
+            "name": "ring ulnar",
+            "angle": 5.544,
+            "start": [
+              4.0,
+              139.28945,
+              -69.91218,
+              -2.59498,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              172.25546,
+              -74.49321,
+              -3.69922,
+              -50.0
+            ],
+            "length": 33.301
+          },
+          {
+            "name": "little ulnar",
+            "angle": 15.662,
+            "start": [
+              4.0,
+              146.61584,
+              -101.51782,
+              -3.10226,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              121.56797,
+              -91.96495,
+              -2.47134,
+              -50.0
+            ],
+            "length": 26.815
+          },
+          {
+            "name": "back4",
+            "angle": 14.141,
+            "start": [
+              -0.0,
+              101.8,
+              29.69174,
+              25.49671,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              48.48,
+              29.69174,
+              25.49671,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back5",
+            "angle": 8.445,
+            "start": [
+              -0.0,
+              48.48,
+              23.53924,
+              26.69695,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              101.8,
+              23.53924,
+              26.69695,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back6",
+            "angle": 4.213,
+            "start": [
+              -0.0,
+              101.8,
+              16.0778,
+              27.49848,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              48.48,
+              16.0778,
+              27.49848,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back7",
+            "angle": 0.959,
+            "start": [
+              -0.0,
+              48.48,
+              5.99048,
+              27.89987,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              101.8,
+              5.99048,
+              27.89987,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back8",
+            "angle": 0.959,
+            "start": [
+              -0.0,
+              101.8,
+              -5.99048,
+              27.89987,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              48.48,
+              -5.99048,
+              27.89987,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back9",
+            "angle": 4.213,
+            "start": [
+              -0.0,
+              48.48,
+              -16.0778,
+              27.49848,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              101.8,
+              -16.0778,
+              27.49848,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back10",
+            "angle": 8.445,
+            "start": [
+              -0.0,
+              101.8,
+              -23.53924,
+              26.69695,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              48.48,
+              -23.53924,
+              26.69695,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "back11",
+            "angle": 14.141,
+            "start": [
+              -0.0,
+              48.48,
+              -29.69174,
+              25.49671,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              101.8,
+              -29.69174,
+              25.49671,
+              0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "thumb top",
+            "angle": 11.858,
+            "start": [
+              -0.0,
+              72.0124,
+              61.87951,
+              19.86675,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              37.97396,
+              46.3007,
+              22.29891,
+              0.0
+            ],
+            "length": 37.513
+          },
+          {
+            "name": "index top",
+            "angle": 11.689,
+            "start": [
+              -0.0,
+              120.99384,
+              34.63979,
+              23.13332,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              168.5362,
+              47.38099,
+              20.42637,
+              0.0
+            ],
+            "length": 49.294
+          },
+          {
+            "name": "middle top",
+            "angle": 11.6,
+            "start": [
+              -0.0,
+              175.37329,
+              13.21901,
+              20.8196,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              128.19316,
+              11.6757,
+              23.13433,
+              0.0
+            ],
+            "length": 47.262
+          },
+          {
+            "name": "ring top",
+            "angle": 11.678,
+            "start": [
+              -0.0,
+              124.42285,
+              -11.09096,
+              22.65267,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              173.63755,
+              -19.19983,
+              19.9457,
+              0.0
+            ],
+            "length": 49.952
+          },
+          {
+            "name": "little top",
+            "angle": 11.755,
+            "start": [
+              -0.0,
+              149.58006,
+              -47.21283,
+              18.43448,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              112.41143,
+              -32.0234,
+              20.8095,
+              0.0
+            ],
+            "length": 40.223
+          },
+          {
+            "name": "edge radial",
+            "angle": 26.797,
+            "start": [
+              -4.0,
+              101.18,
+              89.92174,
+              -3.59524,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              89.4,
+              89.92174,
+              -3.59524,
+              50.0
+            ],
+            "length": 11.78
+          },
+          {
+            "name": "thumb radial",
+            "angle": 17.74,
+            "start": [
+              -4.0,
+              69.21557,
+              114.73882,
+              -1.79915,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              38.16222,
+              101.20698,
+              -1.01122,
+              50.0
+            ],
+            "length": 33.883
+          },
+          {
+            "name": "index radial",
+            "angle": 10.393,
+            "start": [
+              -4.0,
+              135.15824,
+              91.66705,
+              -0.8008,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              167.01513,
+              99.68997,
+              -1.66436,
+              50.0
+            ],
+            "length": 32.863
+          },
+          {
+            "name": "middle radial",
+            "angle": 2.351,
+            "start": [
+              -4.0,
+              175.07454,
+              65.92435,
+              -3.7152,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              146.26233,
+              65.35508,
+              -2.64009,
+              50.0
+            ],
+            "length": 28.838
+          },
+          {
+            "name": "ring radial",
+            "angle": 10.095,
+            "start": [
+              -4.0,
+              141.61433,
+              39.00905,
+              -4.75593,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              174.34425,
+              33.14809,
+              -6.59035,
+              50.0
+            ],
+            "length": 33.301
+          },
+          {
+            "name": "little radial",
+            "angle": 20.594,
+            "start": [
+              -4.0,
+              151.25397,
+              4.70903,
+              -9.87179,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              126.62668,
+              15.12243,
+              -7.84469,
+              50.0
+            ],
+            "length": 26.815
+          }
+        ],
+        "max_angle": 26.79734,
+        "max_surface_error": 2.842170943040401e-14,
+        "camera_blocks": {
+          "nozzle.0": 3111
+        },
+        "skin_occlusions": [],
+        "strict_loose": {
+          "lean_servo.0": 3111,
+          "nozzle.0": 3111,
+          "nozzle.1": 3111,
+          "nozzle.2": 3111,
+          "nozzle.3": 3111,
+          "nozcam.0": 3111,
+          "nozcam.1": 3111,
+          "side.0": 3111,
+          "phone_arm.0": 3111,
+          "phone_arm.1": 3111,
+          "phone.0": 3111,
+          "cradle.0": 12,
+          "cradle.1": 12,
+          "cradle.2": 12,
+          "cradle.3": 12,
+          "cradle.4": 12,
+          "cradle.5": 12,
+          "cradle.6": 12,
+          "cradle.7": 12,
+          "cradle.8": 12,
+          "cradle.9": 12,
+          "cradle.10": 12,
+          "cradle.11": 12,
+          "cradle.12": 12,
+          "cradle.13": 12,
+          "cradle.14": 12,
+          "cradle.15": 12,
+          "cradle.16": 12,
+          "cradle.17": 12,
+          "cradle.18": 12,
+          "cradle.19": 12,
+          "cradle.20": 12,
+          "cradle.21": 12,
+          "cradle.22": 12,
+          "cradle.23": 12,
+          "cradle.24": 12,
+          "cradle.25": 12,
+          "cradle.26": 12,
+          "cradle.27": 12,
+          "cradle.28": 12,
+          "cradle.29": 12,
+          "cradle.30": 12,
+          "cradle.31": 12,
+          "cradle.32": 12,
+          "cradle.33": 12,
+          "cradle.34": 12,
+          "cradle.35": 12,
+          "cradle.36": 12,
+          "cradle.37": 12,
+          "cradle.38": 12,
+          "cradle.39": 12,
+          "cradle.40": 12,
+          "cradle.41": 12,
+          "cradle.42": 12,
+          "cradle.43": 12,
+          "cradle.44": 12,
+          "cradle.45": 12,
+          "cradle.46": 12,
+          "cradle.47": 12,
+          "cradle.48": 12,
+          "cradle.49": 12
+        },
+        "counts": {
+          "outside": {
+            "forearm.0": 3111,
+            "side.0": 3111,
+            "stop.0": 3111,
+            "stop.1": 3111,
+            "phone_arm.0": 3111,
+            "phone_arm.1": 3111,
+            "phone.0": 3111
+          }
+        },
+        "first": {
+          "outside": {
+            "forearm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "side.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "hardware_bounds": [
+          [
+            -221.2,
+            -174.0,
+            -98.0
+          ],
+          [
+            215.0,
+            292.0,
+            307.0
+          ]
+        ],
+        "roll_lean_travel": [
+          16.0,
+          200.0
+        ]
+      },
+      "stress": {
+        "rejected_draws": [
+          {
+            "index": 2939,
+            "move": "draw",
+            "q": [
+              -12.0,
+              149.49488,
+              6.01228,
+              -15.56759,
+              50.0
+            ],
+            "stroke": "little radial",
+            "hit": "hand.0/nozcam.0",
+            "angle": 22.1348
+          }
+        ],
+        "front_probe": {
+          "q": [
+            0.0,
+            -30.0,
+            0.0,
+            82.0,
+            0.0
+          ],
+          "hits": [
+            "nozcam.0/front.2"
+          ],
+          "camera": [
+            -12.0,
+            -158.0,
+            128.0,
+            12.0,
+            -136.0,
+            150.0
+          ],
+          "header": [
+            -95.0,
+            -150.0,
+            110.0,
+            95.0,
+            -144.0,
+            270.0
+          ],
+          "after_beam_minus15": []
+        },
+        "low_beam": {
+          "q": [
+            0.0,
+            -70.0,
+            0.0,
+            60.0,
+            0.0
+          ],
+          "hits": [
+            "nozzle.3/front.2",
+            "nozcam.1/front.2"
+          ]
+        },
+        "escape": {
+          "counts": {
+            "tested": 2662,
+            "frozen_except_nozzle": 9
+          },
+          "first": {
+            "frozen_except_nozzle": {
+              "q": [
+                -50.0,
+                5.776503,
+                53.319986,
+                10.263685,
+                50.0
+              ],
+              "hits": [
+                "hand.1/lift.0",
+                "hand.1/nozcam.0"
+              ],
+              "skin": [
+                17.26266,
+                -60.412179,
+                21.029464
+              ],
+              "normal": [
+                0.968279,
+                0.188682,
+                0.163812
+              ]
+            }
+          }
+        }
+      },
+      "reach": {
+        "back": {
+          "area_mm2": 7295.82,
+          "samples": 9355,
+          "20": {
+            "reached": 99.979,
+            "thumb/nozzle": 0.021
+          },
+          "30": {
+            "reached": 100.0
+          }
+        },
+        "finger sides": {
+          "area_mm2": 3353.5,
+          "samples": 4300,
+          "20": {
+            "ring/nozzle": 3.093,
+            "angle": 18.884,
+            "reached": 68.628,
+            "palm slab/nozzle": 2.651,
+            "little/nozzle": 0.395,
+            "thumb/nozcam": 4.419,
+            "palm slab/nozcam": 1.907,
+            "index/nozzle": 0.023
+          },
+          "30": {
+            "ring/nozzle": 1.395,
+            "palm slab/nozcam": 4.163,
+            "reached": 87.0,
+            "palm slab/nozzle": 4.605,
+            "index/nozzle": 1.256,
+            "thumb/nozcam": 1.419,
+            "middle/nozzle": 0.163
+          }
+        },
+        "fingertips": {
+          "area_mm2": 602.85,
+          "samples": 773,
+          "20": {
+            "angle": 66.235,
+            "travel": 6.339,
+            "reached": 27.426
+          },
+          "30": {
+            "angle": 50.323,
+            "travel": 7.374,
+            "reached": 42.303
+          }
+        },
+        "flat cap ends": {
+          "area_mm2": 4.68,
+          "samples": 6,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "flat slab ends": {
+          "area_mm2": 829.8,
+          "samples": 2128,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "hand edges": {
+          "area_mm2": 1113.67,
+          "samples": 1428,
+          "20": {
+            "angle": 12.745,
+            "reached": 82.563,
+            "thumb/nozzle": 4.692
+          },
+          "30": {
+            "reached": 96.849,
+            "thumb/nozzle": 3.151
+          }
+        },
+        "thumb": {
+          "area_mm2": 2036.28,
+          "samples": 2611,
+          "20": {
+            "angle": 38.108,
+            "reached": 61.7,
+            "palm slab/nozzle": 0.191
+          },
+          "30": {
+            "reached": 81.042,
+            "angle": 13.367,
+            "palm slab/nozzle": 2.872,
+            "palm slab/lift": 2.719
+          }
+        },
+        "tops": {
+          "area_mm2": 3371.44,
+          "samples": 4323,
+          "20": {
+            "reached": 98.45,
+            "palm slab/nozzle": 1.55
+          },
+          "30": {
+            "reached": 98.45,
+            "palm slab/nozzle": 1.55
+          }
+        },
+        "wrist": {
+          "area_mm2": 1176.07,
+          "samples": 1508,
+          "20": {
+            "reached": 74.469,
+            "angle": 23.475,
+            "palm slab/nozzle": 2.056
+          },
+          "30": {
+            "reached": 92.308,
+            "angle": 5.438,
+            "palm slab/nozzle": 2.255
+          }
+        },
+        "total": {
+          "area_mm2": 19784.11,
+          "samples": 26432,
+          "20": {
+            "angle": 15.472,
+            "reached": 81.54,
+            "ring/nozzle": 0.524,
+            "palm slab/nozzle": 0.855,
+            "little/nozzle": 0.067,
+            "travel": 0.193,
+            "thumb/nozcam": 0.749,
+            "palm slab/nozcam": 0.323,
+            "thumb/nozzle": 0.272,
+            "index/nozzle": 0.004
+          },
+          "30": {
+            "angle": 7.45,
+            "reached": 88.97,
+            "ring/nozzle": 0.237,
+            "palm slab/nozcam": 0.706,
+            "palm slab/nozzle": 1.474,
+            "travel": 0.225,
+            "index/nozzle": 0.213,
+            "palm slab/lift": 0.28,
+            "thumb/nozcam": 0.24,
+            "thumb/nozzle": 0.177,
+            "middle/nozzle": 0.028
+          }
+        },
+        "excluding_flat": {
+          "area_mm2": 18949.63,
+          "samples": 24298,
+          "20": {
+            "reached": 85.13,
+            "angle": 11.75,
+            "ring/nozzle": 0.547,
+            "palm slab/nozzle": 0.893,
+            "little/nozzle": 0.07,
+            "travel": 0.202,
+            "thumb/nozcam": 0.782,
+            "palm slab/nozcam": 0.337,
+            "thumb/nozzle": 0.284,
+            "index/nozzle": 0.004
+          },
+          "30": {
+            "reached": 92.888,
+            "ring/nozzle": 0.247,
+            "palm slab/nozcam": 0.737,
+            "palm slab/nozzle": 1.539,
+            "angle": 3.375,
+            "travel": 0.235,
+            "index/nozzle": 0.222,
+            "palm slab/lift": 0.292,
+            "thumb/nozcam": 0.251,
+            "thumb/nozzle": 0.185,
+            "middle/nozzle": 0.029
+          }
+        },
+        "half_count": {
+          "area_mm2": 19751.35,
+          "samples": 13193,
+          "20": {
+            "angle": 15.439,
+            "reached": 81.584,
+            "ring/nozzle": 0.521,
+            "palm slab/nozzle": 0.813,
+            "little/nozzle": 0.063,
+            "travel": 0.229,
+            "thumb/nozcam": 0.758,
+            "palm slab/nozcam": 0.308,
+            "thumb/nozzle": 0.276,
+            "index/nozzle": 0.008
+          },
+          "30": {
+            "angle": 7.455,
+            "reached": 88.984,
+            "ring/nozzle": 0.253,
+            "palm slab/nozcam": 0.703,
+            "palm slab/nozzle": 1.39,
+            "travel": 0.261,
+            "index/nozzle": 0.213,
+            "palm slab/lift": 0.268,
+            "thumb/nozcam": 0.261,
+            "thumb/nozzle": 0.19,
+            "middle/nozzle": 0.024
+          }
+        }
+      },
+      "other_seed": {
+        "area_mm2": 19797.36,
+        "samples": 13221,
+        "20": {
+          "reached": 81.662,
+          "angle": 15.399,
+          "thumb/nozcam": 0.804,
+          "palm slab/nozcam": 0.276,
+          "ring/nozzle": 0.52,
+          "palm slab/nozzle": 0.812,
+          "thumb/nozzle": 0.307,
+          "little/nozzle": 0.063,
+          "travel": 0.15,
+          "index/nozzle": 0.008
+        },
+        "30": {
+          "reached": 88.982,
+          "angle": 7.394,
+          "index/nozzle": 0.221,
+          "palm slab/nozcam": 0.741,
+          "palm slab/nozzle": 1.387,
+          "travel": 0.189,
+          "thumb/nozcam": 0.284,
+          "palm slab/lift": 0.292,
+          "ring/nozzle": 0.252,
+          "thumb/nozzle": 0.228,
+          "middle/nozzle": 0.032
+        }
+      },
+      "max_relative_change_pct": 0.14961981849399053
+    },
+    "medium_up": {
+      "assembly": {
+        "shaft_stop_gap": 3.0,
+        "ring_lateral_ridge_to_plate": 0.0,
+        "stop_to_post_y": 12.0,
+        "middle_to_stop_y": 16.5603,
+        "slab_above_plate": 15.5143,
+        "lowest_finger_above_ridge": 14.71724,
+        "minimal_finger_ridge_sweep_gap": 20.53392,
+        "pivot_pin_gap": 1.0,
+        "servo_to_slide": 1.0,
+        "side_to_base": 0.2,
+        "ray_taper_distances_from_tip": [
+          1.0808955866238357,
+          0.15805518711481104
+        ],
+        "loose_at_zero_tolerance": [
+          "lean_servo.0",
+          "nozzle.0",
+          "nozzle.1",
+          "nozzle.2",
+          "nozzle.3",
+          "nozcam.0",
+          "nozcam.1",
+          "side.0",
+          "phone_arm.0",
+          "phone_arm.1",
+          "phone.0"
+        ],
+        "allowed_home_contacts": [
+          "floor.0/roller_blocks.0",
+          "floor.0/roller_blocks.1",
+          "floor.0/end_post.0",
+          "floor.0/roll_motor.3",
+          "floor.0/frame.0",
+          "floor.0/frame.1",
+          "floor.0/frame.2",
+          "floor.0/frame.3",
+          "floor.0/front.0",
+          "floor.0/front.1",
+          "cradle.25/rollers.0",
+          "cradle.34/rollers.1",
+          "shaft.0/end_post.0",
+          "shaft.1/roll_belt.0",
+          "shaft.1/roll_belt.1",
+          "hand.6/forearm.0",
+          "rollers.0/roller_blocks.2",
+          "rollers.1/roller_blocks.3",
+          "roll_motor.2/roll_belt.0",
+          "roll_motor.2/roll_belt.1",
+          "frame.4/xy_motors.0",
+          "frame.4/belts.4",
+          "frame.4/beam.3",
+          "frame.4/beam.4",
+          "frame.5/xy_motors.1",
+          "frame.5/belts.5",
+          "frame.5/beam.5",
+          "frame.5/beam.6",
+          "xy_motors.2/belts.0",
+          "xy_motors.2/belts.2",
+          "xy_motors.3/belts.1",
+          "xy_motors.3/belts.3",
+          "belts.0/x_belt.1",
+          "belts.3/x_belt.2",
+          "beam.0/x_belt.1",
+          "beam.0/x_belt.2",
+          "beam.0/x_belt.3",
+          "beam.0/x_belt.4",
+          "beam.0/head.1",
+          "beam.0/head.2",
+          "beam.0/head.3",
+          "beam.0/head.4",
+          "x_belt.0/head.8",
+          "head.6/lift.0",
+          "nozzle.3/nozcam.1",
+          "front.1/stop.0",
+          "side.0/phone_arm.0",
+          "phone_arm.1/phone.0"
+        ]
+      },
+      "path": {
+        "poses": 2669,
+        "midpoints": 1334,
+        "pulls": 268,
+        "draws": 512,
+        "steps": {
+          "park": 7,
+          "depart": 6,
+          "roll": 16,
+          "flip": 200,
+          "transfer": 534,
+          "lower": 668,
+          "draw": 512,
+          "lift": 668,
+          "return": 58
+        },
+        "strokes": [
+          {
+            "name": "edge ulnar",
+            "angle": 26.797,
+            "start": [
+              -4.0,
+              101.18,
+              88.86045,
+              11.58197,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              52.2,
+              88.86045,
+              11.58197,
+              50.0
+            ],
+            "length": 48.98
+          },
+          {
+            "name": "index ulnar",
+            "angle": 13.401,
+            "start": [
+              -4.0,
+              138.99348,
+              16.61261,
+              10.1261,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              170.48126,
+              7.20848,
+              9.88841,
+              50.0
+            ],
+            "length": 32.863
+          },
+          {
+            "name": "middle ulnar",
+            "angle": 3.249,
+            "start": [
+              -4.0,
+              175.37438,
+              41.71264,
+              12.21016,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              146.58659,
+              43.39856,
+              11.99946,
+              50.0
+            ],
+            "length": 28.838
+          },
+          {
+            "name": "ring ulnar",
+            "angle": 7.117,
+            "start": [
+              -4.0,
+              139.02,
+              68.74378,
+              13.49849,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              172.01338,
+              73.2008,
+              14.23007,
+              50.0
+            ],
+            "length": 33.301
+          },
+          {
+            "name": "little ulnar",
+            "angle": 17.756,
+            "start": [
+              -4.0,
+              146.35187,
+              100.01827,
+              16.81767,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              121.28005,
+              90.58412,
+              15.61239,
+              50.0
+            ],
+            "length": 26.815
+          },
+          {
+            "name": "palm4",
+            "angle": 14.141,
+            "start": [
+              0.0,
+              101.8,
+              -29.69174,
+              40.71098,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              48.48,
+              -29.69174,
+              40.71098,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm5",
+            "angle": 8.445,
+            "start": [
+              0.0,
+              48.48,
+              -23.53924,
+              41.91123,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              101.8,
+              -23.53924,
+              41.91123,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm6",
+            "angle": 4.213,
+            "start": [
+              0.0,
+              101.8,
+              -16.0778,
+              42.71275,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              48.48,
+              -16.0778,
+              42.71275,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm7",
+            "angle": 0.959,
+            "start": [
+              0.0,
+              48.48,
+              -5.99048,
+              43.11414,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              101.8,
+              -5.99048,
+              43.11414,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm8",
+            "angle": 0.959,
+            "start": [
+              0.0,
+              101.8,
+              5.99048,
+              43.11414,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              48.48,
+              5.99048,
+              43.11414,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm9",
+            "angle": 4.213,
+            "start": [
+              0.0,
+              48.48,
+              16.0778,
+              42.71275,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              101.8,
+              16.0778,
+              42.71275,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm10",
+            "angle": 8.445,
+            "start": [
+              0.0,
+              101.8,
+              23.53924,
+              41.91123,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              48.48,
+              23.53924,
+              41.91123,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "palm11",
+            "angle": 14.141,
+            "start": [
+              0.0,
+              48.48,
+              29.69174,
+              40.71098,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              101.8,
+              29.69174,
+              40.71098,
+              -0.0
+            ],
+            "length": 53.32
+          },
+          {
+            "name": "thumb underside",
+            "angle": 11.244,
+            "start": [
+              0.0,
+              71.42751,
+              -61.60732,
+              41.84317,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              37.31754,
+              -45.99522,
+              41.79532,
+              -0.0
+            ],
+            "length": 37.513
+          },
+          {
+            "name": "index underside",
+            "angle": 11.246,
+            "start": [
+              0.0,
+              120.47317,
+              -34.49725,
+              38.34913,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              168.08724,
+              -47.25809,
+              38.40218,
+              -0.0
+            ],
+            "length": 49.294
+          },
+          {
+            "name": "middle underside",
+            "angle": 11.247,
+            "start": [
+              0.0,
+              174.94888,
+              -13.2031,
+              38.39509,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              127.71209,
+              -11.65766,
+              38.34983,
+              -0.0
+            ],
+            "length": 47.262
+          },
+          {
+            "name": "ring underside",
+            "angle": 11.246,
+            "start": [
+              0.0,
+              123.92302,
+              11.01132,
+              37.86844,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              173.21017,
+              19.13173,
+              37.92147,
+              -0.0
+            ],
+            "length": 49.952
+          },
+          {
+            "name": "little underside",
+            "angle": 11.257,
+            "start": [
+              0.0,
+              149.11404,
+              47.02506,
+              38.41048,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              111.88203,
+              31.8101,
+              38.0255,
+              -0.0
+            ],
+            "length": 40.223
+          },
+          {
+            "name": "edge radial",
+            "angle": 26.797,
+            "start": [
+              4.0,
+              101.18,
+              -88.86045,
+              11.58197,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              89.4,
+              -88.86045,
+              11.58197,
+              -50.0
+            ],
+            "length": 11.78
+          },
+          {
+            "name": "thumb radial",
+            "angle": 19.75,
+            "start": [
+              4.0,
+              68.88426,
+              -113.05202,
+              20.11298,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              37.79431,
+              -99.65944,
+              18.66518,
+              -50.0
+            ],
+            "length": 33.883
+          },
+          {
+            "name": "index radial",
+            "angle": 12.081,
+            "start": [
+              4.0,
+              134.87685,
+              -90.46463,
+              15.29033,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              166.76081,
+              -98.36659,
+              16.26281,
+              -50.0
+            ],
+            "length": 32.863
+          },
+          {
+            "name": "middle radial",
+            "angle": 2.516,
+            "start": [
+              4.0,
+              174.83413,
+              -64.68935,
+              13.81685,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              146.00234,
+              -64.2198,
+              13.45542,
+              -50.0
+            ],
+            "length": 28.838
+          },
+          {
+            "name": "ring radial",
+            "angle": 8.386,
+            "start": [
+              4.0,
+              141.34488,
+              -37.9263,
+              11.34353,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              174.10216,
+              -31.93264,
+              11.34432,
+              -50.0
+            ],
+            "length": 33.301
+          },
+          {
+            "name": "little radial",
+            "angle": 18.443,
+            "start": [
+              4.0,
+              150.99,
+              -3.42168,
+              10.06297,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              126.33876,
+              -13.97305,
+              10.25522,
+              -50.0
+            ],
+            "length": 26.815
+          }
+        ],
+        "max_angle": 26.79734,
+        "max_surface_error": 8.655191989220805e-14,
+        "camera_blocks": {
+          "nozzle.0": 2669
+        },
+        "skin_occlusions": [],
+        "strict_loose": {
+          "lean_servo.0": 2669,
+          "nozzle.0": 2669,
+          "nozzle.1": 2669,
+          "nozzle.2": 2669,
+          "nozzle.3": 2669,
+          "nozcam.0": 2669,
+          "nozcam.1": 2669,
+          "side.0": 2669,
+          "phone_arm.0": 2669,
+          "phone_arm.1": 2669,
+          "phone.0": 2669,
+          "cradle.0": 12,
+          "cradle.1": 12,
+          "cradle.2": 12,
+          "cradle.3": 12,
+          "cradle.4": 12,
+          "cradle.5": 12,
+          "cradle.6": 12,
+          "cradle.7": 12,
+          "cradle.8": 12,
+          "cradle.9": 12,
+          "cradle.10": 12,
+          "cradle.11": 12,
+          "cradle.12": 12,
+          "cradle.13": 12,
+          "cradle.14": 12,
+          "cradle.15": 12,
+          "cradle.16": 12,
+          "cradle.17": 12,
+          "cradle.18": 12,
+          "cradle.19": 12,
+          "cradle.20": 12,
+          "cradle.21": 12,
+          "cradle.22": 12,
+          "cradle.23": 12,
+          "cradle.24": 12,
+          "cradle.25": 12,
+          "cradle.26": 12,
+          "cradle.27": 12,
+          "cradle.28": 12,
+          "cradle.29": 12,
+          "cradle.30": 12,
+          "cradle.31": 12,
+          "cradle.32": 12,
+          "cradle.33": 12,
+          "cradle.34": 12,
+          "cradle.35": 12,
+          "cradle.36": 12,
+          "cradle.37": 12,
+          "cradle.38": 12,
+          "cradle.39": 12,
+          "cradle.40": 12,
+          "cradle.41": 12,
+          "cradle.42": 12,
+          "cradle.43": 12,
+          "cradle.44": 12,
+          "cradle.45": 12,
+          "cradle.46": 12,
+          "cradle.47": 12,
+          "cradle.48": 12,
+          "cradle.49": 12
+        },
+        "counts": {
+          "outside": {
+            "forearm.0": 2669,
+            "side.0": 2669,
+            "stop.0": 2669,
+            "stop.1": 2669,
+            "phone_arm.0": 2669,
+            "phone_arm.1": 2669,
+            "phone.0": 2669
+          }
+        },
+        "first": {
+          "outside": {
+            "forearm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "side.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "hardware_bounds": [
+          [
+            -221.2,
+            -174.0,
+            -98.0
+          ],
+          [
+            215.0,
+            292.0,
+            307.0
+          ]
+        ],
+        "roll_lean_travel": [
+          16.0,
+          200.0
+        ]
+      },
+      "stress": {
+        "rejected_draws": [
+          {
+            "index": 1989,
+            "move": "draw",
+            "q": [
+              12.0,
+              83.324,
+              -85.64253,
+              17.14209,
+              -50.0
+            ],
+            "stroke": "edge radial",
+            "hit": "hand.1/nozzle.0",
+            "angle": 18.7973
+          }
+        ],
+        "front_probe": {
+          "q": [
+            0.0,
+            -30.0,
+            0.0,
+            82.0,
+            0.0
+          ],
+          "hits": [
+            "nozcam.0/front.2"
+          ],
+          "camera": [
+            -12.0,
+            -158.0,
+            128.0,
+            12.0,
+            -136.0,
+            150.0
+          ],
+          "header": [
+            -95.0,
+            -150.0,
+            110.0,
+            95.0,
+            -144.0,
+            270.0
+          ],
+          "after_beam_minus15": []
+        },
+        "low_beam": {
+          "q": [
+            0.0,
+            -70.0,
+            0.0,
+            60.0,
+            0.0
+          ],
+          "hits": [
+            "nozzle.3/front.2",
+            "nozcam.1/front.2"
+          ]
+        },
+        "escape": {
+          "counts": {
+            "tested": 2761,
+            "frozen_except_nozzle": 14
+          },
+          "first": {
+            "frozen_except_nozzle": {
+              "q": [
+                24.0,
+                0.597229,
+                -53.046467,
+                16.665803,
+                -50.0
+              ],
+              "hits": [
+                "hand.1/nozcam.0"
+              ],
+              "skin": [
+                -14.546586,
+                -65.469618,
+                33.799272
+              ],
+              "normal": [
+                -0.820867,
+                0.066848,
+                0.567193
+              ]
+            }
+          }
+        }
+      },
+      "reach": {
+        "finger sides": {
+          "area_mm2": 3346.48,
+          "samples": 4291,
+          "20": {
+            "angle": 14.752,
+            "reached": 70.823,
+            "palm slab/nozcam": 1.631,
+            "ring/nozzle": 3.006,
+            "palm slab/nozzle": 2.843,
+            "little/nozzle": 2.214,
+            "thumb/nozcam": 4.708,
+            "index/nozzle": 0.023
+          },
+          "30": {
+            "reached": 89.187,
+            "palm slab/nozzle": 4.358,
+            "ring/nozzle": 1.538,
+            "thumb/nozcam": 1.422,
+            "palm slab/nozcam": 1.515,
+            "index/nozzle": 1.422,
+            "little/nozzle": 0.513,
+            "middle/nozzle": 0.047
+          }
+        },
+        "fingertips": {
+          "area_mm2": 603.63,
+          "samples": 774,
+          "20": {
+            "angle": 64.599,
+            "reached": 30.62,
+            "travel": 4.78
+          },
+          "30": {
+            "angle": 49.483,
+            "reached": 44.574,
+            "travel": 5.943
+          }
+        },
+        "flat cap ends": {
+          "area_mm2": 24.96,
+          "samples": 32,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "flat slab ends": {
+          "area_mm2": 829.8,
+          "samples": 2128,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "hand edges": {
+          "area_mm2": 1077.8,
+          "samples": 1382,
+          "20": {
+            "reached": 74.964,
+            "thumb/nozzle": 11.867,
+            "angle": 13.169
+          },
+          "30": {
+            "reached": 90.883,
+            "thumb/nozzle": 9.117
+          }
+        },
+        "palm": {
+          "area_mm2": 7467.39,
+          "samples": 9575,
+          "20": {
+            "reached": 99.875,
+            "thumb/nozzle": 0.125
+          },
+          "30": {
+            "reached": 99.885,
+            "thumb/nozzle": 0.115
+          }
+        },
+        "thumb": {
+          "area_mm2": 2164.96,
+          "samples": 2776,
+          "20": {
+            "reached": 61.78,
+            "angle": 38.22
+          },
+          "30": {
+            "reached": 84.51,
+            "angle": 12.68,
+            "palm slab/nozzle": 2.81
+          }
+        },
+        "undersides": {
+          "area_mm2": 3338.68,
+          "samples": 4281,
+          "20": {
+            "reached": 98.225,
+            "palm slab/nozzle": 1.775
+          },
+          "30": {
+            "reached": 98.248,
+            "palm slab/nozzle": 1.752
+          }
+        },
+        "wrist": {
+          "area_mm2": 1275.11,
+          "samples": 1635,
+          "20": {
+            "reached": 93.7,
+            "palm slab/nozzle": 5.382,
+            "forearm/nozzle": 0.917
+          },
+          "30": {
+            "reached": 93.823,
+            "palm slab/nozzle": 5.26,
+            "forearm/nozzle": 0.917
+          }
+        },
+        "total": {
+          "area_mm2": 20128.82,
+          "samples": 26874,
+          "20": {
+            "angle": 13.452,
+            "reached": 82.631,
+            "palm slab/nozcam": 0.271,
+            "thumb/nozzle": 0.682,
+            "palm slab/nozzle": 1.108,
+            "ring/nozzle": 0.5,
+            "little/nozzle": 0.368,
+            "thumb/nozcam": 0.783,
+            "travel": 0.143,
+            "forearm/nozzle": 0.058,
+            "index/nozzle": 0.004
+          },
+          "30": {
+            "angle": 7.094,
+            "reached": 89.415,
+            "thumb/nozzle": 0.531,
+            "palm slab/nozzle": 1.651,
+            "ring/nozzle": 0.256,
+            "thumb/nozcam": 0.236,
+            "palm slab/nozcam": 0.252,
+            "index/nozzle": 0.236,
+            "travel": 0.178,
+            "forearm/nozzle": 0.058,
+            "little/nozzle": 0.085,
+            "middle/nozzle": 0.008
+          }
+        },
+        "excluding_flat": {
+          "area_mm2": 19274.06,
+          "samples": 24714,
+          "20": {
+            "reached": 86.295,
+            "angle": 9.614,
+            "palm slab/nozcam": 0.283,
+            "thumb/nozzle": 0.712,
+            "palm slab/nozzle": 1.157,
+            "ring/nozzle": 0.522,
+            "little/nozzle": 0.384,
+            "thumb/nozcam": 0.817,
+            "travel": 0.15,
+            "forearm/nozzle": 0.061,
+            "index/nozzle": 0.004
+          },
+          "30": {
+            "reached": 93.38,
+            "angle": 2.974,
+            "thumb/nozzle": 0.554,
+            "palm slab/nozzle": 1.724,
+            "ring/nozzle": 0.267,
+            "thumb/nozcam": 0.247,
+            "palm slab/nozcam": 0.263,
+            "index/nozzle": 0.247,
+            "travel": 0.186,
+            "forearm/nozzle": 0.061,
+            "little/nozzle": 0.089,
+            "middle/nozzle": 0.008
+          }
+        },
+        "half_count": {
+          "area_mm2": 20094.5,
+          "samples": 13413,
+          "20": {
+            "angle": 13.467,
+            "reached": 82.589,
+            "palm slab/nozcam": 0.279,
+            "thumb/nozzle": 0.714,
+            "palm slab/nozzle": 1.11,
+            "ring/nozzle": 0.497,
+            "little/nozzle": 0.38,
+            "thumb/nozcam": 0.753,
+            "travel": 0.163,
+            "forearm/nozzle": 0.047
+          },
+          "30": {
+            "angle": 7.087,
+            "reached": 89.366,
+            "thumb/nozzle": 0.543,
+            "palm slab/nozzle": 1.677,
+            "ring/nozzle": 0.287,
+            "thumb/nozcam": 0.194,
+            "palm slab/nozcam": 0.279,
+            "index/nozzle": 0.225,
+            "travel": 0.194,
+            "forearm/nozzle": 0.047,
+            "little/nozzle": 0.093,
+            "middle/nozzle": 0.008
+          }
+        }
+      },
+      "other_seed": {
+        "area_mm2": 20140.51,
+        "samples": 13441,
+        "20": {
+          "reached": 82.68,
+          "angle": 13.495,
+          "little/nozzle": 0.364,
+          "palm slab/nozzle": 1.061,
+          "palm slab/nozcam": 0.256,
+          "thumb/nozcam": 0.767,
+          "thumb/nozzle": 0.643,
+          "forearm/nozzle": 0.054,
+          "travel": 0.178,
+          "ring/nozzle": 0.496,
+          "index/nozzle": 0.008
+        },
+        "30": {
+          "reached": 89.394,
+          "little/nozzle": 0.093,
+          "angle": 7.106,
+          "palm slab/nozzle": 1.657,
+          "palm slab/nozcam": 0.232,
+          "thumb/nozcam": 0.232,
+          "thumb/nozzle": 0.488,
+          "forearm/nozzle": 0.054,
+          "travel": 0.209,
+          "index/nozzle": 0.256,
+          "ring/nozzle": 0.279
+        }
+      },
+      "max_relative_change_pct": 0.059299778533488154
+    },
+    "large_down": {
+      "assembly": {
+        "shaft_stop_gap": 0.0,
+        "ring_lateral_ridge_to_plate": 1.4384,
+        "stop_to_post_y": 0.1622,
+        "middle_to_stop_y": 16.8502,
+        "slab_above_plate": 0.3,
+        "lowest_finger_above_ridge": 1.50365,
+        "minimal_finger_ridge_sweep_gap": 6.33846,
+        "pivot_pin_gap": 1.0,
+        "servo_to_slide": 1.0,
+        "side_to_base": 0.2,
+        "ray_taper_distances_from_tip": [
+          1.0808955866238357,
+          0.15805518711481104
+        ],
+        "loose_at_zero_tolerance": [
+          "cradle.9",
+          "lean_servo.0",
+          "nozzle.0",
+          "nozzle.1",
+          "nozzle.2",
+          "nozzle.3",
+          "nozcam.0",
+          "nozcam.1",
+          "side.0",
+          "phone_arm.0",
+          "phone_arm.1",
+          "phone.0"
+        ],
+        "allowed_home_contacts": [
+          "floor.0/roller_blocks.0",
+          "floor.0/roller_blocks.1",
+          "floor.0/end_post.0",
+          "floor.0/roll_motor.3",
+          "floor.0/frame.0",
+          "floor.0/frame.1",
+          "floor.0/frame.2",
+          "floor.0/frame.3",
+          "floor.0/front.0",
+          "floor.0/front.1",
+          "cradle.6/shaft.0",
+          "cradle.25/rollers.0",
+          "cradle.34/rollers.1",
+          "shaft.0/end_post.0",
+          "shaft.1/roll_belt.0",
+          "shaft.1/roll_belt.1",
+          "hand.0/forearm.0",
+          "hand.6/forearm.0",
+          "rollers.0/roller_blocks.2",
+          "rollers.1/roller_blocks.3",
+          "roll_motor.2/roll_belt.0",
+          "roll_motor.2/roll_belt.1",
+          "frame.4/xy_motors.0",
+          "frame.4/belts.4",
+          "frame.4/beam.3",
+          "frame.4/beam.4",
+          "frame.5/xy_motors.1",
+          "frame.5/belts.5",
+          "frame.5/beam.5",
+          "frame.5/beam.6",
+          "xy_motors.2/belts.0",
+          "xy_motors.2/belts.2",
+          "xy_motors.3/belts.1",
+          "xy_motors.3/belts.3",
+          "belts.0/x_belt.1",
+          "belts.3/x_belt.2",
+          "beam.0/x_belt.1",
+          "beam.0/x_belt.2",
+          "beam.0/x_belt.3",
+          "beam.0/x_belt.4",
+          "beam.0/head.1",
+          "beam.0/head.2",
+          "beam.0/head.3",
+          "beam.0/head.4",
+          "x_belt.0/head.8",
+          "head.6/lift.0",
+          "nozzle.3/nozcam.1",
+          "front.1/stop.0",
+          "side.0/phone_arm.0",
+          "phone_arm.1/phone.0"
+        ]
+      },
+      "path": {
+        "poses": 3107,
+        "midpoints": 1553,
+        "pulls": 312,
+        "draws": 564,
+        "steps": {
+          "park": 7,
+          "depart": 6,
+          "roll": 16,
+          "flip": 200,
+          "transfer": 634,
+          "lower": 818,
+          "draw": 564,
+          "lift": 818,
+          "return": 44
+        },
+        "strokes": [
+          {
+            "name": "edge ulnar",
+            "angle": 27.828,
+            "start": [
+              4.0,
+              103.72027,
+              -93.15228,
+              0.04789,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              48.52703,
+              -93.15228,
+              0.04789,
+              -50.0
+            ],
+            "length": 55.193
+          },
+          {
+            "name": "index ulnar",
+            "angle": 15.49,
+            "start": [
+              4.0,
+              145.50013,
+              -15.786,
+              -2.16681,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              179.4783,
+              -5.66501,
+              -4.61562,
+              -50.0
+            ],
+            "length": 35.538
+          },
+          {
+            "name": "middle ulnar",
+            "angle": 4.819,
+            "start": [
+              4.0,
+              184.5682,
+              -43.12592,
+              -1.61675,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              153.47354,
+              -44.91312,
+              -0.12915,
+              -50.0
+            ],
+            "length": 31.181
+          },
+          {
+            "name": "ring ulnar",
+            "angle": 5.281,
+            "start": [
+              4.0,
+              145.13262,
+              -72.36613,
+              1.45613,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              180.78384,
+              -77.23485,
+              0.05549,
+              -50.0
+            ],
+            "length": 36.009
+          },
+          {
+            "name": "little ulnar",
+            "angle": 15.374,
+            "start": [
+              4.0,
+              152.92298,
+              -106.42923,
+              0.51667,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              125.81948,
+              -96.1474,
+              1.38519,
+              -50.0
+            ],
+            "length": 29.001
+          },
+          {
+            "name": "back4",
+            "angle": 15.867,
+            "start": [
+              -0.0,
+              104.41892,
+              32.1748,
+              30.93935,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              44.33514,
+              32.1748,
+              30.93935,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back5",
+            "angle": 9.508,
+            "start": [
+              -0.0,
+              44.33514,
+              25.50695,
+              32.4069,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              104.41892,
+              25.50695,
+              32.4069,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back6",
+            "angle": 4.751,
+            "start": [
+              -0.0,
+              104.41892,
+              17.42086,
+              33.3869,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              44.33514,
+              17.42086,
+              33.3869,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back7",
+            "angle": 1.082,
+            "start": [
+              -0.0,
+              44.33514,
+              6.49044,
+              33.87761,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              104.41892,
+              6.49044,
+              33.87761,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back8",
+            "angle": 1.082,
+            "start": [
+              -0.0,
+              104.41892,
+              -6.49044,
+              33.87761,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              44.33514,
+              -6.49044,
+              33.87761,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back9",
+            "angle": 4.751,
+            "start": [
+              -0.0,
+              44.33514,
+              -17.42086,
+              33.3869,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              104.41892,
+              -17.42086,
+              33.3869,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back10",
+            "angle": 9.508,
+            "start": [
+              -0.0,
+              104.41892,
+              -25.50695,
+              32.4069,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              44.33514,
+              -25.50695,
+              32.4069,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "back11",
+            "angle": 15.867,
+            "start": [
+              -0.0,
+              44.33514,
+              -32.1748,
+              30.93935,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              104.41892,
+              -32.1748,
+              30.93935,
+              0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "thumb top",
+            "angle": 12.02,
+            "start": [
+              -0.0,
+              72.50135,
+              67.30225,
+              24.0619,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              35.68648,
+              50.44408,
+              27.03432,
+              0.0
+            ],
+            "length": 40.6
+          },
+          {
+            "name": "index top",
+            "angle": 11.808,
+            "start": [
+              -0.0,
+              125.46418,
+              37.75836,
+              28.05487,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              176.85901,
+              51.51546,
+              24.74655,
+              0.0
+            ],
+            "length": 53.307
+          },
+          {
+            "name": "middle top",
+            "angle": 11.696,
+            "start": [
+              -0.0,
+              184.29275,
+              14.51422,
+              25.22736,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              133.2945,
+              12.87395,
+              28.05636,
+              0.0
+            ],
+            "length": 51.103
+          },
+          {
+            "name": "ring top",
+            "angle": 11.794,
+            "start": [
+              -0.0,
+              129.26335,
+              -11.81687,
+              27.4675,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              182.45094,
+              -20.62913,
+              24.15915,
+              0.0
+            ],
+            "length": 54.014
+          },
+          {
+            "name": "little top",
+            "angle": 11.891,
+            "start": [
+              -0.0,
+              156.47795,
+              -51.01329,
+              22.31171,
+              0.0
+            ],
+            "end": [
+              -0.0,
+              116.31832,
+              -34.54555,
+              25.21432,
+              0.0
+            ],
+            "length": 43.502
+          },
+          {
+            "name": "edge radial",
+            "angle": 27.828,
+            "start": [
+              -4.0,
+              103.72027,
+              93.15228,
+              0.04789,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              90.44595,
+              93.15228,
+              0.04789,
+              50.0
+            ],
+            "length": 13.274
+          },
+          {
+            "name": "thumb radial",
+            "angle": 17.43,
+            "start": [
+              -4.0,
+              69.11889,
+              121.03421,
+              2.00048,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              35.48616,
+              106.46045,
+              3.10081,
+              50.0
+            ],
+            "length": 36.671
+          },
+          {
+            "name": "index radial",
+            "angle": 10.111,
+            "start": [
+              -4.0,
+              140.55905,
+              95.97003,
+              3.4402,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              175.02217,
+              104.56897,
+              2.30042,
+              50.0
+            ],
+            "length": 35.538
+          },
+          {
+            "name": "middle radial",
+            "angle": 2.432,
+            "start": [
+              -4.0,
+              183.9204,
+              68.03938,
+              0.12536,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              152.77185,
+              67.4933,
+              1.44981,
+              50.0
+            ],
+            "length": 31.181
+          },
+          {
+            "name": "ring radial",
+            "angle": 10.413,
+            "start": [
+              -4.0,
+              147.91949,
+              38.88517,
+              -0.88509,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              183.28179,
+              32.45213,
+              -3.07602,
+              50.0
+            ],
+            "length": 36.009
+          },
+          {
+            "name": "little radial",
+            "angle": 20.946,
+            "start": [
+              -4.0,
+              158.46123,
+              1.54862,
+              -6.8173,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              131.87248,
+              12.88192,
+              -4.4373,
+              50.0
+            ],
+            "length": 29.001
+          }
+        ],
+        "max_angle": 27.82809,
+        "max_surface_error": 4.263256414560601e-14,
+        "camera_blocks": {
+          "nozzle.0": 3107,
+          "hand.0": 1
+        },
+        "skin_occlusions": [
+          {
+            "index": 2958,
+            "move": "draw",
+            "q": [
+              -4.0,
+              131.87248,
+              12.88192,
+              -4.4373,
+              50.0
+            ],
+            "blocker": "hand.0",
+            "stroke": "little radial",
+            "distances_from_tip": [
+              29.568900576096333,
+              28.91337601680064
+            ]
+          }
+        ],
+        "strict_loose": {
+          "cradle.9": 3107,
+          "lean_servo.0": 3107,
+          "nozzle.0": 3107,
+          "nozzle.1": 3107,
+          "nozzle.2": 3107,
+          "nozzle.3": 3107,
+          "nozcam.0": 3107,
+          "nozcam.1": 3107,
+          "side.0": 3107,
+          "phone_arm.0": 3107,
+          "phone_arm.1": 3107,
+          "phone.0": 3107
+        },
+        "counts": {
+          "outside": {
+            "forearm.0": 3107,
+            "side.0": 3107,
+            "stop.0": 3107,
+            "stop.1": 3107,
+            "phone_arm.0": 3107,
+            "phone_arm.1": 3107,
+            "phone.0": 3107
+          },
+          "ray_other": {
+            "hand.0": 1
+          }
+        },
+        "first": {
+          "outside": {
+            "forearm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "side.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            }
+          },
+          "ray_other": {
+            "hand.0": {
+              "index": 2958,
+              "move": "draw",
+              "q": [
+                -4.0,
+                131.87248,
+                12.88192,
+                -4.4373,
+                50.0
+              ]
+            }
+          }
+        },
+        "hardware_bounds": [
+          [
+            -221.2,
+            -174.0,
+            -98.0
+          ],
+          [
+            215.0,
+            292.0,
+            307.0
+          ]
+        ],
+        "roll_lean_travel": [
+          16.0,
+          200.0
+        ]
+      },
+      "stress": {
+        "rejected_draws": [
+          {
+            "index": 369,
+            "move": "draw",
+            "q": [
+              12.0,
+              154.93851,
+              -12.50334,
+              -7.70776,
+              -50.0
+            ],
+            "stroke": "index ulnar",
+            "hit": "hand.0/nozcam.0",
+            "angle": 16.9749
+          },
+          {
+            "index": 2931,
+            "move": "draw",
+            "q": [
+              -12.0,
+              156.56204,
+              2.51908,
+              -12.94856,
+              50.0
+            ],
+            "stroke": "little radial",
+            "hit": "hand.0/nozcam.0",
+            "angle": 22.4837
+          }
+        ],
+        "front_probe": {
+          "q": [
+            0.0,
+            -30.0,
+            0.0,
+            82.0,
+            0.0
+          ],
+          "hits": [
+            "nozcam.0/front.2"
+          ],
+          "camera": [
+            -12.0,
+            -158.0,
+            128.0,
+            12.0,
+            -136.0,
+            150.0
+          ],
+          "header": [
+            -95.0,
+            -150.0,
+            110.0,
+            95.0,
+            -144.0,
+            270.0
+          ],
+          "after_beam_minus15": []
+        },
+        "low_beam": {
+          "q": [
+            0.0,
+            -70.0,
+            0.0,
+            60.0,
+            0.0
+          ],
+          "hits": [
+            "forearm.0/nozzle.0",
+            "nozzle.3/front.2",
+            "nozcam.1/front.2"
+          ]
+        },
+        "escape": {
+          "counts": {
+            "tested": 2458,
+            "frozen_except_nozzle": 5
+          },
+          "first": {
+            "frozen_except_nozzle": {
+              "q": [
+                -50.0,
+                3.759898,
+                50.943746,
+                16.266665,
+                50.0
+              ],
+              "hits": [
+                "hand.1/lift.0",
+                "hand.1/nozcam.0"
+              ],
+              "skin": [
+                20.337071,
+                -62.451241,
+                26.716679
+              ],
+              "normal": [
+                0.965001,
+                0.21114,
+                0.155544
+              ]
+            }
+          }
+        }
+      },
+      "reach": {
+        "back": {
+          "area_mm2": 8444.2,
+          "samples": 8262,
+          "20": {
+            "reached": 100.0
+          },
+          "30": {
+            "reached": 100.0
+          }
+        },
+        "finger sides": {
+          "area_mm2": 4371.32,
+          "samples": 4277,
+          "20": {
+            "reached": 62.567,
+            "travel": 2.712,
+            "angle": 18.822,
+            "palm slab/nozcam": 4.162,
+            "ring/nozzle": 3.998,
+            "middle/nozzle": 0.304,
+            "thumb/nozcam": 3.718,
+            "little/nozzle": 0.912,
+            "index/nozzle": 0.888,
+            "palm slab/nozzle": 1.847,
+            "index/lift": 0.07
+          },
+          "30": {
+            "reached": 80.804,
+            "travel": 2.712,
+            "palm slab/nozcam": 7.926,
+            "palm slab/nozzle": 3.484,
+            "ring/nozzle": 2.221,
+            "index/nozzle": 2.128,
+            "thumb/nozcam": 0.514,
+            "little/nozzle": 0.164,
+            "middle/nozzle": 0.047
+          }
+        },
+        "fingertips": {
+          "area_mm2": 908.6,
+          "samples": 889,
+          "20": {
+            "angle": 66.029,
+            "reached": 21.597,
+            "travel": 12.373
+          },
+          "30": {
+            "angle": 51.406,
+            "travel": 15.748,
+            "reached": 32.846
+          }
+        },
+        "flat cap ends": {
+          "area_mm2": 16.35,
+          "samples": 16,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "flat slab ends": {
+          "area_mm2": 950.0,
+          "samples": 1859,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "hand edges": {
+          "area_mm2": 1505.48,
+          "samples": 1473,
+          "20": {
+            "reached": 84.046,
+            "angle": 11.541,
+            "thumb/nozzle": 4.413
+          },
+          "30": {
+            "reached": 97.488,
+            "thumb/nozzle": 2.512
+          }
+        },
+        "thumb": {
+          "area_mm2": 2716.62,
+          "samples": 2658,
+          "20": {
+            "angle": 38.789,
+            "reached": 60.948,
+            "palm slab/nozzle": 0.263
+          },
+          "30": {
+            "angle": 14.71,
+            "palm slab/nozzle": 1.166,
+            "reached": 79.722,
+            "palm slab/lift": 4.402
+          }
+        },
+        "tops": {
+          "area_mm2": 4457.17,
+          "samples": 4361,
+          "20": {
+            "reached": 95.46,
+            "travel": 2.683,
+            "palm slab/nozzle": 1.857
+          },
+          "30": {
+            "reached": 95.46,
+            "travel": 2.683,
+            "palm slab/nozzle": 1.857
+          }
+        },
+        "wrist": {
+          "area_mm2": 1434.96,
+          "samples": 1404,
+          "20": {
+            "reached": 53.917,
+            "angle": 44.302,
+            "palm slab/nozzle": 1.781
+          },
+          "30": {
+            "reached": 91.809,
+            "angle": 6.339,
+            "palm slab/nozzle": 1.852
+          }
+        },
+        "total": {
+          "area_mm2": 24804.71,
+          "samples": 25199,
+          "20": {
+            "angle": 17.143,
+            "reached": 77.908,
+            "travel": 1.413,
+            "palm slab/nozcam": 0.733,
+            "ring/nozzle": 0.705,
+            "middle/nozzle": 0.054,
+            "thumb/nozzle": 0.268,
+            "thumb/nozcam": 0.655,
+            "little/nozzle": 0.161,
+            "index/nozzle": 0.157,
+            "palm slab/nozzle": 0.791,
+            "index/lift": 0.012
+          },
+          "30": {
+            "angle": 7.757,
+            "reached": 86.598,
+            "palm slab/nozzle": 1.183,
+            "travel": 1.537,
+            "palm slab/nozcam": 1.397,
+            "ring/nozzle": 0.391,
+            "palm slab/lift": 0.482,
+            "index/nozzle": 0.375,
+            "thumb/nozcam": 0.091,
+            "thumb/nozzle": 0.152,
+            "little/nozzle": 0.029,
+            "middle/nozzle": 0.008
+          }
+        },
+        "excluding_flat": {
+          "area_mm2": 23838.36,
+          "samples": 23324,
+          "20": {
+            "reached": 81.067,
+            "angle": 13.784,
+            "travel": 1.471,
+            "palm slab/nozcam": 0.763,
+            "ring/nozzle": 0.733,
+            "middle/nozzle": 0.056,
+            "thumb/nozzle": 0.279,
+            "thumb/nozcam": 0.682,
+            "little/nozzle": 0.167,
+            "index/nozzle": 0.163,
+            "palm slab/nozzle": 0.823,
+            "index/lift": 0.013
+          },
+          "30": {
+            "reached": 90.109,
+            "angle": 4.017,
+            "palm slab/nozzle": 1.23,
+            "travel": 1.599,
+            "palm slab/nozcam": 1.453,
+            "ring/nozzle": 0.407,
+            "palm slab/lift": 0.502,
+            "index/nozzle": 0.39,
+            "thumb/nozcam": 0.094,
+            "thumb/nozzle": 0.159,
+            "little/nozzle": 0.03,
+            "middle/nozzle": 0.009
+          }
+        },
+        "half_count": {
+          "area_mm2": 24810.33,
+          "samples": 12608,
+          "20": {
+            "angle": 17.158,
+            "reached": 77.866,
+            "travel": 1.442,
+            "palm slab/nozcam": 0.733,
+            "ring/nozzle": 0.733,
+            "middle/nozzle": 0.058,
+            "thumb/nozzle": 0.305,
+            "thumb/nozcam": 0.634,
+            "little/nozzle": 0.157,
+            "index/nozzle": 0.157,
+            "palm slab/nozzle": 0.75,
+            "index/lift": 0.008
+          },
+          "30": {
+            "angle": 7.765,
+            "reached": 86.525,
+            "palm slab/nozzle": 1.145,
+            "travel": 1.59,
+            "palm slab/nozcam": 1.351,
+            "ring/nozzle": 0.428,
+            "palm slab/lift": 0.503,
+            "index/nozzle": 0.387,
+            "thumb/nozcam": 0.091,
+            "thumb/nozzle": 0.173,
+            "little/nozzle": 0.033,
+            "middle/nozzle": 0.008
+          }
+        }
+      },
+      "other_seed": {
+        "area_mm2": 24777.62,
+        "samples": 12585,
+        "20": {
+          "ring/nozzle": 0.718,
+          "reached": 78.068,
+          "angle": 17.081,
+          "palm slab/nozcam": 0.726,
+          "travel": 1.402,
+          "palm slab/nozzle": 0.66,
+          "thumb/nozcam": 0.643,
+          "index/lift": 0.025,
+          "thumb/nozzle": 0.313,
+          "index/nozzle": 0.148,
+          "little/nozzle": 0.165,
+          "middle/nozzle": 0.049
+        },
+        "30": {
+          "ring/nozzle": 0.388,
+          "reached": 86.73,
+          "angle": 7.668,
+          "palm slab/lift": 0.487,
+          "palm slab/nozcam": 1.369,
+          "travel": 1.551,
+          "palm slab/nozzle": 1.097,
+          "index/nozzle": 0.379,
+          "thumb/nozcam": 0.107,
+          "thumb/nozzle": 0.19,
+          "little/nozzle": 0.033
+        }
+      },
+      "max_relative_change_pct": 0.20537043692560017
+    },
+    "large_up": {
+      "assembly": {
+        "shaft_stop_gap": 0.0,
+        "ring_lateral_ridge_to_plate": 1.4384,
+        "stop_to_post_y": 0.1622,
+        "middle_to_stop_y": 16.8502,
+        "slab_above_plate": 18.8006,
+        "lowest_finger_above_ridge": 18.783,
+        "minimal_finger_ridge_sweep_gap": 25.04402,
+        "pivot_pin_gap": 1.0,
+        "servo_to_slide": 1.0,
+        "side_to_base": 0.2,
+        "ray_taper_distances_from_tip": [
+          1.0808955866238357,
+          0.15805518711481104
+        ],
+        "loose_at_zero_tolerance": [
+          "cradle.9",
+          "lean_servo.0",
+          "nozzle.0",
+          "nozzle.1",
+          "nozzle.2",
+          "nozzle.3",
+          "nozcam.0",
+          "nozcam.1",
+          "side.0",
+          "phone_arm.0",
+          "phone_arm.1",
+          "phone.0"
+        ],
+        "allowed_home_contacts": [
+          "floor.0/roller_blocks.0",
+          "floor.0/roller_blocks.1",
+          "floor.0/end_post.0",
+          "floor.0/roll_motor.3",
+          "floor.0/frame.0",
+          "floor.0/frame.1",
+          "floor.0/frame.2",
+          "floor.0/frame.3",
+          "floor.0/front.0",
+          "floor.0/front.1",
+          "cradle.6/shaft.0",
+          "cradle.25/rollers.0",
+          "cradle.34/rollers.1",
+          "shaft.0/end_post.0",
+          "shaft.1/roll_belt.0",
+          "shaft.1/roll_belt.1",
+          "hand.0/forearm.0",
+          "hand.6/forearm.0",
+          "rollers.0/roller_blocks.2",
+          "rollers.1/roller_blocks.3",
+          "roll_motor.2/roll_belt.0",
+          "roll_motor.2/roll_belt.1",
+          "frame.4/xy_motors.0",
+          "frame.4/belts.4",
+          "frame.4/beam.3",
+          "frame.4/beam.4",
+          "frame.5/xy_motors.1",
+          "frame.5/belts.5",
+          "frame.5/beam.5",
+          "frame.5/beam.6",
+          "xy_motors.2/belts.0",
+          "xy_motors.2/belts.2",
+          "xy_motors.3/belts.1",
+          "xy_motors.3/belts.3",
+          "belts.0/x_belt.1",
+          "belts.3/x_belt.2",
+          "beam.0/x_belt.1",
+          "beam.0/x_belt.2",
+          "beam.0/x_belt.3",
+          "beam.0/x_belt.4",
+          "beam.0/head.1",
+          "beam.0/head.2",
+          "beam.0/head.3",
+          "beam.0/head.4",
+          "x_belt.0/head.8",
+          "head.6/lift.0",
+          "nozzle.3/nozcam.1",
+          "front.1/stop.0",
+          "side.0/phone_arm.0",
+          "phone_arm.1/phone.0"
+        ]
+      },
+      "path": {
+        "poses": 2563,
+        "midpoints": 1281,
+        "pulls": 258,
+        "draws": 564,
+        "steps": {
+          "park": 7,
+          "depart": 6,
+          "roll": 16,
+          "flip": 200,
+          "transfer": 576,
+          "lower": 570,
+          "draw": 564,
+          "lift": 568,
+          "return": 56
+        },
+        "strokes": [
+          {
+            "name": "edge ulnar",
+            "angle": 27.828,
+            "start": [
+              -4.0,
+              103.72027,
+              91.86174,
+              18.50342,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              48.52703,
+              91.86174,
+              18.50342,
+              50.0
+            ],
+            "length": 55.193
+          },
+          {
+            "name": "index ulnar",
+            "angle": 13.504,
+            "start": [
+              -4.0,
+              145.11896,
+              14.52115,
+              17.41967,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              179.13454,
+              4.23305,
+              17.21355,
+              50.0
+            ],
+            "length": 35.538
+          },
+          {
+            "name": "middle ulnar",
+            "angle": 3.305,
+            "start": [
+              -4.0,
+              184.243,
+              41.64625,
+              19.7186,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              153.12129,
+              43.55724,
+              19.45057,
+              50.0
+            ],
+            "length": 31.181
+          },
+          {
+            "name": "ring ulnar",
+            "angle": 7.042,
+            "start": [
+              -4.0,
+              144.76797,
+              70.93899,
+              21.03121,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              180.457,
+              75.65685,
+              21.87441,
+              50.0
+            ],
+            "length": 36.009
+          },
+          {
+            "name": "little ulnar",
+            "angle": 17.735,
+            "start": [
+              -4.0,
+              152.5673,
+              104.58953,
+              24.768,
+              50.0
+            ],
+            "end": [
+              -4.0,
+              125.43074,
+              94.45126,
+              23.39217,
+              50.0
+            ],
+            "length": 29.001
+          },
+          {
+            "name": "palm4",
+            "angle": 15.867,
+            "start": [
+              0.0,
+              104.41892,
+              -32.1748,
+              49.43994,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              44.33514,
+              -32.1748,
+              49.43994,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm5",
+            "angle": 9.508,
+            "start": [
+              0.0,
+              44.33514,
+              -25.50695,
+              50.90749,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              104.41892,
+              -25.50695,
+              50.90749,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm6",
+            "angle": 4.751,
+            "start": [
+              0.0,
+              104.41892,
+              -17.42086,
+              51.88749,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              44.33514,
+              -17.42086,
+              51.88749,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm7",
+            "angle": 1.082,
+            "start": [
+              0.0,
+              44.33514,
+              -6.49044,
+              52.3782,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              104.41892,
+              -6.49044,
+              52.3782,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm8",
+            "angle": 1.082,
+            "start": [
+              0.0,
+              104.41892,
+              6.49044,
+              52.3782,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              44.33514,
+              6.49044,
+              52.3782,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm9",
+            "angle": 4.751,
+            "start": [
+              0.0,
+              44.33514,
+              17.42086,
+              51.88749,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              104.41892,
+              17.42086,
+              51.88749,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm10",
+            "angle": 9.508,
+            "start": [
+              0.0,
+              104.41892,
+              25.50695,
+              50.90749,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              44.33514,
+              25.50695,
+              50.90749,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "palm11",
+            "angle": 15.867,
+            "start": [
+              0.0,
+              44.33514,
+              32.1748,
+              49.43994,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              104.41892,
+              32.1748,
+              49.43994,
+              -0.0
+            ],
+            "length": 60.084
+          },
+          {
+            "name": "thumb underside",
+            "angle": 11.242,
+            "start": [
+              0.0,
+              71.70908,
+              -66.93257,
+              50.82745,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              34.79552,
+              -50.02834,
+              50.76875,
+              -0.0
+            ],
+            "length": 40.6
+          },
+          {
+            "name": "index underside",
+            "angle": 11.245,
+            "start": [
+              0.0,
+              124.75825,
+              -37.5648,
+              46.55743,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              176.25214,
+              -51.34907,
+              46.62244,
+              -0.0
+            ],
+            "length": 53.307
+          },
+          {
+            "name": "middle underside",
+            "angle": 11.246,
+            "start": [
+              0.0,
+              183.71866,
+              -14.49264,
+              46.61395,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              132.64213,
+              -12.84943,
+              46.55851,
+              -0.0
+            ],
+            "length": 51.103
+          },
+          {
+            "name": "ring underside",
+            "angle": 11.245,
+            "start": [
+              0.0,
+              128.58624,
+              11.70885,
+              45.97,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              181.87395,
+              20.53707,
+              46.03499,
+              -0.0
+            ],
+            "length": 54.014
+          },
+          {
+            "name": "little underside",
+            "angle": 11.259,
+            "start": [
+              0.0,
+              155.85004,
+              50.75989,
+              46.63229,
+              -0.0
+            ],
+            "end": [
+              0.0,
+              115.60288,
+              34.25682,
+              46.16157,
+              -0.0
+            ],
+            "length": 43.502
+          },
+          {
+            "name": "edge radial",
+            "angle": 27.828,
+            "start": [
+              4.0,
+              103.72027,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              90.44595,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "length": 13.274
+          },
+          {
+            "name": "thumb radial",
+            "angle": 19.694,
+            "start": [
+              4.0,
+              68.6701,
+              -118.95824,
+              28.68622,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              34.98687,
+              -104.55196,
+              27.0538,
+              -50.0
+            ],
+            "length": 36.671
+          },
+          {
+            "name": "index radial",
+            "angle": 12.012,
+            "start": [
+              4.0,
+              140.17788,
+              -94.49666,
+              23.0121,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              174.6784,
+              -102.94896,
+              24.11644,
+              -50.0
+            ],
+            "length": 35.538
+          },
+          {
+            "name": "middle radial",
+            "angle": 2.477,
+            "start": [
+              4.0,
+              183.5952,
+              -66.53533,
+              21.45901,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              152.41959,
+              -66.11101,
+              21.02768,
+              -50.0
+            ],
+            "length": 31.181
+          },
+          {
+            "name": "ring radial",
+            "angle": 8.477,
+            "start": [
+              4.0,
+              147.55484,
+              -37.5741,
+              18.69811,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              182.95494,
+              -30.97816,
+              18.75017,
+              -50.0
+            ],
+            "length": 36.009
+          },
+          {
+            "name": "little radial",
+            "angle": 18.511,
+            "start": [
+              4.0,
+              158.10555,
+              0.00471,
+              17.45405,
+              -50.0
+            ],
+            "end": [
+              4.0,
+              131.48375,
+              -11.49878,
+              17.59157,
+              -50.0
+            ],
+            "length": 29.001
+          }
+        ],
+        "max_angle": 27.82809,
+        "max_surface_error": 1.0800138157856613e-13,
+        "camera_blocks": {
+          "nozzle.0": 2563,
+          "hand.1": 5
+        },
+        "skin_occlusions": [
+          {
+            "index": 1894,
+            "move": "draw",
+            "q": [
+              4.0,
+              97.08311,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              29.152222055082156,
+              26.2640295324491
+            ]
+          },
+          {
+            "index": 1895,
+            "move": "draw",
+            "q": [
+              4.0,
+              95.42382,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              29.703840902013088,
+              22.88883608021357
+            ]
+          },
+          {
+            "index": 1896,
+            "move": "draw",
+            "q": [
+              4.0,
+              93.76453,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              30.255459748944045,
+              21.55346005518376
+            ]
+          },
+          {
+            "index": 1897,
+            "move": "draw",
+            "q": [
+              4.0,
+              92.10524,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              30.77469230890609,
+              20.218084030153992
+            ]
+          },
+          {
+            "index": 1898,
+            "move": "draw",
+            "q": [
+              4.0,
+              90.44595,
+              -91.86174,
+              18.50342,
+              -50.0
+            ],
+            "blocker": "hand.1",
+            "stroke": "edge radial",
+            "distances_from_tip": [
+              30.533177111068376,
+              18.882708005124186
+            ]
+          }
+        ],
+        "strict_loose": {
+          "cradle.9": 2563,
+          "lean_servo.0": 2563,
+          "nozzle.0": 2563,
+          "nozzle.1": 2563,
+          "nozzle.2": 2563,
+          "nozzle.3": 2563,
+          "nozcam.0": 2563,
+          "nozcam.1": 2563,
+          "side.0": 2563,
+          "phone_arm.0": 2563,
+          "phone_arm.1": 2563,
+          "phone.0": 2563
+        },
+        "counts": {
+          "outside": {
+            "forearm.0": 2563,
+            "side.0": 2563,
+            "stop.0": 2563,
+            "stop.1": 2563,
+            "phone_arm.0": 2563,
+            "phone_arm.1": 2563,
+            "phone.0": 2563
+          },
+          "ray_other": {
+            "hand.1": 5
+          }
+        },
+        "first": {
+          "outside": {
+            "forearm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "side.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "stop.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone_arm.1": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            },
+            "phone.0": {
+              "index": 0,
+              "move": "park",
+              "q": [
+                0.0,
+                185.0,
+                100.0,
+                70.0,
+                0.0
+              ]
+            }
+          },
+          "ray_other": {
+            "hand.1": {
+              "index": 1894,
+              "move": "draw",
+              "q": [
+                4.0,
+                97.08311,
+                -91.86174,
+                18.50342,
+                -50.0
+              ]
+            }
+          }
+        },
+        "hardware_bounds": [
+          [
+            -221.2,
+            -174.0,
+            -98.0
+          ],
+          [
+            215.0,
+            292.0,
+            307.0
+          ]
+        ],
+        "roll_lean_travel": [
+          16.0,
+          200.0
+        ]
+      },
+      "stress": {
+        "rejected_draws": [
+          {
+            "index": 1908,
+            "move": "draw",
+            "q": [
+              12.0,
+              85.08964,
+              -87.65133,
+              24.41388,
+              -50.0
+            ],
+            "stroke": "edge radial",
+            "hit": "hand.1/nozzle.0",
+            "angle": 19.8281
+          }
+        ],
+        "front_probe": {
+          "q": [
+            0.0,
+            -30.0,
+            0.0,
+            82.0,
+            0.0
+          ],
+          "hits": [
+            "nozcam.0/front.2"
+          ],
+          "camera": [
+            -12.0,
+            -158.0,
+            128.0,
+            12.0,
+            -136.0,
+            150.0
+          ],
+          "header": [
+            -95.0,
+            -150.0,
+            110.0,
+            95.0,
+            -144.0,
+            270.0
+          ],
+          "after_beam_minus15": []
+        },
+        "low_beam": {
+          "q": [
+            0.0,
+            -70.0,
+            0.0,
+            60.0,
+            0.0
+          ],
+          "hits": [
+            "forearm.0/nozzle.0",
+            "nozzle.3/front.2",
+            "nozcam.1/front.2"
+          ]
+        },
+        "escape": {
+          "counts": {
+            "tested": 2562,
+            "still_blocked_at_89.9": 6,
+            "lift_off": 2,
+            "frozen_except_nozzle": 15,
+            "withdraw": 10
+          },
+          "first": {
+            "lift_off": {
+              "q": [
+                -15.0,
+                -16.25958,
+                -74.962168,
+                10.167333,
+                -50.0
+              ],
+              "hits": [
+                "nozcam.0/front.2"
+              ],
+              "skin": [
+                -20.843844,
+                -82.333958,
+                38.212239
+              ],
+              "normal": [
+                -0.818088,
+                0.074379,
+                0.570263
+              ]
+            },
+            "frozen_except_nozzle": {
+              "q": [
+                11.0,
+                2.362557,
+                -63.766662,
+                17.342258,
+                -50.0
+              ],
+              "hits": [
+                "hand.1/nozcam.0"
+              ],
+              "skin": [
+                -19.966961,
+                -63.777496,
+                35.685383
+              ],
+              "normal": [
+                -0.965001,
+                0.140054,
+                0.221718
+              ]
+            },
+            "withdraw": {
+              "q": [
+                37.0,
+                66.805315,
+                -33.697717,
+                83.636731,
+                0.0
+              ],
+              "hits": [
+                "hand.1/nozzle.0"
+              ],
+              "skin": [
+                -68.616064,
+                1.035049,
+                48.402192
+              ],
+              "normal": [
+                -0.505468,
+                -0.229734,
+                0.8317
+              ]
+            }
+          }
+        }
+      },
+      "high_roll_pull": [
+        {
+          "q": [
+            50.0,
+            40.0,
+            -23.0,
+            82.0,
+            0.0
+          ],
+          "initial": [],
+          "thumb_zmax": 92.00231758067174,
+          "withdraw": [
+            "hand.1/head.6",
+            "hand.1/nozzle.0"
+          ],
+          "intervals": {
+            "head.6": [
+              7.18126,
+              15.3423
+            ],
+            "nozzle.0": [
+              10.37922,
+              48.03501
+            ]
+          }
+        },
+        {
+          "q": [
+            50.0,
+            40.0,
+            -23.0,
+            89.9,
+            0.0
+          ],
+          "initial": [],
+          "thumb_zmax": 92.00231758067174,
+          "withdraw": [
+            "hand.1/head.6",
+            "hand.1/nozzle.0"
+          ],
+          "intervals": {
+            "head.6": [
+              7.18126,
+              15.3423
+            ],
+            "nozzle.0": [
+              29.23026,
+              42.77121
+            ]
+          }
+        },
+        {
+          "q": [
+            50.0,
+            40.0,
+            -23.0,
+            90.0,
+            0.0
+          ],
+          "initial": [
+            "head.5/lift.0"
+          ],
+          "thumb_zmax": 92.00231758067174,
+          "withdraw": [
+            "hand.1/head.6",
+            "hand.1/nozzle.0"
+          ],
+          "intervals": {
+            "head.6": [
+              7.18126,
+              15.3423
+            ],
+            "nozzle.0": [
+              29.50904,
+              42.55373
+            ]
+          }
+        },
+        {
+          "q": [
+            45.0,
+            40.0,
+            -23.0,
+            89.9,
+            0.0
+          ],
+          "initial": [],
+          "thumb_zmax": 89.69392391600039,
+          "withdraw": [],
+          "intervals": {}
+        }
+      ],
+      "reach": {
+        "finger sides": {
+          "area_mm2": 4363.14,
+          "samples": 4269,
+          "20": {
+            "reached": 64.91,
+            "palm slab/nozzle": 2.085,
+            "little/nozzle": 3.115,
+            "angle": 14.711,
+            "thumb/nozcam": 3.725,
+            "palm slab/nozcam": 4.006,
+            "ring/nozzle": 4.076,
+            "travel": 2.53,
+            "index/nozzle": 0.586,
+            "index/lift": 0.07,
+            "middle/nozzle": 0.187
+          },
+          "30": {
+            "reached": 82.783,
+            "palm slab/nozzle": 3.584,
+            "index/nozzle": 2.342,
+            "palm slab/nozcam": 4.662,
+            "ring/nozzle": 2.249,
+            "little/nozzle": 1.312,
+            "travel": 2.53,
+            "thumb/nozcam": 0.515,
+            "middle/nozzle": 0.023
+          }
+        },
+        "fingertips": {
+          "area_mm2": 899.41,
+          "samples": 880,
+          "20": {
+            "travel": 12.386,
+            "angle": 64.545,
+            "reached": 23.068
+          },
+          "30": {
+            "travel": 15.568,
+            "angle": 49.773,
+            "reached": 34.659
+          }
+        },
+        "flat cap ends": {
+          "area_mm2": 38.84,
+          "samples": 38,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "flat slab ends": {
+          "area_mm2": 950.0,
+          "samples": 1859,
+          "20": {
+            "angle": 100.0
+          },
+          "30": {
+            "angle": 100.0
+          }
+        },
+        "hand edges": {
+          "area_mm2": 1440.07,
+          "samples": 1409,
+          "20": {
+            "reached": 76.863,
+            "angle": 12.065,
+            "thumb/nozzle": 11.072
+          },
+          "30": {
+            "reached": 90.632,
+            "thumb/nozzle": 9.368
+          }
+        },
+        "palm": {
+          "area_mm2": 8717.09,
+          "samples": 8529,
+          "20": {
+            "reached": 99.93,
+            "thumb/nozzle": 0.07
+          },
+          "30": {
+            "reached": 99.953,
+            "thumb/nozzle": 0.047
+          }
+        },
+        "thumb": {
+          "area_mm2": 2899.56,
+          "samples": 2837,
+          "20": {
+            "angle": 38.386,
+            "reached": 61.614
+          },
+          "30": {
+            "reached": 82.129,
+            "angle": 14.311,
+            "palm slab/nozzle": 3.56
+          }
+        },
+        "undersides": {
+          "area_mm2": 4406.07,
+          "samples": 4311,
+          "20": {
+            "reached": 96.057,
+            "travel": 2.436,
+            "palm slab/nozzle": 1.508
+          },
+          "30": {
+            "reached": 96.057,
+            "travel": 2.436,
+            "palm slab/nozzle": 1.508
+          }
+        },
+        "wrist": {
+          "area_mm2": 1655.73,
+          "samples": 1620,
+          "20": {
+            "reached": 87.84,
+            "forearm/nozzle": 6.049,
+            "thumb/nozzle": 0.432,
+            "palm slab/nozzle": 5.679
+          },
+          "30": {
+            "reached": 88.21,
+            "forearm/nozzle": 6.049,
+            "palm slab/nozzle": 5.679,
+            "thumb/nozzle": 0.062
+          }
+        },
+        "total": {
+          "area_mm2": 25369.9,
+          "samples": 25752,
+          "20": {
+            "angle": 13.788,
+            "reached": 80.137,
+            "palm slab/nozzle": 0.991,
+            "little/nozzle": 0.536,
+            "forearm/nozzle": 0.395,
+            "travel": 1.297,
+            "thumb/nozcam": 0.641,
+            "thumb/nozzle": 0.681,
+            "palm slab/nozcam": 0.689,
+            "ring/nozzle": 0.701,
+            "index/nozzle": 0.101,
+            "index/lift": 0.012,
+            "middle/nozzle": 0.032
+          },
+          "30": {
+            "angle": 7.298,
+            "reached": 86.78,
+            "palm slab/nozzle": 1.656,
+            "forearm/nozzle": 0.395,
+            "travel": 1.41,
+            "index/nozzle": 0.403,
+            "thumb/nozzle": 0.552,
+            "palm slab/nozcam": 0.802,
+            "ring/nozzle": 0.387,
+            "little/nozzle": 0.226,
+            "thumb/nozcam": 0.089,
+            "middle/nozzle": 0.004
+          }
+        },
+        "excluding_flat": {
+          "area_mm2": 24381.07,
+          "samples": 23855,
+          "20": {
+            "reached": 83.387,
+            "palm slab/nozzle": 1.031,
+            "little/nozzle": 0.558,
+            "angle": 10.291,
+            "forearm/nozzle": 0.411,
+            "travel": 1.35,
+            "thumb/nozcam": 0.667,
+            "thumb/nozzle": 0.708,
+            "palm slab/nozcam": 0.717,
+            "ring/nozzle": 0.729,
+            "index/nozzle": 0.105,
+            "index/lift": 0.013,
+            "middle/nozzle": 0.034
+          },
+          "30": {
+            "reached": 90.3,
+            "palm slab/nozzle": 1.723,
+            "forearm/nozzle": 0.411,
+            "angle": 3.538,
+            "travel": 1.467,
+            "index/nozzle": 0.419,
+            "thumb/nozzle": 0.574,
+            "palm slab/nozcam": 0.834,
+            "ring/nozzle": 0.402,
+            "little/nozzle": 0.235,
+            "thumb/nozcam": 0.092,
+            "middle/nozzle": 0.004
+          }
+        },
+        "half_count": {
+          "area_mm2": 25364.28,
+          "samples": 12879,
+          "20": {
+            "angle": 13.817,
+            "reached": 80.155,
+            "palm slab/nozzle": 0.967,
+            "little/nozzle": 0.556,
+            "forearm/nozzle": 0.435,
+            "travel": 1.249,
+            "thumb/nozcam": 0.637,
+            "thumb/nozzle": 0.661,
+            "palm slab/nozcam": 0.677,
+            "ring/nozzle": 0.693,
+            "index/nozzle": 0.121,
+            "index/lift": 0.016,
+            "middle/nozzle": 0.016
+          },
+          "30": {
+            "angle": 7.346,
+            "reached": 86.731,
+            "palm slab/nozzle": 1.604,
+            "forearm/nozzle": 0.435,
+            "travel": 1.362,
+            "index/nozzle": 0.419,
+            "thumb/nozzle": 0.54,
+            "palm slab/nozcam": 0.806,
+            "ring/nozzle": 0.411,
+            "little/nozzle": 0.242,
+            "thumb/nozcam": 0.105
+          }
+        }
+      },
+      "other_seed": {
+        "area_mm2": 25374.5,
+        "samples": 12877,
+        "20": {
+          "reached": 80.131,
+          "palm slab/nozzle": 0.886,
+          "angle": 13.844,
+          "travel": 1.321,
+          "thumb/nozzle": 0.741,
+          "palm slab/nozcam": 0.709,
+          "ring/nozzle": 0.653,
+          "forearm/nozzle": 0.363,
+          "thumb/nozcam": 0.636,
+          "little/nozzle": 0.556,
+          "index/nozzle": 0.105,
+          "middle/nozzle": 0.048,
+          "index/lift": 0.008
+        },
+        "30": {
+          "reached": 86.865,
+          "palm slab/nozzle": 1.531,
+          "travel": 1.418,
+          "angle": 7.335,
+          "palm slab/nozcam": 0.822,
+          "ring/nozzle": 0.379,
+          "forearm/nozzle": 0.363,
+          "index/nozzle": 0.395,
+          "little/nozzle": 0.25,
+          "thumb/nozzle": 0.556,
+          "thumb/nozcam": 0.073,
+          "middle/nozzle": 0.016
+        }
+      },
+      "max_relative_change_pct": 0.09794883613735163
+    }
+  },
+  "inputs": {
+    "sourced": "a2.A2, core hulls, mach shell and joints, reach2 flip convention",
+    "assumed": {
+      "standoff_from_params": 1.0,
+      "connect_mm": 2.1,
+      "collision_epsilon_mm": 1e-06,
+      "flip": "Mirror hand about X and Z, raise by original maximum hand Z. Arm unchanged.",
+      "skin": "Exposed anatomical hand hulls including wrist. Split vertical facets equally.",
+      "ordering": "Roll 0,4,0,-4,0 and lean 0,-50,0,50,0. Reverse signs for palm up.",
+      "exclusions": "Only intentional home mating pairs and running ring bearings. No external skin exemptions."
+    },
+    "calculated": "All session outputs. Empty failure categories have zero occurrences. Shape indices start at zero."
+  },
+  "stability_pass": true
+}

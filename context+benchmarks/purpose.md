@@ -34,3 +34,6 @@ This folder holds checkpoint updates for the project: context, design decisions,
 | [08-current-design.md](08-current-design.md) | Syringe pump design with sketch, photos, parts and open choices |
 | [09-corexy-cradle-design.md](09-corexy-cradle-design.md) | **Start here.** The chosen machine: how it works, simulated results, cost and unknowns |
 | [10-design-evolution.md](10-design-evolution.md) | How the ideas and the process changed, and why |
+| [11-how-to-run-the-simulations.md](11-how-to-run-the-simulations.md) | Overview of every simulation, how to rerun it, how results are checked, and what is still a guess |
+| [dispenser-sim/](dispenser-sim/README.md) | Henna dispenser simulation (rounds 1 and 2), with setup, commands, output columns, settings and expected output |
+| [machine-sim/](machine-sim/RUN.md) | Machine simulations (six machines, CoreXY + cradle studies), with run order, seeds and checks |

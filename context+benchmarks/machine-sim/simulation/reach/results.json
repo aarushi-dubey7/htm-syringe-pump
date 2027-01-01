@@ -1,0 +1,4911 @@
+{
+  "units": "mm, mm², USD, percentages 0–100. pp = percentage points.",
+  "inputs": {
+    "source": "brief.md, core.HAND, core.ARM, mach.ALL, check.py, ../params.json",
+    "standoff_mm": 1.0,
+    "reach_deg": 20,
+    "marginal_upper_deg": 30,
+    "limit_mm": [
+      600,
+      500,
+      500
+    ],
+    "sample_counts": {
+      "medium": 1500,
+      "small": 800,
+      "large": 800
+    },
+    "seed": 7123,
+    "cost_draws": 20000,
+    "cost_seed": 9031,
+    "tax_shipping_factor": 1.1,
+    "triangular_order": [
+      "low",
+      "mode",
+      "high"
+    ],
+    "shared": {
+      "stop": [
+        9,
+        14,
+        22
+      ],
+      "wire_connectors": [
+        8,
+        12,
+        20
+      ],
+      "plywood": [
+        11,
+        11,
+        15
+      ],
+      "LED": [
+        0,
+        8,
+        12
+      ],
+      "pump": [
+        9,
+        13,
+        18
+      ],
+      "screws": [
+        5,
+        8,
+        14
+      ],
+      "syringes_tips_tube": [
+        15,
+        22,
+        32
+      ],
+      "henna": [
+        8,
+        12,
+        20
+      ]
+    },
+    "extras": {
+      "A": {
+        "motor": [
+          9,
+          13,
+          18
+        ],
+        "driver": [
+          5,
+          9,
+          13
+        ],
+        "belt_kit": [
+          10,
+          15,
+          22
+        ]
+      },
+      "B": {
+        "rods": [
+          20,
+          28,
+          40
+        ],
+        "belts": [
+          10,
+          15,
+          22
+        ],
+        "servo": [
+          14,
+          19,
+          25
+        ],
+        "converter": [
+          5,
+          8,
+          12
+        ]
+      },
+      "C": {
+        "belts": [
+          10,
+          15,
+          22
+        ],
+        "bearings": [
+          8,
+          12,
+          16
+        ],
+        "converter": [
+          5,
+          8,
+          12
+        ]
+      },
+      "D": {
+        "servo": [
+          14,
+          19,
+          25
+        ],
+        "converter": [
+          5,
+          8,
+          12
+        ],
+        "belts": [
+          10,
+          15,
+          22
+        ],
+        "bearings": [
+          7,
+          9,
+          13
+        ],
+        "extra_plywood": [
+          11,
+          11,
+          15
+        ]
+      },
+      "E": {
+        "spare_servo": [
+          0,
+          19,
+          25
+        ]
+      },
+      "F": {
+        "servos": [
+          28,
+          36,
+          48
+        ],
+        "converter": [
+          12,
+          19,
+          26
+        ],
+        "joints": [
+          5,
+          6,
+          12
+        ],
+        "rods": [
+          5,
+          8,
+          14
+        ]
+      }
+    },
+    "replacement": [
+      15,
+      25,
+      35
+    ],
+    "replacement_probability": 0.4,
+    "replacement_excluded": [
+      "E"
+    ]
+  },
+  "interpretation": {
+    "down": "Palm down only. D includes its ability to orbit the hand.",
+    "both": "Pointwise union of palm down and turned. Each area counted once.",
+    "flip": "Rotate core.HAND by 180 degrees about Y and rest its lowest vertex at z=0. Forearm remains in place.",
+    "regions": "45 degree split about vertical. Wrist included with main hand. Four distal caps are fingertips. Entire thumb separate.",
+    "selection": "Best aligned clear pose per session. Visibility in either successful session counts.",
+    "camera_pct": "Visible among reached only. Null means no reached points.",
+    "misses": "Disjoint, best status first: reached, marginal, collision, travel, angle.",
+    "box": "Nominal shell plus parked geometry, side and stop. With holder includes phone.",
+    "audit": "5 percentage points for percentages and 5% relative for USD quantiles. Regional camera compares nonempty denominators only."
+  },
+  "reach": {
+    "medium": {
+      "points": 1500,
+      "exposed_mm2": 40377.21,
+      "region_mm2": {
+        "back": 7898.66,
+        "palm": 8169.12,
+        "finger tops": 3370.46,
+        "finger sides": 6716.64,
+        "finger undersides": 3345.46,
+        "thumb": 4414.65,
+        "hand edges": 5235.29,
+        "fingertips": 1226.93
+      },
+      "turned_height_mm": 42.214,
+      "machines": {
+        "A": {
+          "down": {
+            "whole": {
+              "points": 1500,
+              "reached": 511,
+              "visible": 495,
+              "angle_pct": 62.1333,
+              "travel_pct": 0.5333,
+              "collision_pct": 0.3333,
+              "marginal_pct": 2.9333,
+              "reached_pct": 34.0667,
+              "camera_pct": 96.8689
+            },
+            "back": {
+              "points": 293,
+              "reached": 285,
+              "visible": 285,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7304,
+              "reached_pct": 97.2696,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 121,
+              "visible": 121,
+              "angle_pct": 0.0,
+              "travel_pct": 1.6,
+              "collision_pct": 0.8,
+              "marginal_pct": 0.8,
+              "reached_pct": 96.8,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 46,
+              "visible": 32,
+              "angle_pct": 74.6988,
+              "travel_pct": 0.8032,
+              "collision_pct": 1.6064,
+              "marginal_pct": 4.4177,
+              "reached_pct": 18.4739,
+              "camera_pct": 69.5652
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 30,
+              "visible": 30,
+              "angle_pct": 70.122,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 11.5854,
+              "reached_pct": 18.2927,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 25,
+              "visible": 23,
+              "angle_pct": 85.0515,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.0619,
+              "reached_pct": 12.8866,
+              "camera_pct": 92.0
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 4,
+              "visible": 4,
+              "angle_pct": 80.4348,
+              "travel_pct": 8.6957,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.1739,
+              "reached_pct": 8.6957,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 1500,
+              "reached": 1043,
+              "visible": 1007,
+              "angle_pct": 24.0,
+              "travel_pct": 0.8,
+              "collision_pct": 1.2667,
+              "marginal_pct": 4.4,
+              "reached_pct": 69.5333,
+              "camera_pct": 96.5484
+            },
+            "back": {
+              "points": 293,
+              "reached": 285,
+              "visible": 285,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7304,
+              "reached_pct": 97.2696,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 301,
+              "visible": 301,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.9868,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.0132,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 121,
+              "visible": 121,
+              "angle_pct": 0.0,
+              "travel_pct": 1.6,
+              "collision_pct": 0.8,
+              "marginal_pct": 0.8,
+              "reached_pct": 96.8,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 101,
+              "visible": 67,
+              "angle_pct": 49.7992,
+              "travel_pct": 1.2048,
+              "collision_pct": 3.6145,
+              "marginal_pct": 4.8193,
+              "reached_pct": 40.5622,
+              "camera_pct": 66.3366
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 119,
+              "visible": 119,
+              "angle_pct": 0.0,
+              "travel_pct": 0.8,
+              "collision_pct": 4.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 95.2,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 52,
+              "visible": 52,
+              "angle_pct": 45.122,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 23.1707,
+              "reached_pct": 31.7073,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 53,
+              "visible": 51,
+              "angle_pct": 69.0722,
+              "travel_pct": 0.0,
+              "collision_pct": 0.5155,
+              "marginal_pct": 3.0928,
+              "reached_pct": 27.3196,
+              "camera_pct": 96.2264
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 11,
+              "visible": 11,
+              "angle_pct": 60.8696,
+              "travel_pct": 13.0435,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.1739,
+              "reached_pct": 23.913,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "B": {
+          "down": {
+            "whole": {
+              "points": 1500,
+              "reached": 511,
+              "visible": 504,
+              "angle_pct": 62.7333,
+              "travel_pct": 0.0,
+              "collision_pct": 0.8667,
+              "marginal_pct": 2.3333,
+              "reached_pct": 34.0667,
+              "camera_pct": 98.6301
+            },
+            "back": {
+              "points": 293,
+              "reached": 285,
+              "visible": 285,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7304,
+              "reached_pct": 97.2696,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 122,
+              "visible": 117,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.4,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.6,
+              "camera_pct": 95.9016
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 50,
+              "visible": 48,
+              "angle_pct": 74.6988,
+              "travel_pct": 0.0,
+              "collision_pct": 3.6145,
+              "marginal_pct": 1.6064,
+              "reached_pct": 20.0803,
+              "camera_pct": 96.0
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 30,
+              "visible": 30,
+              "angle_pct": 75.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6098,
+              "marginal_pct": 6.0976,
+              "reached_pct": 18.2927,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 18,
+              "visible": 18,
+              "angle_pct": 85.0515,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 5.6701,
+              "reached_pct": 9.2784,
+              "camera_pct": 100.0
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 6,
+              "visible": 6,
+              "angle_pct": 82.6087,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 4.3478,
+              "reached_pct": 13.0435,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 1500,
+              "reached": 1037,
+              "visible": 1024,
+              "angle_pct": 24.6,
+              "travel_pct": 0.0,
+              "collision_pct": 2.4667,
+              "marginal_pct": 3.8,
+              "reached_pct": 69.1333,
+              "camera_pct": 98.7464
+            },
+            "back": {
+              "points": 293,
+              "reached": 285,
+              "visible": 285,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7304,
+              "reached_pct": 97.2696,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 299,
+              "visible": 299,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.6447,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.3553,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 122,
+              "visible": 117,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.4,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.6,
+              "camera_pct": 95.9016
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 100,
+              "visible": 96,
+              "angle_pct": 49.7992,
+              "travel_pct": 0.0,
+              "collision_pct": 8.4337,
+              "marginal_pct": 1.6064,
+              "reached_pct": 40.1606,
+              "camera_pct": 96.0
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 120,
+              "visible": 117,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 4.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 96.0,
+              "camera_pct": 97.5
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 52,
+              "visible": 52,
+              "angle_pct": 50.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6098,
+              "marginal_pct": 17.6829,
+              "reached_pct": 31.7073,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 45,
+              "visible": 44,
+              "angle_pct": 69.0722,
+              "travel_pct": 0.0,
+              "collision_pct": 1.0309,
+              "marginal_pct": 6.701,
+              "reached_pct": 23.1959,
+              "camera_pct": 97.7778
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 14,
+              "visible": 14,
+              "angle_pct": 63.0435,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.5217,
+              "reached_pct": 30.4348,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "C": {
+          "down": {
+            "whole": {
+              "points": 1500,
+              "reached": 446,
+              "visible": 403,
+              "angle_pct": 68.8667,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0667,
+              "marginal_pct": 1.3333,
+              "reached_pct": 29.7333,
+              "camera_pct": 90.3587
+            },
+            "back": {
+              "points": 293,
+              "reached": 279,
+              "visible": 264,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 4.7782,
+              "reached_pct": 95.2218,
+              "camera_pct": 94.6237
+            },
+            "palm": {
+              "points": 304,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 124,
+              "visible": 97,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.8,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.2,
+              "camera_pct": 78.2258
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 38,
+              "visible": 37,
+              "angle_pct": 75.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.8293,
+              "reached_pct": 23.1707,
+              "camera_pct": 97.3684
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 5,
+              "visible": 5,
+              "angle_pct": 82.6087,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.5217,
+              "reached_pct": 10.8696,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 1500,
+              "reached": 912,
+              "visible": 798,
+              "angle_pct": 36.9333,
+              "travel_pct": 0.0,
+              "collision_pct": 0.4,
+              "marginal_pct": 1.8667,
+              "reached_pct": 60.8,
+              "camera_pct": 87.5
+            },
+            "back": {
+              "points": 293,
+              "reached": 279,
+              "visible": 264,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 4.7782,
+              "reached_pct": 95.2218,
+              "camera_pct": 94.6237
+            },
+            "palm": {
+              "points": 304,
+              "reached": 299,
+              "visible": 288,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6579,
+              "marginal_pct": 0.9868,
+              "reached_pct": 98.3553,
+              "camera_pct": 96.3211
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 124,
+              "visible": 97,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.8,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.2,
+              "camera_pct": 78.2258
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 122,
+              "visible": 81,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.4,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.6,
+              "camera_pct": 66.3934
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 77,
+              "visible": 58,
+              "angle_pct": 49.3902,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 3.6585,
+              "reached_pct": 46.9512,
+              "camera_pct": 75.3247
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 11,
+              "visible": 10,
+              "angle_pct": 65.2174,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 10.8696,
+              "reached_pct": 23.913,
+              "camera_pct": 90.9091
+            }
+          }
+        },
+        "D": {
+          "down": {
+            "whole": {
+              "points": 1500,
+              "reached": 997,
+              "visible": 987,
+              "angle_pct": 13.6667,
+              "travel_pct": 7.7333,
+              "collision_pct": 9.0667,
+              "marginal_pct": 3.0667,
+              "reached_pct": 66.4667,
+              "camera_pct": 98.997
+            },
+            "back": {
+              "points": 293,
+              "reached": 281,
+              "visible": 281,
+              "angle_pct": 0.0,
+              "travel_pct": 1.3652,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7304,
+              "reached_pct": 95.9044,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 265,
+              "visible": 264,
+              "angle_pct": 0.0,
+              "travel_pct": 5.9211,
+              "collision_pct": 6.9079,
+              "marginal_pct": 0.0,
+              "reached_pct": 87.1711,
+              "camera_pct": 99.6226
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 123,
+              "visible": 123,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.6,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.4,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 81,
+              "visible": 81,
+              "angle_pct": 14.4578,
+              "travel_pct": 25.3012,
+              "collision_pct": 25.3012,
+              "marginal_pct": 2.4096,
+              "reached_pct": 32.5301,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 107,
+              "visible": 101,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 14.4,
+              "marginal_pct": 0.0,
+              "reached_pct": 85.6,
+              "camera_pct": 94.3925
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 46,
+              "visible": 46,
+              "angle_pct": 48.1707,
+              "travel_pct": 0.0,
+              "collision_pct": 6.0976,
+              "marginal_pct": 17.6829,
+              "reached_pct": 28.0488,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 82,
+              "visible": 79,
+              "angle_pct": 33.5052,
+              "travel_pct": 14.9485,
+              "collision_pct": 9.2784,
+              "marginal_pct": 0.0,
+              "reached_pct": 42.268,
+              "camera_pct": 96.3415
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 12,
+              "visible": 12,
+              "angle_pct": 54.3478,
+              "travel_pct": 4.3478,
+              "collision_pct": 8.6957,
+              "marginal_pct": 6.5217,
+              "reached_pct": 26.087,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "E": {
+          "down": {
+            "whole": {
+              "points": 1500,
+              "reached": 545,
+              "visible": 524,
+              "angle_pct": 58.8,
+              "travel_pct": 0.0,
+              "collision_pct": 1.2667,
+              "marginal_pct": 3.6,
+              "reached_pct": 36.3333,
+              "camera_pct": 96.1468
+            },
+            "back": {
+              "points": 293,
+              "reached": 291,
+              "visible": 285,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.6826,
+              "reached_pct": 99.3174,
+              "camera_pct": 97.9381
+            },
+            "palm": {
+              "points": 304,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 125,
+              "visible": 125,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 61,
+              "visible": 61,
+              "angle_pct": 55.8233,
+              "travel_pct": 0.0,
+              "collision_pct": 7.6305,
+              "marginal_pct": 12.0482,
+              "reached_pct": 24.498,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 42,
+              "visible": 32,
+              "angle_pct": 71.3415,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 3.0488,
+              "reached_pct": 25.6098,
+              "camera_pct": 76.1905
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 15,
+              "visible": 14,
+              "angle_pct": 85.567,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.701,
+              "reached_pct": 7.732,
+              "camera_pct": 93.3333
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 11,
+              "visible": 7,
+              "angle_pct": 67.3913,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 8.6957,
+              "reached_pct": 23.913,
+              "camera_pct": 63.6364
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 1500,
+              "reached": 1101,
+              "visible": 1070,
+              "angle_pct": 16.6,
+              "travel_pct": 0.0,
+              "collision_pct": 1.7333,
+              "marginal_pct": 8.2667,
+              "reached_pct": 73.4,
+              "camera_pct": 97.1844
+            },
+            "back": {
+              "points": 293,
+              "reached": 291,
+              "visible": 285,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.6826,
+              "reached_pct": 99.3174,
+              "camera_pct": 97.9381
+            },
+            "palm": {
+              "points": 304,
+              "reached": 302,
+              "visible": 301,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6579,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.3421,
+              "camera_pct": 99.6689
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 125,
+              "visible": 125,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 123,
+              "visible": 123,
+              "angle_pct": 16.4659,
+              "travel_pct": 0.0,
+              "collision_pct": 9.2369,
+              "marginal_pct": 24.8996,
+              "reached_pct": 49.3976,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 124,
+              "visible": 124,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.8,
+              "reached_pct": 99.2,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 85,
+              "visible": 71,
+              "angle_pct": 37.8049,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6098,
+              "marginal_pct": 9.7561,
+              "reached_pct": 51.8293,
+              "camera_pct": 83.5294
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 30,
+              "visible": 27,
+              "angle_pct": 67.0103,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 17.5258,
+              "reached_pct": 15.4639,
+              "camera_pct": 90.0
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 21,
+              "visible": 14,
+              "angle_pct": 34.7826,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 19.5652,
+              "reached_pct": 45.6522,
+              "camera_pct": 66.6667
+            }
+          }
+        },
+        "F": {
+          "down": {
+            "whole": {
+              "points": 1500,
+              "reached": 459,
+              "visible": 456,
+              "angle_pct": 68.7333,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0667,
+              "marginal_pct": 0.6,
+              "reached_pct": 30.6,
+              "camera_pct": 99.3464
+            },
+            "back": {
+              "points": 293,
+              "reached": 290,
+              "visible": 290,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.0239,
+              "reached_pct": 98.9761,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 124,
+              "visible": 121,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.8,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.2,
+              "camera_pct": 97.5806
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 40,
+              "visible": 40,
+              "angle_pct": 75.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.6098,
+              "reached_pct": 24.3902,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 98.9691,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.0309,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 5,
+              "visible": 5,
+              "angle_pct": 82.6087,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.5217,
+              "reached_pct": 10.8696,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 1500,
+              "reached": 911,
+              "visible": 906,
+              "angle_pct": 36.6,
+              "travel_pct": 0.0,
+              "collision_pct": 1.7333,
+              "marginal_pct": 0.9333,
+              "reached_pct": 60.7333,
+              "camera_pct": 99.4512
+            },
+            "back": {
+              "points": 293,
+              "reached": 290,
+              "visible": 290,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.0239,
+              "reached_pct": 98.9761,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 304,
+              "reached": 284,
+              "visible": 284,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 5.9211,
+              "marginal_pct": 0.6579,
+              "reached_pct": 93.4211,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 125,
+              "reached": 124,
+              "visible": 121,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.8,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.2,
+              "camera_pct": 97.5806
+            },
+            "finger sides": {
+              "points": 249,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 125,
+              "reached": 121,
+              "visible": 119,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 3.2,
+              "marginal_pct": 0.0,
+              "reached_pct": 96.8,
+              "camera_pct": 98.3471
+            },
+            "thumb": {
+              "points": 164,
+              "reached": 79,
+              "visible": 79,
+              "angle_pct": 48.7805,
+              "travel_pct": 0.0,
+              "collision_pct": 1.8293,
+              "marginal_pct": 1.2195,
+              "reached_pct": 48.1707,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 194,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 98.9691,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.0309,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 46,
+              "reached": 13,
+              "visible": 13,
+              "angle_pct": 60.8696,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 10.8696,
+              "reached_pct": 28.2609,
+              "camera_pct": 100.0
+            }
+          }
+        }
+      }
+    },
+    "small": {
+      "points": 800,
+      "exposed_mm2": 28868.67,
+      "region_mm2": {
+        "back": 5303.39,
+        "palm": 5527.99,
+        "finger tops": 2494.69,
+        "finger sides": 4943.08,
+        "finger undersides": 2473.6,
+        "thumb": 3319.72,
+        "hand edges": 3836.77,
+        "fingertips": 969.43
+      },
+      "turned_height_mm": 37.489,
+      "machines": {
+        "A": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 272,
+              "visible": 264,
+              "angle_pct": 62.5,
+              "travel_pct": 0.5,
+              "collision_pct": 0.375,
+              "marginal_pct": 2.625,
+              "reached_pct": 34.0,
+              "camera_pct": 97.0588
+            },
+            "back": {
+              "points": 147,
+              "reached": 143,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7211,
+              "reached_pct": 97.2789,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 67,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 25,
+              "visible": 18,
+              "angle_pct": 75.9124,
+              "travel_pct": 1.4599,
+              "collision_pct": 0.7299,
+              "marginal_pct": 3.6496,
+              "reached_pct": 18.2482,
+              "camera_pct": 72.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 16,
+              "visible": 16,
+              "angle_pct": 71.7391,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 10.8696,
+              "reached_pct": 17.3913,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 17,
+              "visible": 16,
+              "angle_pct": 83.0189,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.9434,
+              "reached_pct": 16.0377,
+              "camera_pct": 94.1176
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 4,
+              "visible": 4,
+              "angle_pct": 74.0741,
+              "travel_pct": 7.4074,
+              "collision_pct": 0.0,
+              "marginal_pct": 3.7037,
+              "reached_pct": 14.8148,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 552,
+              "visible": 531,
+              "angle_pct": 24.5,
+              "travel_pct": 0.5,
+              "collision_pct": 1.875,
+              "marginal_pct": 4.125,
+              "reached_pct": 69.0,
+              "camera_pct": 96.1957
+            },
+            "back": {
+              "points": 147,
+              "reached": 143,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7211,
+              "reached_pct": 97.2789,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 153,
+              "visible": 153,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 67,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 54,
+              "visible": 34,
+              "angle_pct": 50.365,
+              "travel_pct": 1.4599,
+              "collision_pct": 5.1095,
+              "marginal_pct": 3.6496,
+              "reached_pct": 39.4161,
+              "camera_pct": 62.963
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 65,
+              "visible": 65,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 5.7971,
+              "marginal_pct": 0.0,
+              "reached_pct": 94.2029,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 27,
+              "visible": 27,
+              "angle_pct": 46.7391,
+              "travel_pct": 0.0,
+              "collision_pct": 1.087,
+              "marginal_pct": 22.8261,
+              "reached_pct": 29.3478,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 35,
+              "visible": 34,
+              "angle_pct": 65.0943,
+              "travel_pct": 0.0,
+              "collision_pct": 0.9434,
+              "marginal_pct": 0.9434,
+              "reached_pct": 33.0189,
+              "camera_pct": 97.1429
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 8,
+              "visible": 8,
+              "angle_pct": 55.5556,
+              "travel_pct": 7.4074,
+              "collision_pct": 0.0,
+              "marginal_pct": 7.4074,
+              "reached_pct": 29.6296,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "B": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 268,
+              "visible": 266,
+              "angle_pct": 62.625,
+              "travel_pct": 0.0,
+              "collision_pct": 0.75,
+              "marginal_pct": 3.125,
+              "reached_pct": 33.5,
+              "camera_pct": 99.2537
+            },
+            "back": {
+              "points": 147,
+              "reached": 143,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7211,
+              "reached_pct": 97.2789,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 67,
+              "visible": 66,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 98.5075
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 27,
+              "visible": 26,
+              "angle_pct": 75.9124,
+              "travel_pct": 0.0,
+              "collision_pct": 2.9197,
+              "marginal_pct": 1.4599,
+              "reached_pct": 19.708,
+              "camera_pct": 96.2963
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 16,
+              "visible": 16,
+              "angle_pct": 71.7391,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 10.8696,
+              "reached_pct": 17.3913,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 11,
+              "visible": 11,
+              "angle_pct": 83.0189,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.6038,
+              "reached_pct": 10.3774,
+              "camera_pct": 100.0
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 4,
+              "visible": 4,
+              "angle_pct": 77.7778,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 7.4074,
+              "reached_pct": 14.8148,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 544,
+              "visible": 537,
+              "angle_pct": 24.625,
+              "travel_pct": 0.0,
+              "collision_pct": 2.5,
+              "marginal_pct": 4.875,
+              "reached_pct": 68.0,
+              "camera_pct": 98.7132
+            },
+            "back": {
+              "points": 147,
+              "reached": 143,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7211,
+              "reached_pct": 97.2789,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 152,
+              "visible": 152,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6536,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.3464,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 67,
+              "visible": 66,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 98.5075
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 55,
+              "visible": 53,
+              "angle_pct": 50.365,
+              "travel_pct": 0.0,
+              "collision_pct": 8.0292,
+              "marginal_pct": 1.4599,
+              "reached_pct": 40.146,
+              "camera_pct": 96.3636
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 65,
+              "visible": 62,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 5.7971,
+              "marginal_pct": 0.0,
+              "reached_pct": 94.2029,
+              "camera_pct": 95.3846
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 27,
+              "visible": 27,
+              "angle_pct": 46.7391,
+              "travel_pct": 0.0,
+              "collision_pct": 1.087,
+              "marginal_pct": 22.8261,
+              "reached_pct": 29.3478,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 27,
+              "visible": 26,
+              "angle_pct": 65.0943,
+              "travel_pct": 0.0,
+              "collision_pct": 0.9434,
+              "marginal_pct": 8.4906,
+              "reached_pct": 25.4717,
+              "camera_pct": 96.2963
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 8,
+              "visible": 8,
+              "angle_pct": 59.2593,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 11.1111,
+              "reached_pct": 29.6296,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "C": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 228,
+              "visible": 217,
+              "angle_pct": 69.25,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.25,
+              "reached_pct": 28.5,
+              "camera_pct": 95.1754
+            },
+            "back": {
+              "points": 147,
+              "reached": 134,
+              "visible": 133,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 8.8435,
+              "reached_pct": 91.1565,
+              "camera_pct": 99.2537
+            },
+            "palm": {
+              "points": 153,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 69,
+              "visible": 60,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 86.9565
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 22,
+              "visible": 21,
+              "angle_pct": 75.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.087,
+              "reached_pct": 23.913,
+              "camera_pct": 95.4545
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 98.1132,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.8868,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 3,
+              "visible": 3,
+              "angle_pct": 81.4815,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 7.4074,
+              "reached_pct": 11.1111,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 465,
+              "visible": 423,
+              "angle_pct": 37.875,
+              "travel_pct": 0.0,
+              "collision_pct": 0.25,
+              "marginal_pct": 3.75,
+              "reached_pct": 58.125,
+              "camera_pct": 90.9677
+            },
+            "back": {
+              "points": 147,
+              "reached": 134,
+              "visible": 133,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 8.8435,
+              "reached_pct": 91.1565,
+              "camera_pct": 99.2537
+            },
+            "palm": {
+              "points": 153,
+              "reached": 146,
+              "visible": 146,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 4.5752,
+              "reached_pct": 95.4248,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 69,
+              "visible": 60,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 86.9565
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 67,
+              "visible": 46,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 68.6567
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 43,
+              "visible": 32,
+              "angle_pct": 50.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 3.2609,
+              "reached_pct": 46.7391,
+              "camera_pct": 74.4186
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 97.1698,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.8302,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 6,
+              "visible": 6,
+              "angle_pct": 62.963,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 14.8148,
+              "reached_pct": 22.2222,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "D": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 540,
+              "visible": 532,
+              "angle_pct": 12.375,
+              "travel_pct": 6.25,
+              "collision_pct": 10.375,
+              "marginal_pct": 3.5,
+              "reached_pct": 67.5,
+              "camera_pct": 98.5185
+            },
+            "back": {
+              "points": 147,
+              "reached": 143,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.7211,
+              "reached_pct": 97.2789,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 148,
+              "visible": 147,
+              "angle_pct": 0.0,
+              "travel_pct": 2.6144,
+              "collision_pct": 0.6536,
+              "marginal_pct": 0.0,
+              "reached_pct": 96.732,
+              "camera_pct": 99.3243
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 65,
+              "visible": 65,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 2.8986,
+              "reached_pct": 94.2029,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 34,
+              "visible": 34,
+              "angle_pct": 5.8394,
+              "travel_pct": 32.1168,
+              "collision_pct": 35.7664,
+              "marginal_pct": 1.4599,
+              "reached_pct": 24.8175,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 54,
+              "visible": 50,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 21.7391,
+              "marginal_pct": 0.0,
+              "reached_pct": 78.2609,
+              "camera_pct": 92.5926
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 26,
+              "visible": 26,
+              "angle_pct": 47.8261,
+              "travel_pct": 0.0,
+              "collision_pct": 3.2609,
+              "marginal_pct": 20.6522,
+              "reached_pct": 28.2609,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 62,
+              "visible": 59,
+              "angle_pct": 30.1887,
+              "travel_pct": 0.9434,
+              "collision_pct": 10.3774,
+              "marginal_pct": 0.0,
+              "reached_pct": 58.4906,
+              "camera_pct": 95.1613
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 8,
+              "visible": 8,
+              "angle_pct": 55.5556,
+              "travel_pct": 3.7037,
+              "collision_pct": 7.4074,
+              "marginal_pct": 3.7037,
+              "reached_pct": 29.6296,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "E": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 289,
+              "visible": 279,
+              "angle_pct": 58.375,
+              "travel_pct": 0.0,
+              "collision_pct": 1.875,
+              "marginal_pct": 3.625,
+              "reached_pct": 36.125,
+              "camera_pct": 96.5398
+            },
+            "back": {
+              "points": 147,
+              "reached": 147,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 97.2789
+            },
+            "palm": {
+              "points": 153,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 69,
+              "visible": 69,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 33,
+              "visible": 33,
+              "angle_pct": 56.2044,
+              "travel_pct": 0.0,
+              "collision_pct": 10.9489,
+              "marginal_pct": 8.7591,
+              "reached_pct": 24.0876,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 24,
+              "visible": 19,
+              "angle_pct": 67.3913,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.5217,
+              "reached_pct": 26.087,
+              "camera_pct": 79.1667
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 9,
+              "visible": 8,
+              "angle_pct": 83.0189,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 8.4906,
+              "reached_pct": 8.4906,
+              "camera_pct": 88.8889
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 7,
+              "visible": 7,
+              "angle_pct": 66.6667,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 7.4074,
+              "reached_pct": 25.9259,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 589,
+              "visible": 574,
+              "angle_pct": 15.375,
+              "travel_pct": 0.0,
+              "collision_pct": 3.375,
+              "marginal_pct": 7.625,
+              "reached_pct": 73.625,
+              "camera_pct": 97.4533
+            },
+            "back": {
+              "points": 147,
+              "reached": 147,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 97.2789
+            },
+            "palm": {
+              "points": 153,
+              "reached": 153,
+              "visible": 152,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 99.3464
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 69,
+              "visible": 69,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 66,
+              "visible": 66,
+              "angle_pct": 15.3285,
+              "travel_pct": 0.0,
+              "collision_pct": 16.7883,
+              "marginal_pct": 19.708,
+              "reached_pct": 48.1752,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 68,
+              "visible": 68,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.4493,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.5507,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 52,
+              "visible": 46,
+              "angle_pct": 32.6087,
+              "travel_pct": 0.0,
+              "collision_pct": 2.1739,
+              "marginal_pct": 8.6957,
+              "reached_pct": 56.5217,
+              "camera_pct": 88.4615
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 20,
+              "visible": 18,
+              "angle_pct": 60.3774,
+              "travel_pct": 0.0,
+              "collision_pct": 0.9434,
+              "marginal_pct": 19.8113,
+              "reached_pct": 18.8679,
+              "camera_pct": 90.0
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 14,
+              "visible": 12,
+              "angle_pct": 29.6296,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 18.5185,
+              "reached_pct": 51.8519,
+              "camera_pct": 85.7143
+            }
+          }
+        },
+        "F": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 238,
+              "visible": 237,
+              "angle_pct": 69.25,
+              "travel_pct": 0.0,
+              "collision_pct": 0.375,
+              "marginal_pct": 0.625,
+              "reached_pct": 29.75,
+              "camera_pct": 99.5798
+            },
+            "back": {
+              "points": 147,
+              "reached": 147,
+              "visible": 147,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 67,
+              "visible": 66,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 98.5075
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 22,
+              "visible": 22,
+              "angle_pct": 75.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.087,
+              "marginal_pct": 0.0,
+              "reached_pct": 23.913,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 98.1132,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.8868,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 2,
+              "visible": 2,
+              "angle_pct": 81.4815,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 11.1111,
+              "reached_pct": 7.4074,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 482,
+              "visible": 481,
+              "angle_pct": 37.875,
+              "travel_pct": 0.0,
+              "collision_pct": 1.0,
+              "marginal_pct": 0.875,
+              "reached_pct": 60.25,
+              "camera_pct": 99.7925
+            },
+            "back": {
+              "points": 147,
+              "reached": 147,
+              "visible": 147,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 153,
+              "reached": 152,
+              "visible": 152,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.6536,
+              "marginal_pct": 0.0,
+              "reached_pct": 99.3464,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 69,
+              "reached": 67,
+              "visible": 66,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 98.5075
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 65,
+              "visible": 65,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 5.7971,
+              "marginal_pct": 0.0,
+              "reached_pct": 94.2029,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 92,
+              "reached": 44,
+              "visible": 44,
+              "angle_pct": 50.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.087,
+              "marginal_pct": 1.087,
+              "reached_pct": 47.8261,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 106,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 97.1698,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.8302,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 27,
+              "reached": 7,
+              "visible": 7,
+              "angle_pct": 62.963,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 11.1111,
+              "reached_pct": 25.9259,
+              "camera_pct": 100.0
+            }
+          }
+        }
+      }
+    },
+    "large": {
+      "points": 800,
+      "exposed_mm2": 50739.88,
+      "region_mm2": {
+        "back": 9225.51,
+        "palm": 9648.44,
+        "finger tops": 4459.24,
+        "finger sides": 8702.42,
+        "finger undersides": 4417.04,
+        "thumb": 5902.61,
+        "hand edges": 6551.8,
+        "fingertips": 1832.83
+      },
+      "turned_height_mm": 51.501,
+      "machines": {
+        "A": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 263,
+              "visible": 253,
+              "angle_pct": 62.75,
+              "travel_pct": 1.0,
+              "collision_pct": 0.625,
+              "marginal_pct": 2.75,
+              "reached_pct": 32.875,
+              "camera_pct": 96.1977
+            },
+            "back": {
+              "points": 145,
+              "reached": 136,
+              "visible": 136,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.2069,
+              "reached_pct": 93.7931,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 67,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 4.2254,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 94.3662,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 26,
+              "visible": 17,
+              "angle_pct": 73.7226,
+              "travel_pct": 2.1898,
+              "collision_pct": 2.9197,
+              "marginal_pct": 2.1898,
+              "reached_pct": 18.9781,
+              "camera_pct": 65.3846
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 17,
+              "visible": 17,
+              "angle_pct": 72.3404,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 9.5745,
+              "reached_pct": 18.0851,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 15,
+              "visible": 14,
+              "angle_pct": 84.466,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.9709,
+              "reached_pct": 14.5631,
+              "camera_pct": 93.3333
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 2,
+              "visible": 2,
+              "angle_pct": 86.2069,
+              "travel_pct": 6.8966,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 6.8966,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 530,
+              "visible": 512,
+              "angle_pct": 25.25,
+              "travel_pct": 2.25,
+              "collision_pct": 1.625,
+              "marginal_pct": 4.625,
+              "reached_pct": 66.25,
+              "camera_pct": 96.6038
+            },
+            "back": {
+              "points": 145,
+              "reached": 136,
+              "visible": 136,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.2069,
+              "reached_pct": 93.7931,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 152,
+              "visible": 152,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 67,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 4.2254,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 94.3662,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 52,
+              "visible": 35,
+              "angle_pct": 48.9051,
+              "travel_pct": 4.3796,
+              "collision_pct": 4.3796,
+              "marginal_pct": 4.3796,
+              "reached_pct": 37.9562,
+              "camera_pct": 67.3077
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 63,
+              "visible": 63,
+              "angle_pct": 0.0,
+              "travel_pct": 2.8986,
+              "collision_pct": 5.7971,
+              "marginal_pct": 0.0,
+              "reached_pct": 91.3043,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 30,
+              "visible": 30,
+              "angle_pct": 47.8723,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 20.2128,
+              "reached_pct": 31.9149,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 28,
+              "visible": 27,
+              "angle_pct": 67.9612,
+              "travel_pct": 0.0,
+              "collision_pct": 1.9417,
+              "marginal_pct": 2.9126,
+              "reached_pct": 27.1845,
+              "camera_pct": 96.4286
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 2,
+              "visible": 2,
+              "angle_pct": 68.9655,
+              "travel_pct": 24.1379,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 6.8966,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "B": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 265,
+              "visible": 260,
+              "angle_pct": 62.75,
+              "travel_pct": 0.0,
+              "collision_pct": 1.125,
+              "marginal_pct": 3.0,
+              "reached_pct": 33.125,
+              "camera_pct": 98.1132
+            },
+            "back": {
+              "points": 145,
+              "reached": 136,
+              "visible": 136,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.2069,
+              "reached_pct": 93.7931,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 70,
+              "visible": 66,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.5915,
+              "camera_pct": 94.2857
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 28,
+              "visible": 27,
+              "angle_pct": 73.7226,
+              "travel_pct": 0.0,
+              "collision_pct": 5.1095,
+              "marginal_pct": 0.7299,
+              "reached_pct": 20.438,
+              "camera_pct": 96.4286
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 17,
+              "visible": 17,
+              "angle_pct": 72.3404,
+              "travel_pct": 0.0,
+              "collision_pct": 1.0638,
+              "marginal_pct": 8.5106,
+              "reached_pct": 18.0851,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 10,
+              "visible": 10,
+              "angle_pct": 84.466,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 5.8252,
+              "reached_pct": 9.7087,
+              "camera_pct": 100.0
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 4,
+              "visible": 4,
+              "angle_pct": 86.2069,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 13.7931,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 533,
+              "visible": 523,
+              "angle_pct": 25.25,
+              "travel_pct": 0.0,
+              "collision_pct": 3.375,
+              "marginal_pct": 4.75,
+              "reached_pct": 66.625,
+              "camera_pct": 98.1238
+            },
+            "back": {
+              "points": 145,
+              "reached": 136,
+              "visible": 136,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.2069,
+              "reached_pct": 93.7931,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 149,
+              "visible": 148,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.9737,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.0263,
+              "camera_pct": 99.3289
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 70,
+              "visible": 66,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.5915,
+              "camera_pct": 94.2857
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 57,
+              "visible": 56,
+              "angle_pct": 48.9051,
+              "travel_pct": 0.0,
+              "collision_pct": 8.7591,
+              "marginal_pct": 0.7299,
+              "reached_pct": 41.6058,
+              "camera_pct": 98.2456
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 64,
+              "visible": 60,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 7.2464,
+              "marginal_pct": 0.0,
+              "reached_pct": 92.7536,
+              "camera_pct": 93.75
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 30,
+              "visible": 30,
+              "angle_pct": 47.8723,
+              "travel_pct": 0.0,
+              "collision_pct": 1.0638,
+              "marginal_pct": 19.1489,
+              "reached_pct": 31.9149,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 20,
+              "visible": 20,
+              "angle_pct": 67.9612,
+              "travel_pct": 0.0,
+              "collision_pct": 4.8544,
+              "marginal_pct": 7.767,
+              "reached_pct": 19.4175,
+              "camera_pct": 100.0
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 7,
+              "visible": 7,
+              "angle_pct": 68.9655,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.8966,
+              "reached_pct": 24.1379,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "C": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 225,
+              "visible": 199,
+              "angle_pct": 69.25,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.625,
+              "reached_pct": 28.125,
+              "camera_pct": 88.4444
+            },
+            "back": {
+              "points": 145,
+              "reached": 128,
+              "visible": 122,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 11.7241,
+              "reached_pct": 88.2759,
+              "camera_pct": 95.3125
+            },
+            "palm": {
+              "points": 152,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 71,
+              "visible": 53,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 74.6479
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 22,
+              "visible": 20,
+              "angle_pct": 74.4681,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.1277,
+              "reached_pct": 23.4043,
+              "camera_pct": 90.9091
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 4,
+              "visible": 4,
+              "angle_pct": 79.3103,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.8966,
+              "reached_pct": 13.7931,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 456,
+              "visible": 390,
+              "angle_pct": 38.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.625,
+              "marginal_pct": 4.375,
+              "reached_pct": 57.0,
+              "camera_pct": 85.5263
+            },
+            "back": {
+              "points": 145,
+              "reached": 128,
+              "visible": 122,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 11.7241,
+              "reached_pct": 88.2759,
+              "camera_pct": 95.3125
+            },
+            "palm": {
+              "points": 152,
+              "reached": 138,
+              "visible": 132,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.9737,
+              "marginal_pct": 7.2368,
+              "reached_pct": 90.7895,
+              "camera_pct": 95.6522
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 71,
+              "visible": 53,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 74.6479
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 67,
+              "visible": 44,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 65.6716
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 45,
+              "visible": 32,
+              "angle_pct": 47.8723,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 4.2553,
+              "reached_pct": 47.8723,
+              "camera_pct": 71.1111
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 7,
+              "visible": 7,
+              "angle_pct": 65.5172,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 10.3448,
+              "reached_pct": 24.1379,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "D": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 500,
+              "visible": 499,
+              "angle_pct": 14.625,
+              "travel_pct": 8.25,
+              "collision_pct": 11.875,
+              "marginal_pct": 2.75,
+              "reached_pct": 62.5,
+              "camera_pct": 99.8
+            },
+            "back": {
+              "points": 145,
+              "reached": 135,
+              "visible": 135,
+              "angle_pct": 0.0,
+              "travel_pct": 2.7586,
+              "collision_pct": 0.0,
+              "marginal_pct": 4.1379,
+              "reached_pct": 93.1034,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 130,
+              "visible": 130,
+              "angle_pct": 0.0,
+              "travel_pct": 7.8947,
+              "collision_pct": 6.5789,
+              "marginal_pct": 0.0,
+              "reached_pct": 85.5263,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 70,
+              "visible": 70,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.5915,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 43,
+              "visible": 43,
+              "angle_pct": 11.6788,
+              "travel_pct": 22.6277,
+              "collision_pct": 30.6569,
+              "marginal_pct": 3.6496,
+              "reached_pct": 31.3869,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 52,
+              "visible": 51,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 24.6377,
+              "marginal_pct": 0.0,
+              "reached_pct": 75.3623,
+              "camera_pct": 98.0769
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 22,
+              "visible": 22,
+              "angle_pct": 51.0638,
+              "travel_pct": 0.0,
+              "collision_pct": 13.8298,
+              "marginal_pct": 11.7021,
+              "reached_pct": 23.4043,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 43,
+              "visible": 43,
+              "angle_pct": 31.068,
+              "travel_pct": 18.4466,
+              "collision_pct": 8.7379,
+              "marginal_pct": 0.0,
+              "reached_pct": 41.7476,
+              "camera_pct": 100.0
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 5,
+              "visible": 5,
+              "angle_pct": 72.4138,
+              "travel_pct": 0.0,
+              "collision_pct": 10.3448,
+              "marginal_pct": 0.0,
+              "reached_pct": 17.2414,
+              "camera_pct": 100.0
+            }
+          }
+        },
+        "E": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 285,
+              "visible": 276,
+              "angle_pct": 60.125,
+              "travel_pct": 0.0,
+              "collision_pct": 1.75,
+              "marginal_pct": 2.5,
+              "reached_pct": 35.625,
+              "camera_pct": 96.8421
+            },
+            "back": {
+              "points": 145,
+              "reached": 145,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 98.6207
+            },
+            "palm": {
+              "points": 152,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 71,
+              "visible": 71,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 31,
+              "visible": 31,
+              "angle_pct": 56.2044,
+              "travel_pct": 0.0,
+              "collision_pct": 10.219,
+              "marginal_pct": 10.9489,
+              "reached_pct": 22.6277,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 24,
+              "visible": 19,
+              "angle_pct": 74.4681,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 25.5319,
+              "camera_pct": 79.1667
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 9,
+              "visible": 8,
+              "angle_pct": 88.3495,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.9126,
+              "reached_pct": 8.7379,
+              "camera_pct": 88.8889
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 5,
+              "visible": 4,
+              "angle_pct": 75.8621,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.8966,
+              "reached_pct": 17.2414,
+              "camera_pct": 80.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 571,
+              "visible": 555,
+              "angle_pct": 18.875,
+              "travel_pct": 0.0,
+              "collision_pct": 2.875,
+              "marginal_pct": 6.875,
+              "reached_pct": 71.375,
+              "camera_pct": 97.1979
+            },
+            "back": {
+              "points": 145,
+              "reached": 145,
+              "visible": 143,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 98.6207
+            },
+            "palm": {
+              "points": 152,
+              "reached": 152,
+              "visible": 151,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 99.3421
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 71,
+              "visible": 71,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 60,
+              "visible": 60,
+              "angle_pct": 18.9781,
+              "travel_pct": 0.0,
+              "collision_pct": 14.5985,
+              "marginal_pct": 22.6277,
+              "reached_pct": 43.7956,
+              "camera_pct": 100.0
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 67,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 2.8986,
+              "marginal_pct": 0.0,
+              "reached_pct": 97.1014,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 49,
+              "visible": 41,
+              "angle_pct": 41.4894,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.383,
+              "reached_pct": 52.1277,
+              "camera_pct": 83.6735
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 17,
+              "visible": 15,
+              "angle_pct": 70.8738,
+              "travel_pct": 0.0,
+              "collision_pct": 0.9709,
+              "marginal_pct": 11.6505,
+              "reached_pct": 16.5049,
+              "camera_pct": 88.2353
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 10,
+              "visible": 7,
+              "angle_pct": 44.8276,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 20.6897,
+              "reached_pct": 34.4828,
+              "camera_pct": 70.0
+            }
+          }
+        },
+        "F": {
+          "down": {
+            "whole": {
+              "points": 800,
+              "reached": 242,
+              "visible": 239,
+              "angle_pct": 69.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.125,
+              "marginal_pct": 0.625,
+              "reached_pct": 30.25,
+              "camera_pct": 98.7603
+            },
+            "back": {
+              "points": 145,
+              "reached": 145,
+              "visible": 145,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 70,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.5915,
+              "camera_pct": 95.7143
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 23,
+              "visible": 23,
+              "angle_pct": 74.4681,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.0638,
+              "reached_pct": 24.4681,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 98.0583,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 1.9417,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 4,
+              "visible": 4,
+              "angle_pct": 79.3103,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 6.8966,
+              "reached_pct": 13.7931,
+              "camera_pct": 100.0
+            }
+          },
+          "both": {
+            "whole": {
+              "points": 800,
+              "reached": 476,
+              "visible": 473,
+              "angle_pct": 37.5,
+              "travel_pct": 0.0,
+              "collision_pct": 2.125,
+              "marginal_pct": 0.875,
+              "reached_pct": 59.5,
+              "camera_pct": 99.3697
+            },
+            "back": {
+              "points": 145,
+              "reached": 145,
+              "visible": 145,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 100.0,
+              "camera_pct": 100.0
+            },
+            "palm": {
+              "points": 152,
+              "reached": 141,
+              "visible": 141,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 7.2368,
+              "marginal_pct": 0.0,
+              "reached_pct": 92.7632,
+              "camera_pct": 100.0
+            },
+            "finger tops": {
+              "points": 71,
+              "reached": 70,
+              "visible": 67,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 1.4085,
+              "marginal_pct": 0.0,
+              "reached_pct": 98.5915,
+              "camera_pct": 95.7143
+            },
+            "finger sides": {
+              "points": 137,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 100.0,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 0.0,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "finger undersides": {
+              "points": 69,
+              "reached": 65,
+              "visible": 65,
+              "angle_pct": 0.0,
+              "travel_pct": 0.0,
+              "collision_pct": 5.7971,
+              "marginal_pct": 0.0,
+              "reached_pct": 94.2029,
+              "camera_pct": 100.0
+            },
+            "thumb": {
+              "points": 94,
+              "reached": 47,
+              "visible": 47,
+              "angle_pct": 47.8723,
+              "travel_pct": 0.0,
+              "collision_pct": 1.0638,
+              "marginal_pct": 1.0638,
+              "reached_pct": 50.0,
+              "camera_pct": 100.0
+            },
+            "hand edges": {
+              "points": 103,
+              "reached": 0,
+              "visible": 0,
+              "angle_pct": 97.0874,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 2.9126,
+              "reached_pct": 0.0,
+              "camera_pct": null
+            },
+            "fingertips": {
+              "points": 29,
+              "reached": 8,
+              "visible": 8,
+              "angle_pct": 62.069,
+              "travel_pct": 0.0,
+              "collision_pct": 0.0,
+              "marginal_pct": 10.3448,
+              "reached_pct": 27.5862,
+              "camera_pct": 100.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "boxes": {
+    "A": {
+      "outside": {
+        "mm": [
+          436.2,
+          466.0,
+          368.0
+        ],
+        "fits": true
+      },
+      "with_phone_holder": {
+        "mm": [
+          436.2,
+          466.0,
+          405.0
+        ],
+        "fits": true
+      }
+    },
+    "B": {
+      "outside": {
+        "mm": [
+          422.2,
+          406.0,
+          448.0
+        ],
+        "fits": true
+      },
+      "with_phone_holder": {
+        "mm": [
+          422.2,
+          406.0,
+          485.0
+        ],
+        "fits": true
+      }
+    },
+    "C": {
+      "outside": {
+        "mm": [
+          426.2,
+          359.0,
+          306.0
+        ],
+        "fits": true
+      },
+      "with_phone_holder": {
+        "mm": [
+          426.2,
+          359.0,
+          343.0
+        ],
+        "fits": true
+      }
+    },
+    "D": {
+      "outside": {
+        "mm": [
+          430.2,
+          496.0,
+          421.0
+        ],
+        "fits": true
+      },
+      "with_phone_holder": {
+        "mm": [
+          430.2,
+          496.0,
+          458.0
+        ],
+        "fits": true
+      }
+    },
+    "E": {
+      "outside": {
+        "mm": [
+          421.2,
+          359.0,
+          376.0
+        ],
+        "fits": true
+      },
+      "with_phone_holder": {
+        "mm": [
+          421.2,
+          359.0,
+          413.0
+        ],
+        "fits": true
+      }
+    },
+    "F": {
+      "outside": {
+        "mm": [
+          446.2,
+          454.0,
+          401.0
+        ],
+        "fits": true
+      },
+      "with_phone_holder": {
+        "mm": [
+          446.2,
+          454.0,
+          438.0
+        ],
+        "fits": true
+      }
+    }
+  },
+  "costs": {
+    "A": {
+      "likely_usd": 150.7,
+      "reuse": {
+        "p05_usd": 144.9984,
+        "median_usd": 158.1845,
+        "p95_usd": 172.021,
+        "under_150_pct": 15.69,
+        "under_200_pct": 100.0
+      },
+      "replacement_risk": {
+        "p05_usd": 147.0903,
+        "median_usd": 166.0754,
+        "p95_usd": 196.7345,
+        "under_150_pct": 9.22,
+        "under_200_pct": 97.3
+      }
+    },
+    "B": {
+      "likely_usd": 187.0,
+      "reuse": {
+        "p05_usd": 181.1362,
+        "median_usd": 196.4094,
+        "p95_usd": 212.3704,
+        "under_150_pct": 0.0,
+        "under_200_pct": 64.685
+      },
+      "replacement_risk": {
+        "p05_usd": 183.5099,
+        "median_usd": 204.8254,
+        "p95_usd": 236.2776,
+        "under_150_pct": 0.0,
+        "under_200_pct": 39.315
+      }
+    },
+    "C": {
+      "likely_usd": 148.5,
+      "reuse": {
+        "p05_usd": 142.7558,
+        "median_usd": 155.9947,
+        "p95_usd": 169.7266,
+        "under_150_pct": 23.155,
+        "under_200_pct": 100.0
+      },
+      "replacement_risk": {
+        "p05_usd": 144.7697,
+        "median_usd": 163.7414,
+        "p95_usd": 194.2326,
+        "under_150_pct": 13.625,
+        "under_200_pct": 98.345
+      }
+    },
+    "D": {
+      "likely_usd": 178.2,
+      "reuse": {
+        "p05_usd": 174.3767,
+        "median_usd": 188.2915,
+        "p95_usd": 202.7401,
+        "under_150_pct": 0.0,
+        "under_200_pct": 91.005
+      },
+      "replacement_risk": {
+        "p05_usd": 176.4789,
+        "median_usd": 196.5369,
+        "p95_usd": 226.9496,
+        "under_150_pct": 0.0,
+        "under_200_pct": 56.07
+      }
+    },
+    "E": {
+      "likely_usd": 130.9,
+      "reuse": {
+        "p05_usd": 116.9953,
+        "median_usd": 132.7586,
+        "p95_usd": 147.8472,
+        "under_150_pct": 97.075,
+        "under_200_pct": 100.0
+      },
+      "replacement_risk": {
+        "p05_usd": 116.9953,
+        "median_usd": 132.7586,
+        "p95_usd": 147.8472,
+        "under_150_pct": 97.075,
+        "under_200_pct": 100.0
+      }
+    },
+    "F": {
+      "likely_usd": 185.9,
+      "reuse": {
+        "p05_usd": 181.3035,
+        "median_usd": 196.5847,
+        "p95_usd": 212.9127,
+        "under_150_pct": 0.0,
+        "under_200_pct": 63.785
+      },
+      "replacement_risk": {
+        "p05_usd": 183.598,
+        "median_usd": 205.1803,
+        "p95_usd": 237.1504,
+        "under_150_pct": 0.0,
+        "under_200_pct": 38.84
+      }
+    }
+  },
+  "checks": {
+    "cost": {
+      "double": {
+        "runs": 40000,
+        "seed": 9031,
+        "max_price_change_pct": 0.2445,
+        "max_probability_change_pp": 1.13,
+        "passed": true
+      },
+      "reseed": {
+        "runs": 20000,
+        "seed": 4512,
+        "max_price_change_pct": 0.2698,
+        "max_probability_change_pp": 1.24,
+        "passed": true
+      }
+    },
+    "reach": {
+      "double": {
+        "whole_reached": {
+          "max_pp": 1.0,
+          "passed": true,
+          "cell": [
+            "small",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 67.5,
+          "check": 68.5
+        },
+        "whole_marginal": {
+          "max_pp": 0.8125,
+          "passed": true,
+          "cell": [
+            "large",
+            "E",
+            "both",
+            "whole"
+          ],
+          "baseline": 6.875,
+          "check": 6.0625
+        },
+        "whole_angle": {
+          "max_pp": 1.1875,
+          "passed": true,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 14.625,
+          "check": 13.4375
+        },
+        "whole_travel": {
+          "max_pp": 1.0,
+          "passed": true,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 8.25,
+          "check": 9.25
+        },
+        "whole_collision": {
+          "max_pp": 0.8125,
+          "passed": true,
+          "cell": [
+            "small",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 10.375,
+          "check": 9.5625
+        },
+        "whole_camera": {
+          "max_pp": 1.8491,
+          "passed": true,
+          "cell": [
+            "large",
+            "C",
+            "down",
+            "whole"
+          ],
+          "baseline": 88.4444,
+          "check": 90.2935
+        },
+        "regional_reached": {
+          "max_pp": 12.0689,
+          "passed": false,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 17.2414,
+          "check": 29.3103
+        },
+        "regional_marginal": {
+          "max_pp": 5.5555,
+          "passed": false,
+          "cell": [
+            "small",
+            "B",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 7.4074,
+          "check": 1.8519
+        },
+        "regional_angle": {
+          "max_pp": 15.5172,
+          "passed": false,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 72.4138,
+          "check": 56.8966
+        },
+        "regional_travel": {
+          "max_pp": 7.4074,
+          "passed": false,
+          "cell": [
+            "small",
+            "A",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 7.4074,
+          "check": 0.0
+        },
+        "regional_collision": {
+          "max_pp": 9.5298,
+          "passed": false,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "finger undersides"
+          ],
+          "baseline": 24.6377,
+          "check": 15.1079
+        },
+        "regional_camera": {
+          "max_pp": 25.0,
+          "passed": false,
+          "cell": [
+            "small",
+            "E",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 100.0,
+          "check": 75.0
+        }
+      },
+      "reseed": {
+        "whole_reached": {
+          "max_pp": 1.0,
+          "passed": true,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 62.5,
+          "check": 63.5
+        },
+        "whole_marginal": {
+          "max_pp": 1.0,
+          "passed": true,
+          "cell": [
+            "medium",
+            "E",
+            "both",
+            "whole"
+          ],
+          "baseline": 8.2667,
+          "check": 7.2667
+        },
+        "whole_angle": {
+          "max_pp": 0.75,
+          "passed": true,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 14.625,
+          "check": 13.875
+        },
+        "whole_travel": {
+          "max_pp": 0.875,
+          "passed": true,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 8.25,
+          "check": 9.125
+        },
+        "whole_collision": {
+          "max_pp": 1.25,
+          "passed": true,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "whole"
+          ],
+          "baseline": 11.875,
+          "check": 10.625
+        },
+        "whole_camera": {
+          "max_pp": 1.4489,
+          "passed": true,
+          "cell": [
+            "large",
+            "C",
+            "down",
+            "whole"
+          ],
+          "baseline": 88.4444,
+          "check": 86.9955
+        },
+        "regional_reached": {
+          "max_pp": 10.3448,
+          "passed": false,
+          "cell": [
+            "large",
+            "E",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 17.2414,
+          "check": 27.5862
+        },
+        "regional_marginal": {
+          "max_pp": 7.4074,
+          "passed": false,
+          "cell": [
+            "small",
+            "C",
+            "both",
+            "fingertips"
+          ],
+          "baseline": 14.8148,
+          "check": 7.4074
+        },
+        "regional_angle": {
+          "max_pp": 10.3449,
+          "passed": false,
+          "cell": [
+            "large",
+            "E",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 75.8621,
+          "check": 65.5172
+        },
+        "regional_travel": {
+          "max_pp": 13.7931,
+          "passed": false,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips"
+          ],
+          "baseline": 0.0,
+          "check": 13.7931
+        },
+        "regional_collision": {
+          "max_pp": 8.6957,
+          "passed": false,
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "finger undersides"
+          ],
+          "baseline": 24.6377,
+          "check": 15.942
+        },
+        "regional_camera": {
+          "max_pp": 33.3333,
+          "passed": false,
+          "cell": [
+            "large",
+            "C",
+            "both",
+            "fingertips"
+          ],
+          "baseline": 100.0,
+          "check": 66.6667
+        }
+      },
+      "alternate_seed": 5191,
+      "unstable": [
+        {
+          "cell": [
+            "medium",
+            "B",
+            "down",
+            "hand edges",
+            "camera_pct"
+          ],
+          "baseline": 100.0,
+          "doubled": 100.0,
+          "reseeded": 94.4444
+        },
+        {
+          "cell": [
+            "medium",
+            "C",
+            "down",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 100.0,
+          "doubled": 90.0,
+          "reseeded": 100.0
+        },
+        {
+          "cell": [
+            "medium",
+            "C",
+            "both",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 90.9091,
+          "doubled": 85.7143,
+          "reseeded": 90.9091
+        },
+        {
+          "cell": [
+            "medium",
+            "D",
+            "down",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 6.5217,
+          "doubled": 2.1978,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "medium",
+            "E",
+            "down",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 63.6364,
+          "doubled": 75.0,
+          "reseeded": 81.8182
+        },
+        {
+          "cell": [
+            "medium",
+            "E",
+            "both",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 19.5652,
+          "doubled": 14.2857,
+          "reseeded": 19.5652
+        },
+        {
+          "cell": [
+            "medium",
+            "E",
+            "both",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 66.6667,
+          "doubled": 75.0,
+          "reseeded": 86.3636
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "down",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 74.0741,
+          "doubled": 79.6296,
+          "reseeded": 77.7778
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "down",
+            "fingertips",
+            "travel_pct"
+          ],
+          "baseline": 7.4074,
+          "doubled": 0.0,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "both",
+            "finger sides",
+            "reached_pct"
+          ],
+          "baseline": 39.4161,
+          "doubled": 44.5255,
+          "reseeded": 41.6058
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "both",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 5.7971,
+          "doubled": 2.9197,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "both",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 94.2029,
+          "doubled": 97.0803,
+          "reseeded": 100.0
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "both",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 55.5556,
+          "doubled": 61.1111,
+          "reseeded": 59.2593
+        },
+        {
+          "cell": [
+            "small",
+            "A",
+            "both",
+            "fingertips",
+            "travel_pct"
+          ],
+          "baseline": 7.4074,
+          "doubled": 0.0,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "small",
+            "B",
+            "down",
+            "finger sides",
+            "camera_pct"
+          ],
+          "baseline": 96.2963,
+          "doubled": 87.7193,
+          "reseeded": 93.3333
+        },
+        {
+          "cell": [
+            "small",
+            "B",
+            "down",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 7.4074,
+          "doubled": 1.8519,
+          "reseeded": 3.7037
+        },
+        {
+          "cell": [
+            "small",
+            "B",
+            "both",
+            "finger sides",
+            "camera_pct"
+          ],
+          "baseline": 96.3636,
+          "doubled": 89.7436,
+          "reseeded": 94.8276
+        },
+        {
+          "cell": [
+            "small",
+            "B",
+            "both",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 5.7971,
+          "doubled": 2.9197,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "small",
+            "B",
+            "both",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 94.2029,
+          "doubled": 97.0803,
+          "reseeded": 100.0
+        },
+        {
+          "cell": [
+            "small",
+            "B",
+            "both",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 11.1111,
+          "doubled": 5.5556,
+          "reseeded": 11.1111
+        },
+        {
+          "cell": [
+            "small",
+            "C",
+            "both",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 14.8148,
+          "doubled": 9.2593,
+          "reseeded": 7.4074
+        },
+        {
+          "cell": [
+            "small",
+            "C",
+            "both",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 100.0,
+          "doubled": 92.3077,
+          "reseeded": 85.7143
+        },
+        {
+          "cell": [
+            "small",
+            "D",
+            "down",
+            "finger sides",
+            "collision_pct"
+          ],
+          "baseline": 35.7664,
+          "doubled": 30.292,
+          "reseeded": 36.4964
+        },
+        {
+          "cell": [
+            "small",
+            "D",
+            "down",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 21.7391,
+          "doubled": 17.5182,
+          "reseeded": 14.7059
+        },
+        {
+          "cell": [
+            "small",
+            "D",
+            "down",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 78.2609,
+          "doubled": 82.4818,
+          "reseeded": 85.2941
+        },
+        {
+          "cell": [
+            "small",
+            "D",
+            "down",
+            "fingertips",
+            "travel_pct"
+          ],
+          "baseline": 3.7037,
+          "doubled": 5.5556,
+          "reseeded": 11.1111
+        },
+        {
+          "cell": [
+            "small",
+            "E",
+            "down",
+            "hand edges",
+            "camera_pct"
+          ],
+          "baseline": 88.8889,
+          "doubled": 100.0,
+          "reseeded": 88.8889
+        },
+        {
+          "cell": [
+            "small",
+            "E",
+            "down",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 100.0,
+          "doubled": 75.0,
+          "reseeded": 83.3333
+        },
+        {
+          "cell": [
+            "small",
+            "E",
+            "both",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 29.6296,
+          "doubled": 35.1852,
+          "reseeded": 29.6296
+        },
+        {
+          "cell": [
+            "small",
+            "E",
+            "both",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 51.8519,
+          "doubled": 44.4444,
+          "reseeded": 48.1481
+        },
+        {
+          "cell": [
+            "small",
+            "F",
+            "both",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 5.7971,
+          "doubled": 2.1898,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "small",
+            "F",
+            "both",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 94.2029,
+          "doubled": 97.8102,
+          "reseeded": 100.0
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "down",
+            "finger tops",
+            "reached_pct"
+          ],
+          "baseline": 94.3662,
+          "doubled": 95.0355,
+          "reseeded": 88.5714
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "down",
+            "finger sides",
+            "camera_pct"
+          ],
+          "baseline": 65.3846,
+          "doubled": 70.2128,
+          "reseeded": 70.8333
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "down",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 86.2069,
+          "doubled": 81.0345,
+          "reseeded": 82.7586
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "both",
+            "finger tops",
+            "reached_pct"
+          ],
+          "baseline": 94.3662,
+          "doubled": 95.0355,
+          "reseeded": 88.5714
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "both",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 5.7971,
+          "doubled": 2.1583,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "both",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 68.9655,
+          "doubled": 62.069,
+          "reseeded": 65.5172
+        },
+        {
+          "cell": [
+            "large",
+            "A",
+            "both",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 6.8966,
+          "doubled": 12.069,
+          "reseeded": 10.3448
+        },
+        {
+          "cell": [
+            "large",
+            "B",
+            "down",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 86.2069,
+          "doubled": 81.0345,
+          "reseeded": 82.7586
+        },
+        {
+          "cell": [
+            "large",
+            "B",
+            "both",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 7.2464,
+          "doubled": 2.1583,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "large",
+            "B",
+            "both",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 92.7536,
+          "doubled": 97.8417,
+          "reseeded": 100.0
+        },
+        {
+          "cell": [
+            "large",
+            "B",
+            "both",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 68.9655,
+          "doubled": 62.069,
+          "reseeded": 65.5172
+        },
+        {
+          "cell": [
+            "large",
+            "B",
+            "both",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 6.8966,
+          "doubled": 6.8966,
+          "reseeded": 13.7931
+        },
+        {
+          "cell": [
+            "large",
+            "B",
+            "both",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 24.1379,
+          "doubled": 31.0345,
+          "reseeded": 20.6897
+        },
+        {
+          "cell": [
+            "large",
+            "C",
+            "down",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 13.7931,
+          "doubled": 8.6207,
+          "reseeded": 13.7931
+        },
+        {
+          "cell": [
+            "large",
+            "C",
+            "both",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 10.3448,
+          "doubled": 15.5172,
+          "reseeded": 17.2414
+        },
+        {
+          "cell": [
+            "large",
+            "C",
+            "both",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 100.0,
+          "doubled": 83.3333,
+          "reseeded": 66.6667
+        },
+        {
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 24.6377,
+          "doubled": 15.1079,
+          "reseeded": 15.942
+        },
+        {
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 75.3623,
+          "doubled": 84.8921,
+          "reseeded": 84.058
+        },
+        {
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 72.4138,
+          "doubled": 56.8966,
+          "reseeded": 62.069
+        },
+        {
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips",
+            "travel_pct"
+          ],
+          "baseline": 0.0,
+          "doubled": 6.8966,
+          "reseeded": 13.7931
+        },
+        {
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips",
+            "collision_pct"
+          ],
+          "baseline": 10.3448,
+          "doubled": 6.8966,
+          "reseeded": 3.4483
+        },
+        {
+          "cell": [
+            "large",
+            "D",
+            "down",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 17.2414,
+          "doubled": 29.3103,
+          "reseeded": 17.2414
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "down",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 75.8621,
+          "doubled": 68.9655,
+          "reseeded": 65.5172
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "down",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 17.2414,
+          "doubled": 24.1379,
+          "reseeded": 27.5862
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "down",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 80.0,
+          "doubled": 71.4286,
+          "reseeded": 87.5
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "both",
+            "fingertips",
+            "angle_pct"
+          ],
+          "baseline": 44.8276,
+          "doubled": 37.931,
+          "reseeded": 37.931
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "both",
+            "fingertips",
+            "marginal_pct"
+          ],
+          "baseline": 20.6897,
+          "doubled": 15.5172,
+          "reseeded": 17.2414
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "both",
+            "fingertips",
+            "reached_pct"
+          ],
+          "baseline": 34.4828,
+          "doubled": 46.5517,
+          "reseeded": 44.8276
+        },
+        {
+          "cell": [
+            "large",
+            "E",
+            "both",
+            "fingertips",
+            "camera_pct"
+          ],
+          "baseline": 70.0,
+          "doubled": 77.7778,
+          "reseeded": 84.6154
+        },
+        {
+          "cell": [
+            "large",
+            "F",
+            "both",
+            "finger undersides",
+            "collision_pct"
+          ],
+          "baseline": 5.7971,
+          "doubled": 1.4388,
+          "reseeded": 0.0
+        },
+        {
+          "cell": [
+            "large",
+            "F",
+            "both",
+            "finger undersides",
+            "reached_pct"
+          ],
+          "baseline": 94.2029,
+          "doubled": 98.5612,
+          "reseeded": 100.0
+        }
+      ]
+    }
+  }
+}

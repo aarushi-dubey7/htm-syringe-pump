@@ -1,0 +1,7 @@
+Read ../common.md, ../params.json and ../seating.md. adeep.py, test_adeep.py and earlier-report.md are your earlier study of machine A. There every wheel clearance reseated at random on each line, and the nozzle hung 151 to 205 mm below the bar.
+# Job: can machine A meet 0.5 mm with cheap, buildable changes?
+1. Replace the random reseating by the seating rule. Report how repeatability and edge error change, and which clearances really are loose.
+2. Test these changes to A, one at a time and combined, with tests: (a) preloaded wheels; (b) wheel spacing up the head plate raised from 28 to 48 and 80 mm by putting a second bar under the cross bar (about $0 to 8, the printer may supply it); (c) the cross bar and rails lowered as far as the hand allows: find the lowest bar height that still clears the hand, cradle and camera at every roll angle for small, medium and large hands, using the collision tools in check.py with a copied, modified A in your own file; (d) spring-loaded one-sided take-up; (e) paste start and stop tuned by the close-up camera (lag error left 20 percent, then 10 percent); (f) strap and peg.
+3. Give the smallest set of changes that meets 0.5 mm machine repeatability in at least 95 percent of builds, and the edge error you then expect with normal hand motion. Separate what is limited by the machine, by the hand moving, and by the paste.
+4. State the total cost change and anything that could stop it being built by a beginner with a worn Longer LK4 and a 3D printer.
+Save afix.py, test_afix.py, results.json, report.md, chart.png.
