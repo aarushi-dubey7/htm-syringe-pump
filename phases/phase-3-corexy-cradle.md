@@ -12,11 +12,12 @@ A new machine, chosen on Dec 31 after comparing six types. A frame moves the noz
 
 - It had the smallest simulated line error of the six, if the old printer's wheels are tightened.
 - Front hand and back hand are separate sessions, aimed at bridal henna.
-- About $170 in total was approved.
+- The detailed 3D model and a first wiring draft are done.
+- About $170 in total was approved, but the parts list came out at about $246 to $324.
 
 ## Next
 
-Finish the detailed 3D design, build order and parts list.
+Pick a cost option before buying anything.
 
 ## Notes from this phase
 
