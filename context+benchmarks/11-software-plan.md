@@ -147,10 +147,10 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Lift travel with the tap dispenser | −15 to 62 mm |
 | Lift above 60 mm | Forward-back position must be 0 or more |
 | Roll or lean change | Only with the nozzle raised clear of everything |
-| Full lean and full roll the same way | Forbidden with the lift under 25 mm, or under 50 mm with a hand in place, because the tap servo can hit the cradle |
+| Full lean and full roll the same way | Forbidden with the lift under 50 mm, because the tap servo or laser can hit the cradle |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm in the current model. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm, pump 0 to 56 mm in the current model. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
 
 ### What happens when something goes wrong
 
@@ -164,7 +164,7 @@ Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190
 | One board disconnects | Klipper | Klipper shuts down and the relay cuts power |
 | Motor slips | Recheck at the home switch between sections, over 0.2 mm off | Stops and asks for a new home |
 | Henna runs out or clogs | Two missing lines, or pump at its end | Shuts the tap, parks, asks for a refill |
-| Pump pushes too hard | Pump spring slips at 30 N and opens a switch | Switch cuts the pump. App lifts, parks and asks you to clear the clog or check the tap |
+| Pump pushes too hard | Pump spring slips at 30 N (about 180 kPa) and opens a switch on the Pico | The spring limits the force. The pump stops within one stroke, then the nozzle lifts, parks and asks you to clear the clog or check the tap |
 | Tap doesn’t turn fully | Stuck shut: no line, or the pump spring slips. Stuck open: the webcam sees a drip or a tail | Stops the pump, lifts, parks over the waste cup, tries the tap once more, then asks you |
 
 The tap servo can’t report its position, and a stiff tap may be close to its limit. So test the tap over the waste cup before every session: shut it, build up pressure for 3 seconds (*start*) and look for drips, then open it and check that henna flows. Don’t draw on a hand if either check fails.
