@@ -4,7 +4,7 @@ This folder has a computer model of a henna dispenser. It does not control any h
 
 **Everything here is simulated.** Nothing has been measured or tested on real henna. Many inputs are guesses. The [limits](#limits) section lists them.
 
-Round 2 ([sim2.py](sim2.py)) may be replaced soon by a rebuilt simulation that is in progress.
+**Rounds 1 and 2 are superseded.** They used guessed paste values over a narrower range. A third round is being finished and will be added here. Use these two only to see how the early comparison was made.
 
 For the project-wide overview, see [11-how-to-run-the-simulations.md](../11-how-to-run-the-simulations.md).
 
@@ -221,7 +221,7 @@ The seeds are fixed, so the same command on the same setup gives the same number
 | [sim.py](sim.py) | Round 1. Compares 14 designs: syringe, air, cone rollers, auger, peristaltic and water-pushed ideas. Reads PINCH only. | Checked on the test machine for the "Today" design (see expected output). Full run not timed |
 | [sim2.py](sim2.py) | Round 2. Compares 13 designs: syringe with tap or pull-back valve, cone squeezed by water, rotor, and buzzing tip. Reads all the variables above. | Checked on the test machine for designs A8 and B8 (see expected output) |
 | [capacity.py](capacity.py) | How far one fill goes: line length, hand sides per fill, tube waste and bubble size. Uses guessed hand sizes and coverage. | Checked on the test machine |
-| [retune.py](retune.py) | Tests whether setting the timing again for each session helps. | **Fails.** It raises `KeyError: 'Cartridge, 150 mm tube'` because sim.py no longer has design names like that. The names were changed in sim.py. Fixing it means editing retune.py, which was not done here. |
+| [retune.py](retune.py) | Tests whether setting the timing again for each session helps. | **Retired.** It does not run. It raises `KeyError: 'Cartridge, 150 mm tube'` because sim.py no longer has design names like that. The names were changed in sim.py. |
 
 ## Limits
 
@@ -231,7 +231,7 @@ The seeds are fixed, so the same command on the same setup gives the same number
 - Timing is calibrated on one nominal paste and one stroke pattern. Then it is used on random paste.
 - The score is defined by the code. It is not a standard and not a measured bridal result.
 - The worker pool is fixed at 4 processes (`Pool(4)`), even on a machine with fewer cores.
-- Round 2 may be replaced by the rebuilt simulation.
+- Rounds 1 and 2 are superseded by the third round, which is still being finished.
 
 ## Expected output to check your setup
 

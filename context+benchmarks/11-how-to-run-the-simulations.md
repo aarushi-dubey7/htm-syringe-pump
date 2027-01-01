@@ -8,8 +8,8 @@ _Last updated: Jan 1, 2027. Add a row or section here when a new simulation is a
 
 | Set | What it answers | Code | Results |
 |---|---|---|---|
-| Dispenser round 1 | How 14 syringe, air, roller, auger, peristaltic and water-pushed ideas compare | [dispenser-sim/sim.py](dispenser-sim/sim.py) | No results file is in the repo. Rerun to get numbers |
-| Dispenser round 2 | How 13 syringe-valve, cone, rotor and buzzing-tip ideas compare. May be replaced by a rebuilt simulation | [dispenser-sim/sim2.py](dispenser-sim/sim2.py) | No results file is in the repo. Rerun to get numbers |
+| Dispenser round 1 | How 14 syringe, air, roller, auger, peristaltic and water-pushed ideas compare. Superseded | [dispenser-sim/sim.py](dispenser-sim/sim.py) | No results file is in the repo. Rerun to get numbers |
+| Dispenser round 2 | How 13 syringe-valve, cone, rotor and buzzing-tip ideas compare. Superseded by round 3, which is being finished | [dispenser-sim/sim2.py](dispenser-sim/sim2.py) | No results file is in the repo. Rerun to get numbers |
 | Machine comparison | Six machine types, and how worn or tightened wheels change the winner | [machine-sim/simulation/accuracy](machine-sim/simulation/accuracy), [fair](machine-sim/simulation/fair), [reach](machine-sim/simulation/reach) | [09](09-corexy-cradle-design.md), [10](10-design-evolution.md), and each folder's `report.md` |
 | CoreXY + cradle tests | Repeatability, fixes, precision, coverage, collisions and electronics timing for the chosen machine | [machine-sim/simulation/adeep](machine-sim/simulation/adeep), [afix](machine-sim/simulation/afix), [bridal](machine-sim/simulation/bridal) | [09](09-corexy-cradle-design.md) and each folder's `report.md` |
 
@@ -114,4 +114,4 @@ Add one row for each run. Keep the row even if the result is bad.
 - **Paste values are assumptions.** Yield stress, consistency, flow index, air, tube stiffness and the other ranges in the dispenser code are chosen, not measured. See the settings table in the [dispenser README](dispenser-sim/README.md#settings).
 - **Nothing has been measured on real henna yet.** No number here comes from a real line, a real tube or a real hand.
 - **Machine numbers depend on guesses.** The CoreXY results in [09](09-corexy-cradle-design.md) use guessed values for wheel wobble, hand movement and henna delay. `machine-sim/simulation/params.json` gives each fault value with its source, or the word "assumed".
-- **Round 2 may be replaced.** A rebuilt simulation is in progress.
+- **Dispenser rounds 1 and 2 are superseded.** They used guessed paste values over a narrower range. Round 3 is being finished.
