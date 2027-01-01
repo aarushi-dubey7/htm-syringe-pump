@@ -1,7 +1,8 @@
 """Lumped pressure/flow comparison of henna dispensers. Units: mm, s, uL (=mm^3), kPa.
 Paste = Herschel-Bulkley. Each dispenser = chain of nodes (compliance) joined by HB pipes.
 Nothing here is measured on the real paste: every range below is an assumption."""
-import numpy as np, json, sys
+import numpy as np, json, sys, os
+PV=float(os.environ.get('PINCH','4')) # scales paste moved by the pinch; 1 = 0.25 uL each way for a 1 mm bore
 from numba import njit, prange
 V=6.0                      # drawing speed mm/s
 AREA=0.60*0.40*np.pi/4     # paste cross-section for a 0.6 mm wide, 0.4 mm high bead, mm2
@@ -89,7 +90,7 @@ def run(kind,valve,Lt,Rt,Ct,Ctip,Csyr,Vair,lash,ty,K,n,Rtip,Ltip,Pair,lead,lag,d
             g=1.0
             if j==N and valve==1: g=op**3
             if kind==3 and j==N: continue
-            F[j]=g*hb(P[j]-P[j+1],Rt,Lc if j>0 else Lc*0.5+0.1,ty,K,n)
+            F[j]=g*hb(P[j]-P[j+1],Rt,(Lc if 0<j<N else Lc*0.5)+1e-3,ty,K,n)
             if j==N and valve==1 and kind!=3: F[j]=g*hb(P[j]-P[j+1],Rpin,Lpin,ty,K,n)
             # never equalise two neighbours by more than 40% in one step (keeps the explicit step stable)
             ca=Cc if j>0 else C0; cb=Cc if j<N else Ctip
@@ -149,15 +150,15 @@ def args(d,p,tuned,sched,T,pre,used=.0,dt=2e-4):
     area=np.pi*d['bore']**2/4
     lash=p['lash']*area
     if d.get('hyd'): Csyr+=p['Csyr']*1.0+.4; Va+=p['Vair']*.3
-    disp=(p['vdisp']*(d['pin']/2)**2 if d['valve'] else tuned['dv'])
+    disp=(PV*p['vdisp']*(d['pin']/2)**2 if d['valve'] else tuned['dv'])
     wob=p['wob']*Vt*(1 if d['sil'] else .15)
     gain=1.0; pulse=0.; pocket=8.; tipL=p['tipL']; Rp,Lp=(d['pin']/2,10.) if d['valve'] else (R,1.)
     g=Q0
     pt=need(.25,tipL,p['ty'],p['K'],n); pl=need(R,d['L'],p['ty'],p['K'],n)
     pv=need(Rp,Lp,p['ty'],p['K'],n) if d['valve'] and k!=3 else 0.
-    Pi=np.array([pt+pv+pl*(NT+.5)/NT]+[pt+pv+pl*(NT-j)/NT for j in range(NT)]+[pt])
+    Pi=np.array([pt+pv+pl]+[pt+pv+pl*(NT-j-.5)/NT for j in range(NT)]+[pt])
     Pair=0.
-    if k==1: Pair=pv+need(R,d['L']*(NT+.5)/NT,p['ty'],p['K'],n)+need(.25,tipL,p['ty'],p['K'],n)
+    if k==1: Pair=pv+need(R,d['L'],p['ty'],p['K'],n)+need(.25,tipL,p['ty'],p['K'],n)
     if k==3: Pair=need(R,d['L'],p['ty'],p['K'],n)+need(.25,tipL,p['ty'],p['K'],n)
     if k==2: gain=p['coneerr']; pulse=.10
     if k==3: pulse=.08; pocket=3.
