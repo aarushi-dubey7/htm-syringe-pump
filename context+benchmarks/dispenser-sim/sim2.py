@@ -13,16 +13,17 @@ NT=6                       # pipe cells
 S=dict(bore=14.5,d=2.0,sil=1,valve=1,pin=1.0,ct=.008)
 D={
  'R1 Syringe 220 mm, 1 mm pinch':dict(S,k=0,L=220,soft=60/220),
+ 'R8 Syringe on lift 80 mm, 1 mm pinch':dict(S,k=0,L=80),
  'R2 Whole cone, rollers, pinch':dict(S,k=2,L=40),
- 'A Syringe 220 mm + turning tap':dict(S,k=0,L=220,soft=60/220,pl=12.,vt='tap',slew=.10,ct=.015),
- 'A8 Syringe on lift 80 mm + turning tap':dict(S,k=0,L=80,pl=12.,vt='tap',slew=.10,ct=.015),
- 'B Syringe 220 mm + pull-back pin':dict(S,k=0,L=220,soft=60/220,pl=8.,vt='pull',slew=.05,ct=.012),
- 'B8 Syringe on lift 80 mm + pull-back pin':dict(S,k=0,L=80,pl=8.,vt='pull',slew=.05,ct=.012),
- 'DB Cone squeezed by water + pull-back pin':dict(S,k=0,L=80,cs=1.6,va=1.0,pl=8.,vt='pull',slew=.05,ct=.012),
- 'C Small metering syringe + tap':dict(S,k=0,L=60,bore=4.7,cs=.2,va=.2,pl=12.,vt='tap',slew=.10,ct=.015),
- 'D Cone squeezed by water + tap':dict(S,k=0,L=80,cs=1.6,va=1.0,pl=12.,vt='tap',slew=.10,ct=.015),
- 'D2 as D with 1 mL of air left in jar':dict(S,k=0,L=80,cs=1.6,va=12.,pl=12.,vt='tap',slew=.10,ct=.015),
- 'E Twisting-rotor pump at tip':dict(S,k=3,L=80,d=3.0,valve=0,lk=.12,pu=.03,ge=.6,ct=.015),
+ 'A Syringe 220 mm + turning tap':dict(S,k=0,L=220,soft=60/220,pl=12.,vt='tap',slew=.15,ct=.015),
+ 'A8 Syringe on lift 80 mm + turning tap':dict(S,k=0,L=80,pl=12.,vt='tap',slew=.15,ct=.015),
+ 'B Syringe 220 mm + pull-back pin':dict(S,k=0,L=220,soft=60/220,pl=8.,vt='pull',slew=.10,ct=.012),
+ 'B8 Syringe on lift 80 mm + pull-back pin':dict(S,k=0,L=80,pl=8.,vt='pull',slew=.10,ct=.012),
+ 'DB Cone squeezed by water + pull-back pin':dict(S,k=0,L=80,cs=1.6,va=1.0,pl=8.,vt='pull',slew=.10,ct=.012),
+ 'C Small metering syringe + tap':dict(S,k=0,L=60,bore=4.7,cs=.2,va=.2,pl=12.,vt='tap',slew=.15,ct=.015),
+ 'D Cone squeezed by water + tap':dict(S,k=0,L=80,cs=1.6,va=1.0,pl=12.,vt='tap',slew=.15,ct=.015),
+ 'D2 as D with 1 mL of air left in jar':dict(S,k=0,L=80,cs=1.6,va=12.,pl=12.,vt='tap',slew=.15,ct=.015),
+ 'E Twisting-rotor pump at tip':dict(S,k=3,L=80,d=3.0,valve=0,lk=.5,pu=.03,ge=.6,ct=.015),
  'F Buzzing tip, no valve':dict(S,k=0,L=80,valve=0,vib=1,ct=.012,slew=.05),
 }
 for _n,_d in D.items():
@@ -146,7 +147,7 @@ def args(d,p,tuned,sched,T,pre,used=.0,dt=2e-4):
     wall=(4/p['Es']*d.get('soft',1.)+3/500e3) if d['sil'] else 3/500e3
     Ct=Vt*(wall+p['micro']*P0/(P0+60)**2)+.01
     if d['L']<50: Ct+=.06
-    Ctip=d.get('ct',.02)+ .004*(1 if d['valve'] else 0)+12*p['micro']/P0
+    Ctip=d.get('ct',.02)+ .004*(1 if d['valve'] else 0)+(float(os.environ.get('DEAD','40')) if d['valve'] else 12)*p['micro']/P0+(.0008*float(os.environ.get('DEAD','40')) if d['valve'] else 0)
     Csyr=p['Csyr'] if k in(0,1,3) else (p['cone'] if k==2 else .05)
     Va=p['Vair'] if k!=4 else p['Vair']*.3
     area=np.pi*d['bore']**2/4
@@ -181,7 +182,9 @@ def metrics(q,sched,pre,lead=.3):
         nxt=sched[e+1][0] if e+1<len(sched) else b+2
         # start: signed mm from stroke start at which flow stays above half target
         w=(t>=a-.75)&(t<b); i=np.where(w&(q>.5*Q0))[0]
-        st.append((t[i[0]]-a)*V if len(i) else (b-a)*V)
+        # only an upward crossing counts as a start, so the previous line's tail is not mistaken for one
+        up=[j for j in i if j>0 and q[j-1]<=.5*Q0]
+        st.append((t[up[0]]-a)*V if up else (-.75*V if len(i) else (b-a)*V))
         # end: where flow last drops below half target, and paste laid after the line should have ended
         i=np.where((t>=a)&(t<nxt-lead-.05)&(q>.5*Q0))[0]
         en.append((t[i[-1]]+.01-b)*V if len(i) else -(b-a)*V)
@@ -190,18 +193,32 @@ def metrics(q,sched,pre,lead=.3):
         if h.sum()>20: wd+=list((np.maximum(q[h],0)/Q0-1)*.6)
     return np.array(st),np.array(en),np.array(wd),np.array(bl)
 def score(st,en,wd,bl): return .5*np.sqrt(np.mean(bl**2))+np.sqrt(np.mean(st**2))+np.sqrt(np.mean(en**2))+2*np.sqrt(np.mean(wd**2))
-def tune(d,pre=10):
+BR=[(.35,.5),(.6,.45),(1.,.4),(1.7,.38),(2.6,.35)]   # (thickness multiplier, flow index) thin..thick cones
+def tune(d,pre=10,b=None):
     """Every dispenser gets the same calibration chance, on mid-range paste."""
     from itertools import product
     sched,T=schedule(1,pre); p=nominal(); best=None
+    if b: p.update(ty=.12*b[0],K=.045*b[0],n=b[1])
     Pg=0
-    dvs=[1.] if d['valve'] else ([0,.1,.2,.4,.8,1.5] if d['k']==3 else ([0,1,3] if d.get('vib') else [0,2,5,10,20,35,55,80,120]))
+    dvs=[1.] if d['valve'] else ([0,.1,.2,.4,.8,1.5] if d['k']==3 else ([0,3,10,20,35,55,80,120] if d.get('vib') else [0,2,5,10,20,35,55,80,120]))
     for lead,lag,dv in product([0,.04,.08,.12,.2,.3,.45,.7],[0,.04,.08,.12,.2,.3,.4],dvs):
         tu=dict(lead=lead,lag=lag,dv=dv,Pair=Pg)
         q,_=run(*args(d,p,tu,sched,T,pre,dt=4e-4)); s=score(*metrics(q,sched,pre,lead))
         if np.isfinite(s) and(best is None or s<best[0]): best=(s,tu)
     return best
 DT=float(os.environ.get('DT','4e-4'))
+def brand(a):
+    name,d,Ns=a; pre=10; sched,T=schedule(2,pre); rows=[]; fixed=tune(d)[1]
+    for b in BR:
+        o=[]
+        for tu in (fixed,tune(d,b=b)[1]):
+            r=np.random.default_rng(5); E=[];S=[];B=[];W=[];Pk=[]
+            for _ in range(Ns):
+                p=sample(r); p.update(ty=.12*b[0]*np.exp(r.normal(0,.1)),K=.045*b[0]*np.exp(r.normal(0,.1)),n=b[1])
+                q,pk=run(*args(d,p,tu,sched,T,pre,dt=DT)); x=metrics(q,sched,pre,tu['lead']); S+=list(abs(x[0]));E+=list(abs(x[1]));W+=list(abs(x[2][::5]));B+=list(x[3]);Pk.append(pk)
+            o.append([round(float(np.median(S)),2),round(float(np.median(B)),2),round(float(np.percentile(B,95)),2),round(float(np.percentile(W,95)),2),round(float(np.percentile(Pk,95)))])
+        rows.append((b[0],o))
+    return name,rows
 def one(a):
     name,d,Ns=a; pre=10; sched,T=schedule(2,pre); _,tu=tune(d); out=dict(tuned=tu)
     q95=lambda x:round(float(np.percentile(np.abs(x),95)),2); md=lambda x:round(float(np.median(np.abs(x))),2)
@@ -214,7 +231,7 @@ def one(a):
         rs=[np.random.default_rng(x) for x in(7,8,9)]; per=[[],[],[]]; S=[];E=[];W=[];B=[];PK=[];bad=0
         for it in range(Ns if mode=='normal' else Ns//2):
             p=sample(rs[it%3])
-            if mode=='bubble': p['Vair']=400.
+            if mode=='bubble': p['Vair']=400./d.get('va',1.)
             if mode=='thick': p['ty'],p['K']=.28,.11
             q,pk=run(*args(d,p,tu,sched,T,pre,dt=DT))
             if not np.all(np.isfinite(q)): bad+=1; continue
@@ -226,6 +243,11 @@ if __name__=='__main__':
     Ns=int(sys.argv[1]); pick=sys.argv[2:] 
     jobs=[(n,d,Ns) for n,d in D.items() if not pick or any(x in n for x in pick)]
     res={}
+    if os.environ.get('BRANDS'):
+        with get_context('spawn').Pool(4) as po:
+            for n,r in po.imap_unordered(brand,jobs,chunksize=1):
+                print(n); [print('   thickness x%.2f'%b,'fixed',o[0],'recal',o[1],flush=True) for b,o in r]
+        sys.exit()
     with get_context('spawn').Pool(4) as po:
         for n,r in po.imap_unordered(one,jobs,chunksize=1):
             res[n]=r; print(n,r['tuned'],r['settle50'],r['settle95'],*[str(list(r[m].values())) for m in('normal','bubble','thick')],sep=' | ',flush=True)
