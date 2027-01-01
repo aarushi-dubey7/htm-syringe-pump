@@ -17,9 +17,9 @@ part "Lift body" {
 
   // Cheeks beside the shaft coupler, for the rail block screws.
   sketch left_cheek_plan on xy(99 mm) { outline = rect(8.4 mm, 14 mm, center: [-11.8 mm, -38 mm]) }
-  left_cheek = extrude(left_cheek_plan, 34 mm)
+  left_cheek = extrude(left_cheek_plan, 42.5 mm)
   sketch right_cheek_plan on xy(99 mm) { outline = rect(8.4 mm, 14 mm, center: [11.8 mm, -38 mm]) }
-  right_cheek = extrude(right_cheek_plan, 34 mm)
+  right_cheek = extrude(right_cheek_plan, 42.5 mm)
 
   // Holds the ball plunger that keeps the nozzle in its notch.
   sketch plunger_boss_plan on xy(108.2 mm) { outline = rect(10 mm, 10.3 mm, center: [0, -56.65 mm]) }
@@ -39,12 +39,15 @@ part "Lift body" {
 
   // Clip for the henna pod. The two arms pass outside the rail block screws, so those stay reachable.
   // why: printed in one piece with the lift, so the pod cannot rock against the nozzle.
-  sketch pod_clip_plan on xy(119.5 mm) { outline = rect(4 mm, 51.30 mm, center: [-15.3 mm, -56.65 mm]) + rect(4 mm, 51.30 mm, center: [15.3 mm, -56.65 mm]) + rect(34.6 mm, 6 mm, center: [0, -66 mm]) + circle(d: 38.8 mm, center: [0, -82.3 mm]) - circle(d: 30.3 mm, center: [0, -82.3 mm]) - polygon([[-12.5 mm, -90.55 mm], [12.5 mm, -90.55 mm], [15.5 mm, -107.3 mm], [-15.5 mm, -107.3 mm]]) }
+  // why: the clip starts at 128 mm so that a hex key still reaches the two upper rail block screws at 123.85 mm.
+  sketch pod_clip_plan on xy(128 mm) { outline = rect(4 mm, 51.30 mm, center: [-15.3 mm, -56.65 mm]) + rect(4 mm, 51.30 mm, center: [15.3 mm, -56.65 mm]) + rect(34.6 mm, 6 mm, center: [0, -66 mm]) + circle(d: 38.8 mm, center: [0, -82.3 mm]) - circle(d: 30.3 mm, center: [0, -82.3 mm]) - polygon([[-12.5 mm, -90.55 mm], [12.5 mm, -90.55 mm], [15.5 mm, -107.3 mm], [-15.5 mm, -107.3 mm]]) }
   pod_clip = extrude(pod_clip_plan, 13.5 mm)
 
   // Pocket for the neck ring of the bottle, so the pod cannot slide down onto the nozzle.
   sketch pod_web_plan on xy(113 mm) { outline = (circle(d: 39 mm, center: [0, -82.3 mm]) & rect(50 mm, 21 mm, center: [0, -72.3 mm])) - circle(d: 33.6 mm, center: [0, -82.3 mm]) }
   pod_web = extrude(pod_web_plan, 6.8 mm)
+  sketch pod_post_plan on xy(113 mm) { outline = rect(4 mm, 16 mm, center: [-15.3 mm, -68 mm]) + rect(4 mm, 16 mm, center: [15.3 mm, -68 mm]) - circle(d: 33.6 mm, center: [0, -82.3 mm]) }
+  pod_posts = extrude(pod_post_plan, 15.5 mm)
   sketch pod_ledge_plan on xy(113 mm) { outline = (circle(d: 39 mm, center: [0, -82.3 mm]) & rect(50 mm, 21 mm, center: [0, -72.3 mm])) - circle(d: 31 mm, center: [0, -82.3 mm]) }
   pod_ledge = extrude(pod_ledge_plan, 2.7 mm)
 
