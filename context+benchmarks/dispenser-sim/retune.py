@@ -7,7 +7,7 @@ def job(i):
     _,g=sim.tune(d); save=sim.nominal; sim.nominal=lambda:q; _,t=sim.tune(d); sim.nominal=save
     sc,T=sim.schedule(2,10); o=[]
     for tu in(g,t):
-        m=sim.metrics(sim.run(*sim.args(d,p,tu,sc,T,10,dt=4e-4))[0],sc,10); o.append([m[0],m[1],m[3]])
+        m=sim.metrics(sim.run(*sim.args(d,p,tu,sc,T,10,dt=4e-4))[0],sc,10,tu["lead"]); o.append([m[0],m[1],m[3]])
     return i,o
 if __name__=='__main__':
     with get_context('spawn').Pool(4) as po: R=po.map(job,list(range(12))+list(range(100,112)),chunksize=1)

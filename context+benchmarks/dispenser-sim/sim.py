@@ -9,29 +9,22 @@ Q0=V*AREA                  # uL/s wanted
 P0=101.3
 NT=6                       # pipe cells
 # kinds: 0 syringe(volume) 1 air(pressure) 2 cone rollers 3 auger at tip 4 peristaltic
-S=dict(bore=14.5,d=2.0,sil=1,valve=1,pin=1.0)
-D={ # k: 0 syringe 1 air 2 cone rollers 3 auger 4 peristaltic. pin = bore of the pinched section. Every one gets the same valve.
- 'Today (300 mm soft tube, 2 mm pinch)':dict(S,k=0,L=300,pin=2.0),
- 'Today + 1 mm pinch':dict(S,k=0,L=300),
- 'Cartridge, 150 mm tube':dict(S,k=0,L=150),
- 'Cartridge, 150 mm tube, stiff short tip':dict(S,k=0,L=150,ct=.008),
- 'Cartridge, 220 mm soft tube, stiff short tip':dict(S,k=0,L=220,ct=.008),
- 'Cartridge, 220 mm (160 PTFE + 60 soft), stiff short tip':dict(S,k=0,L=220,ct=.008,soft=60/220),
- 'Frame, 600 mm PTFE, 3 mm, stiff short tip':dict(S,k=0,L=600,sil=0,d=3.0,ct=.008),
- 'Cone rollers + valve, stiff short tip':dict(S,k=2,L=40,ct=.008),
- 'Peristaltic + valve, stiff short tip':dict(S,k=4,L=60,ct=.008),
- 'Auger + valve, stiff short tip':dict(S,k=3,L=80,d=3.0,ct=.008),
- 'Air pressure, 80 mm tube, stiff short tip':dict(S,k=1,L=80,ct=.008),
- 'Cartridge, 80 mm tube':dict(S,k=0,L=80),
- 'Cartridge, 80 mm tube, 2 mm pinch':dict(S,k=0,L=80,pin=2.0),
- 'Cartridge leans with tip, no valve':dict(S,k=0,L=10,sil=0,valve=0),
- 'Frame syringe, 600 mm PTFE, 2 mm':dict(S,k=0,L=600,sil=0),
- 'Frame syringe, 600 mm PTFE, 3 mm':dict(S,k=0,L=600,sil=0,d=3.0),
- 'Air pressure, 80 mm tube':dict(S,k=1,L=80),
- 'Cone rollers + valve':dict(S,k=2,L=40),
- 'Auger at tip + valve':dict(S,k=3,L=80,d=3.0),
- 'Peristaltic + valve':dict(S,k=4,L=60),
- 'Water-pushed cartridge, 80 mm tube':dict(S,k=0,L=80,hyd=1),
+S=dict(bore=14.5,d=2.0,sil=1,valve=1,pin=1.0,ct=.008)
+D={ # k: 0 syringe 1 air 2 cone rollers 3 auger 4 peristaltic. pin = bore of pinched section, ct = uL/kPa stored below the pinch
+ 'Today: 300 mm soft tube, 2 mm pinch':dict(S,k=0,L=300,pin=2.0,ct=.02),
+ 'A1 Cartridge on head, 220 mm PTFE+soft':dict(S,k=0,L=220,soft=60/220),
+ 'A2 Cartridge on lift, 80 mm':dict(S,k=0,L=80),
+ 'A2x as A2 but 2 mm pinch':dict(S,k=0,L=80,pin=2.0),
+ 'B Cartridge leans with tip, no tube, no valve':dict(S,k=0,L=10,sil=0,valve=0),
+ 'C Frame syringe, 600 mm PTFE 2 mm':dict(S,k=0,L=600,sil=0),
+ 'C2 Frame syringe, 600 mm PTFE 3 mm':dict(S,k=0,L=600,sil=0,d=3.0),
+ 'D Air pressure':dict(S,k=1,L=80),
+ 'D2 Air, paste never drifts':dict(S,k=1,L=80,nodrift=1),
+ 'E Whole cone, rollers':dict(S,k=2,L=40),
+ 'F Auger at tip':dict(S,k=3,L=80,d=3.0),
+ 'G Peristaltic':dict(S,k=4,L=60),
+ 'G2 Peristaltic, no roller pulse':dict(S,k=4,L=60,nopulse=1),
+ 'H Water-pushed cartridge':dict(S,k=0,L=80,hyd=1),
 }
 @njit(error_model='numpy')
 def hb(dp,R,L,ty,K,n):           # kPa -> uL/s ; ty,K in kPa
@@ -42,7 +35,7 @@ def hb(dp,R,L,ty,K,n):           # kPa -> uL/s ; ty,K in kPa
     q=np.pi*R**3*n*a**(1+1/n)/(K**(1/n)*tw**3)*(a*a/(3*n+1)+2*ty*a/(2*n+1)+ty*ty/(n+1))
     return s*q
 @njit(error_model='numpy')
-def run(kind,valve,Lt,Rt,Ct,Ctip,Csyr,Vair,lash,ty,K,n,Rtip,Ltip,Pair,lead,lag,disp,gain,pulse,pocket,leak,dist,sched,nev,T,dt,pre,Pini):
+def run(kind,valve,Lt,Rt,Ct,Ctip,Csyr,Vair,lash,ty,K,n,Rtip,Ltip,Pair,lead,lag,disp,gain,pulse,pocket,leak,dist,sched,nev,T,dt,pre,Pini,Rpin,Lpin):
     """sched rows: start,end of strokes. returns Q trace at the tip, sampled every 10 ms"""
     N=NT; P=Pini.copy()  # P[0]=syringe, 1..N tube cells, N+1 = tip chamber below valve
     m=int(T/dt); every=int(round(0.01/dt)); out=np.zeros(m//every+1); pk=0.0
@@ -77,7 +70,7 @@ def run(kind,valve,Lt,Rt,Ct,Ctip,Csyr,Vair,lash,ty,K,n,Rtip,Ltip,Pair,lead,lag,d
                 te=sched[e,1]-lag
                 if t>=te and t<te+0.25: u=-disp/0.25
                 ts=sched[e,0]-lead
-                if t>=ts-0.25 and t<ts: u=disp/0.25
+                if e>0 and t>=ts-0.25 and t<ts: u=disp/0.25
         # lost motion on reversal
         if kind==0:
             if u<0:
@@ -97,6 +90,7 @@ def run(kind,valve,Lt,Rt,Ct,Ctip,Csyr,Vair,lash,ty,K,n,Rtip,Ltip,Pair,lead,lag,d
             if j==N and valve==1: g=op**3
             if kind==3 and j==N: continue
             F[j]=g*hb(P[j]-P[j+1],Rt,Lc if j>0 else Lc*0.5+0.1,ty,K,n)
+            if j==N and valve==1 and kind!=3: F[j]=g*hb(P[j]-P[j+1],Rpin,Lpin,ty,K,n)
             # never equalise two neighbours by more than 40% in one step (keeps the explicit step stable)
             ca=Cc if j>0 else C0; cb=Cc if j<N else Ctip
             cap=0.4*abs(P[j]-P[j+1])*ca*cb/(ca+cb)/dt
@@ -145,9 +139,10 @@ def need(R,L,ty,K,n): # pressure for Q0, from the undrifted paste: the session's
     return hi
 def args(d,p,tuned,sched,T,pre,used=.0,dt=2e-4):
     k=d['k']; R=d['d']/2; Vt=np.pi*R*R*d['L']
-    dr=p['drift']; ty,K,n=p['ty']*dr,p['K']*dr,p['n']
+    dr=1. if d.get('nodrift') else p['drift']; ty,K,n=p['ty']*dr,p['K']*dr,p['n']
     wall=(4/p['Es']*d.get('soft',1.)+3/500e3) if d['sil'] else 3/500e3
     Ct=Vt*(wall+p['micro']*P0/(P0+60)**2)+.01
+    if d['L']<50: Ct+=.06
     Ctip=d.get('ct',.02)+ .004*(1 if d['valve'] else 0)+12*p['micro']/P0
     Csyr=p['Csyr'] if k in(0,1,3) else (p['cone'] if k==2 else .05)
     Va=p['Vair'] if k!=4 else p['Vair']*.3
@@ -156,43 +151,44 @@ def args(d,p,tuned,sched,T,pre,used=.0,dt=2e-4):
     if d.get('hyd'): Csyr+=p['Csyr']*1.0+.4; Va+=p['Vair']*.3
     disp=(p['vdisp']*(d['pin']/2)**2 if d['valve'] else tuned['dv'])
     wob=p['wob']*Vt*(1 if d['sil'] else .15)
-    gain=1.0; pulse=0.; pocket=8.; tipL=p['tipL']+(3.8 if d['valve'] and d['pin']<1.5 else 0)
+    gain=1.0; pulse=0.; pocket=8.; tipL=p['tipL']; Rp,Lp=(d['pin']/2,10.) if d['valve'] else (R,1.)
     g=Q0
     pt=need(.25,tipL,p['ty'],p['K'],n); pl=need(R,d['L'],p['ty'],p['K'],n)
-    Pi=np.array([pt+pl*(NT+.5)/NT]+[pt+pl*(NT-j)/NT for j in range(NT)]+[pt])
+    pv=need(Rp,Lp,p['ty'],p['K'],n) if d['valve'] and k!=3 else 0.
+    Pi=np.array([pt+pv+pl*(NT+.5)/NT]+[pt+pv+pl*(NT-j)/NT for j in range(NT)]+[pt])
     Pair=0.
-    if k==1: Pair=need(R,d['L']*(NT+.5)/NT,p['ty'],p['K'],n)+need(.25,tipL,p['ty'],p['K'],n)
+    if k==1: Pair=pv+need(R,d['L']*(NT+.5)/NT,p['ty'],p['K'],n)+need(.25,tipL,p['ty'],p['K'],n)
     if k==3: Pair=need(R,d['L'],p['ty'],p['K'],n)+need(.25,tipL,p['ty'],p['K'],n)
     if k==2: gain=p['coneerr']; pulse=.10
     if k==3: pulse=.08; pocket=3.
-    if k==4: pulse=1.; pocket=18.; gain=p['coneerr']
+    if k==4: pulse=1.*(not d.get('nopulse')); pocket=18.; gain=p['coneerr']
     return (k,d['valve'],float(d['L']),R,Ct,Ctip,Csyr,Va,lash,ty,K,n,.25,tipL,Pair*p['reg'],tuned['lead'],tuned['lag'],disp,gain,pulse,pocket,
-            .25*p['leak'],wob,sched,len(sched),T,dt,pre,Pi)
-def metrics(q,sched,pre):
+            .25*p['leak'],wob,sched,len(sched),T,dt,pre,Pi,Rp,Lp)
+def metrics(q,sched,pre,lead=.3):
     t=np.arange(len(q))*.01; st=[];en=[];wd=[];bl=[]
     for e,(a,b) in enumerate(sched):
         if e<3: continue
         nxt=sched[e+1][0] if e+1<len(sched) else b+2
         # start: signed mm from stroke start at which flow stays above half target
-        w=(t>=a-.5)&(t<b); i=np.where(w&(q>.5*Q0))[0]
+        w=(t>=a-.75)&(t<b); i=np.where(w&(q>.5*Q0))[0]
         st.append((t[i[0]]-a)*V if len(i) else (b-a)*V)
         # end: where flow last drops below half target, and paste laid after the line should have ended
-        i=np.where((t>=a)&(t<nxt-.5)&(q>.5*Q0))[0]
+        i=np.where((t>=a)&(t<nxt-lead-.05)&(q>.5*Q0))[0]
         en.append((t[i[-1]]+.01-b)*V if len(i) else -(b-a)*V)
-        g=(t>=b)&(t<nxt-.5)&(q>0); bl.append(q[g].sum()*.01/AREA)
+        g=(t>=b)&(t<nxt-lead-.05)&(q>0); bl.append(q[g].sum()*.01/AREA)
         h=(t>=a+.4)&(t<b-.3)
-        if h.sum()>20: wd+=list((np.sqrt(np.maximum(q[h],0)/Q0)-1)*.6)
+        if h.sum()>20: wd+=list((np.maximum(q[h],0)/Q0-1)*.6)
     return np.array(st),np.array(en),np.array(wd),np.array(bl)
-def score(st,en,wd,bl): return .5*np.sqrt(np.mean(bl**2))+np.sqrt(np.mean(st**2))+np.sqrt(np.mean(en**2))+4*np.sqrt(np.mean(wd**2))
+def score(st,en,wd,bl): return .5*np.sqrt(np.mean(bl**2))+np.sqrt(np.mean(st**2))+np.sqrt(np.mean(en**2))+2*np.sqrt(np.mean(wd**2))
 def tune(d,pre=10):
     """Every dispenser gets the same calibration chance, on mid-range paste."""
     from itertools import product
     sched,T=schedule(1,pre); p=nominal(); best=None
     Pg=0
-    dvs=[1.] if d['valve'] else [0,4,16,40,80,140]
+    dvs=[1.] if d['valve'] else [0,2,5,10,20,35,55,80,120]
     for lead,lag,dv in product([0,.04,.08,.12,.2,.3,.45,.7],[0,.04,.08,.12,.2,.3,.4],dvs):
         tu=dict(lead=lead,lag=lag,dv=dv,Pair=Pg)
-        q,_=run(*args(d,p,tu,sched,T,pre,dt=4e-4)); s=score(*metrics(q,sched,pre))
+        q,_=run(*args(d,p,tu,sched,T,pre,dt=4e-4)); s=score(*metrics(q,sched,pre,lead))
         if np.isfinite(s) and(best is None or s<best[0]): best=(s,tu)
     return best
 DT=4e-4
@@ -201,19 +197,19 @@ def one(a):
     q95=lambda x:round(float(np.percentile(np.abs(x),95)),2); md=lambda x:round(float(np.median(np.abs(x))),2)
     rr=np.random.default_rng(7); pv=[]
     for _ in range(300):
-        p=sample(rr); A=args(d,p,tu,sched,T,pre); Pi=A[-1]
+        p=sample(rr); A=args(d,p,tu,sched,T,pre); Pi=A[-3]
         pv.append((A[6]*Pi[0]+A[7]*Pi[0]/(P0+Pi[0])+A[4]*Pi[1:-1].mean())/Q0 if d['k'] not in(1,3) else 0)
     out['settle50']=round(float(np.median(pv))); out['settle95']=round(float(np.percentile(pv,95)))
     for mode in ('normal','bubble','thick'):
-        r=np.random.default_rng(7); S=[];E=[];W=[];B=[];PK=[];bad=0
-        for _ in range(Ns if mode=='normal' else Ns//2):
-            p=sample(r)
+        rs=[np.random.default_rng(x) for x in(7,8,9)]; per=[[],[],[]]; S=[];E=[];W=[];B=[];PK=[];bad=0
+        for it in range(Ns if mode=='normal' else Ns//2):
+            p=sample(rs[it%3])
             if mode=='bubble': p['Vair']=400.
             if mode=='thick': p['ty'],p['K']=.28,.11
             q,pk=run(*args(d,p,tu,sched,T,pre,dt=DT))
             if not np.all(np.isfinite(q)): bad+=1; continue
-            a,b,c,bb=metrics(q,sched,pre); S+=list(a);E+=list(b);W+=list(c[::5]);B+=list(bb);PK.append(pk)
-        out[mode]=dict(start95=q95(S),end95=q95(E),blob95=q95(B),width95=q95(W),start50=md(S),end50=md(E),pk50=md(PK),pk95=q95(PK),bad=bad)
+            a,b,c,bb=metrics(q,sched,pre,tu['lead']); per[it%3].append(score(a,b,c,bb)); S+=list(a);E+=list(b);W+=list(c[::5]);B+=list(bb);PK.append(pk)
+        out[mode]=dict(start95=q95(S),end95=q95(E),blob95=q95(B),width95=q95(W),start50=md(S),end50=md(E),pk50=md(PK),pk95=q95(PK),bad=bad,seeds=[round(float(np.median(x)),2) for x in per],score=round(float(np.median(sum(per,[]))),2),p95=round(float(np.percentile(sum(per,[]),95)),2))
     return name,out
 if __name__=='__main__':
     from multiprocessing import get_context
