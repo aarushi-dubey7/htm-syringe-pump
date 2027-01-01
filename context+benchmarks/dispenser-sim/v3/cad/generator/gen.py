@@ -108,7 +108,7 @@ def holder(t,button):
     i=t.index('  sketch neck_plan'); j=t.index('  sketch link_hole_plan')
     t=t[:i]+'''  sketch neck_plan on xy(55.6 mm) { outline = circle(d: 7.2 mm, center: [0, -72 mm]) + rect(6.5 mm, 10 mm, center: [0, -77 mm]) }
   neck_slot = cut(neck_plan, depth: 21 mm)
-  tap_servo_screws = hole(tap_plate.left, at: [[-72 mm, 36.6 mm], [-72 mm, 64.4 mm]], d: 1.8 mm)
+  tap_servo_screws = hole(tap_plate.left, at: [[72 mm, 36.6 mm], [72 mm, 64.4 mm]], d: 1.8 mm)
 '''+t[j:]
     i=t.index('  servo_screws = hole(left_rail'); j=t.index('  // Cable ties')
     t=t[:i]+('''  servo_screws = hole(left_rail.top, at: [-11.4 mm, -96 mm], d: 1.8 mm)
