@@ -1,0 +1,12 @@
+small back half 83 within 30: 91
+small front half 86 within 30: 92
+small all 82 within 30: 88
+   {'back': (96, 100), 'palm': (100, 100), 'finger tops': (100, 100), 'finger sides': (65, 81), 'finger undersides': (99, 99), 'thumb': (63, 78), 'hand edges': (59, 67), 'fingertips': (35, 45)} cam blocked 25
+medium back half 84 within 30: 93
+medium front half 86 within 30: 94
+medium all 82 within 30: 89
+   {'back': (97, 100), 'palm': (99, 99), 'finger tops': (97, 97), 'finger sides': (71, 87), 'finger undersides': (100, 100), 'thumb': (61, 84), 'hand edges': (55, 62), 'fingertips': (25, 43)} cam blocked 31
+large back half 81 within 30: 89
+large front half 84 within 30: 89
+large all 79 within 30: 86
+   {'back': (94, 100), 'palm': (100, 100), 'finger tops': (95, 95), 'finger sides': (64, 78), 'finger undersides': (94, 94), 'thumb': (62, 79), 'hand edges': (57, 64), 'fingertips': (27, 36)} cam blocked 29

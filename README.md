@@ -2,7 +2,7 @@
 
 HTM (Henna Tattoo Machine) is a tabletop machine that draws natural henna on a person's hand. The user places a design on a picture of their hand, and the machine draws it while a camera checks the lines.
 
-**Status, Dec 31, 2026:** the design is chosen, a CoreXY frame with a rolling hand cradle, and the detailed 3D design is drawn. The parts list came out over budget, so the next step is picking a cost option. Nothing has been built. All results so far are simulated.
+**Status, Jan 1, 2027:** the machine is chosen, a CoreXY frame with a rolling hand cradle, and the detailed 3D design is drawn. The parts list came out over budget, so the next step is picking a cost option. The henna dispenser has been simulated. Three options are shortlisted, and none is chosen yet. Nothing has been built. All results so far are simulated.
 
 ![Detailed 3D model of the chosen machine](context%2Bbenchmarks/images/detailed-design.png)
 
@@ -16,6 +16,7 @@ A frame moves the nozzle over the hand. A cradle rolls the hand and the nozzle l
 - [How the design and process changed](context%2Bbenchmarks/10-design-evolution.md): from gantry, to robot arm, to this
 - [Syringe pump](context%2Bbenchmarks/08-current-design.md): sketch, photos and parts
 - [Open questions and next steps](context%2Bbenchmarks/07-open-questions-and-next-steps.md)
+- [How to rerun the simulations](context%2Bbenchmarks/11-how-to-run-the-simulations.md): dispenser and machine studies, with setup and checks
 - [Project phases](phases/README.md): what the project looked like at each stage
 - [Purpose and file index](context%2Bbenchmarks/purpose.md): all project notes
-- [Build logs](Build%20Logs/Day-work/): [day 1](Build%20Logs/Day-work/day1.md), [day 2](Build%20Logs/Day-work/day2.md), [day 3](Build%20Logs/Day-work/day3.md)
+- [Build logs](Build%20Logs/Day-work/): [day 1](Build%20Logs/Day-work/day1.md), [day 2](Build%20Logs/Day-work/day2.md), [day 3](Build%20Logs/Day-work/day3.md), [day 4](Build%20Logs/Day-work/day4.md)

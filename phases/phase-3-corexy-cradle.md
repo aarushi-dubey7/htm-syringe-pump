@@ -17,7 +17,7 @@ A new machine, chosen on Dec 31 after comparing six types. A frame moves the noz
 
 ## Next
 
-Pick a cost option before buying anything.
+Pick a cost option before buying anything. On Jan 1, three henna dispenser options were simulated and shortlisted, but none is chosen yet.
 
 ## Notes from this phase
 
@@ -25,3 +25,5 @@ Pick a cost option before buying anything.
 - [10 How the design and process changed](../context+benchmarks/10-design-evolution.md)
 - [07 Next steps](../context+benchmarks/07-open-questions-and-next-steps.md)
 - [Build log, day 3](<../Build Logs/Day-work/day3.md>)
+- [Build log, day 4](<../Build Logs/Day-work/day4.md>)
+- [Dispenser simulation](../context+benchmarks/dispenser-sim/README.md) and [machine simulations](../context+benchmarks/machine-sim/RUN.md), with [how to rerun them](../context+benchmarks/11-how-to-run-the-simulations.md)

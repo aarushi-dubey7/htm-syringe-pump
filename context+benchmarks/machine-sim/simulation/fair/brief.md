@@ -1,0 +1,5 @@
+Read ../common.md, ../params.json and ../seating.md. sim.py, test_sim.py and earlier-report.md are the previous all-six comparison; it left out bearing play, which a separate study showed can dominate machine A, so its ranking is not fair. 
+# Job: rerun the six-machine comparison with bearing play in every machine
+Add the seating rule to sim.py for A to F. Keep everything else. Include paste lag at stroke ends in a separate column as before. Cases: close-up correction on; hand motion normal and bad; medium hand for all, small and large as a check. Two hardware cases: worn wheels as they are, and preloaded wheels on every machine that uses wheels.
+Report per machine: median / 95 percent edge error, machine-only repeatability 95 percent (same build, same path, includes unheld play and scatter) against 0.5 mm, share of points within 0.5 mm, top three causes, and a table of spacings, levers, and held or loose. Rank order at low, likely and high ends of the assumed inputs. 
+Add tests for the seating rule against hand calculations. Save as sim2.py, test_sim2.py, results.json, report.md, chart.png.

@@ -1,15 +1,16 @@
 # Open Questions & Next Steps
 
-_Updated Dec 31, 2026, for the [CoreXY + rolling cradle](09-corexy-cradle-design.md)._
+_Updated Jan 1, 2027, for the [CoreXY + rolling cradle](09-corexy-cradle-design.md). Dispenser options were simulated on Jan 1, see [day 4](../Build%20Logs/Day-work/day4.md)._
 
 ## Next steps
 
 1. Pick a cost option, because the parts list came out at about $246 to $324 against a $200 cap. See [Cost](09-corexy-cradle-design.md#cost).
-2. Check the label on the LK4's control board, so the wiring can be confirmed.
-3. Measure how much the LK4's nozzle wobbles, with nothing taken apart.
-4. Run each LK4 motor from the printer's screen and note any that skip or grind.
-5. Push real henna through an 18G tip with the syringe standing on a kitchen scale, to replace the guessed paste values.
-6. Buy parts only after the cost option is picked.
+2. Pick a henna dispenser. Three options are shortlisted (syringe on the lift with a turning tap, the same with a pull-back valve, and a whole cone squeezed by water), and none is chosen yet. A third version of the simulation is in progress and may change the order. To rerun the first two, see [how to run the simulations](11-how-to-run-the-simulations.md). The biggest unknown is how much paste the valve moves when it shuts.
+3. Check the label on the LK4's control board, so the wiring can be confirmed.
+4. Measure how much the LK4's nozzle wobbles, with nothing taken apart.
+5. Run each LK4 motor from the printer's screen and note any that skip or grind.
+6. Push real henna through an 18G tip with the syringe standing on a kitchen scale, to replace the guessed paste values.
+7. Buy parts only after the cost option is picked.
 
 ## Open questions
 

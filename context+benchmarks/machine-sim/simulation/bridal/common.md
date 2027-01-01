@@ -1,0 +1,8 @@
+# Shared rules
+Six desktop machines that draw natural henna on a hand (cosmetic art). core.py = geometry, hand shapes (setsize small/medium/large), test strokes. mach.py = the machines: ALL['A'..'F'](), each with ik(p,n), fk(q) (link id -> 4x4), tip=(link, tip point, direction), cands() for C/E, joints in by[id]['joint'] (kind, origin, axis, low, high), free for B/F. check.py = path_(m), plan(m,path), run(). Poses are in the hand frame: the hand is a link and rolls with the cradle in A. Always compute error in the hand's own frame.
+A CoreXY + rolling cradle, B delta + tilt servo, C SCARA + bent spinning nozzle, D orbiting ring, E SO-ARM101, F six legs on two slides.
+../params.json has the fault values. Use them as given: do not tune them to make a design win. If one looks wrong or too vague, use it anyway, say so, and show how much the answer moves.
+Work only in your own folder. Do not edit core.py, mach.py, check.py or anything outside it. No network, no installs. Python: python (numpy, scipy, numba, matplotlib). The Mac has 18 cores and two other jobs are running: use at most 5 worker processes. Vectorise; each command should finish in a couple of minutes.
+Do exactly the job below and stop. No extra designs, no design changes, no web pages.
+Tests are required, not optional: zero faults must give zero error; one known fault at a time must match a hand calculation written in the test; results must be stable when the number of runs doubles (within 5 percent) and with another random seed. Record what passed and what failed. Never hide a failed test.
+Finish with results.json plus report.md (under 700 words, plain language, numbers in tables, each labelled calculated / sourced / assumed input, limits of the model stated).

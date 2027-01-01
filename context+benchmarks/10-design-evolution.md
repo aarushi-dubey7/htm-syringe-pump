@@ -1,6 +1,6 @@
 # How the Design and the Process Changed
 
-_Last updated: Dec 31, 2026. Add a row or section here whenever the direction changes. Older entries stay, so the reasoning is not lost._
+_Last updated: Jan 1, 2027. Add a row or section here whenever the direction changes. Older entries stay, so the reasoning is not lost._
 
 ## The short version
 
@@ -55,6 +55,14 @@ The design came back to a gantry-style frame, but not to the first idea. The fir
 - **Detailed design, same day:** checks moved the stop button, added covers and a lid, and replaced the old printer's power supply. The parts list came out at about $246 to $324, over the $200 cap, so the cost is being decided.
 - **Details:** [09-corexy-cradle-design.md](09-corexy-cradle-design.md)
 
+### 6. Dispenser (January 1, 2027)
+
+- **Goal:** a henna dispenser that is simple, quick to refill and draws for a long time per fill. One fill per hand is fine.
+- **Compared:** 14 variants in round 1 and 13 in round 2, all simulated. An outside check found the first accuracy numbers were too good, and they were corrected.
+- **Result:** three options are shortlisted, and none is chosen yet: a syringe on the lift with a turning medical tap (suggested to build first), the same with a pull-back valve, and a whole cone squeezed by water.
+- **Decided:** the dispenser may ride on the lift if its weight is counted. No bench test for now.
+- **Details:** [dispenser simulation](dispenser-sim/README.md) and [day 4 log](../Build%20Logs/Day-work/day4.md)
+
 ## What stayed the same
 
 - Natural henna only, never PPD or "black henna".
@@ -82,6 +90,7 @@ The design came back to a gantry-style frame, but not to the first idea. The fir
 | Ideal numbers | Simulations include gear slack, belt stretch, frame flex and henna lag | Problems show up before anything is built |
 | One AI model does everything | Work is split by strength: Claude builds the models, Codex runs simulations and rechecks the math, Gemini reviews pictures | Checks run side by side, and mistakes one model misses get caught |
 | Notes written up now and then | The repo is updated on a schedule | Less time spent on write-ups |
+| Simulation code kept outside the repo | Anyone can rerun the simulations from the repo, with steps in [11](11-how-to-run-the-simulations.md) | Results can be checked, not just trusted |
 
 **Real mistakes this caught before any building:** the ring design swung through the hand, the first CoreXY cradle trapped the thumb, and two designs clipped the hand on the way to parking.
 
