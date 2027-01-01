@@ -170,7 +170,7 @@ Four things to know:
 - **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight, about 270 g, and not the motor’s force.
 
 * **Emergency stop has its own command.** Use Moonraker’s `emergency_stop`. A stop sent as ordinary G-code [waits in line](https://moonraker.readthedocs.io/en/latest/external_api/printer/) behind other commands.
-* **The Pico’s cutoff must be proven.** Klipper’s `maximum_mcu_duration` setting should drop the relay when contact is lost, but it has [confusing limits](https://klipper.discourse.group/t/output-pin-maximum-mcu-duration-param/1307). Pull the cable and time it.
+* **The Pico’s cutoff must be proven.** Klipper’s `maximum_mcu_duration` setting should drop the relay when contact is lost, but it has [confusing limits](https://klipper.discourse.group/t/output-pin-maximum-mcu-duration-param/1307). Pull the cable and time it. The pin setting must match the wiring: put `!` before the pin name if the Pico drives a low-triggered relay module directly, and leave it out if a transistor sits between them. The wrong one reverses the relay, so repeat the bench tests after any change.
 * **After any power cut, the tap may be stuck open.** The pump has stopped, but leftover pressure can drip. Lift the lid, slide the hand out, and always home again before drawing.
 
 Before any real hand goes in, test every fault above with an empty cradle, then a dummy hand, and have someone qualified check the machine.
