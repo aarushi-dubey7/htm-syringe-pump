@@ -1,0 +1,9 @@
+1 Syringe + pull-back tap 120
+   overall error K=+0.94 ty=+0.93 micro=+0.17 drift=+0.13 air=+0.08 n=+0.08
+   start dot K=+0.25 micro=+0.23 ty=+0.19 n=+0.18 dead=+0.15 drel=-0.02
+2 Syringe + turning tap 120
+   overall error ty=+0.93 K=+0.91 drift=+0.10 pulse=+0.09 softE=-0.08 micro=+0.07
+   start dot micro=+0.20 dead=+0.16 K=+0.13 n=+0.10 ty=+0.08 air=+0.06
+3 Cone in water jar + pull-back tap 120
+   overall error K=+0.94 ty=+0.92 drift=+0.14 micro=+0.12 air=+0.09 softE=-0.08
+   start dot micro=+0.22 K=+0.19 n=+0.15 dead=+0.15 ty=+0.12 air=+0.03
