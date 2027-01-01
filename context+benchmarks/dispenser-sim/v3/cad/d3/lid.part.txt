@@ -1,0 +1,14 @@
+partdown 3
+part "Clear lid" {
+  material "Polycarbonate"
+  made by saw then drill
+  param thick = 3 mm in 2..4 mm "Thickness"
+  // why: it keeps hands out of the belts from above. The gap to the panels is 6 mm, because a finger could reach a belt through a wider one.
+  color "#cfe3ea"
+  sketch plan on xy(326 mm) { outline = rect(441 mm, 446 mm, center: [0, 74.5 mm], corner: 6 mm) }
+  lid = extrude(plan, thick)
+  screw_holes = hole(lid.top, at: [[-209.2 mm, -133 mm], [209.2 mm, -133 mm], [-209.2 mm, 100 mm], [209.2 mm, 100 mm], [-209.2 mm, 225 mm], [209.2 mm, 225 mm]], d: 4 mm)
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

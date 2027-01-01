@@ -1,0 +1,80 @@
+partdown 3
+part "Leaning nozzle holder" {
+  material "PETG"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "ABS"
+  param lean = 50 deg in 40..50 deg "Lean at the side stops"
+  param play = 0.2 mm in 0.1..0.4 mm "Play around the tap"
+  color "#b4532f"
+  let slot_edge = lean + 4.2 deg
+  let notch = [42.7 mm * sin(lean), 62 mm + 42.7 mm * cos(lean)]
+  
+  // Fan with a curved slot. A fixed steel pin in the slot is the hard stop at each side, and the notches on its rim catch the ball plunger.
+  sketch fan_plan on xz(56 mm) {
+  pie = circle(r: 42 mm, center: [0, 62 mm]) & polygon([[0, 62 mm], [-84.8 mm, 115 mm], [-84.8 mm, 170 mm], [84.8 mm, 170 mm], [84.8 mm, 115 mm]])
+  band = circle(r: 37.7 mm, center: [0, 62 mm]) - circle(r: 32.3 mm, center: [0, 62 mm])
+  reach = polygon([[0, 62 mm], [-80 mm * sin(slot_edge), 62 mm + 80 mm * cos(slot_edge)], [-80 mm, 170 mm], [80 mm, 170 mm], [80 mm * sin(slot_edge), 62 mm + 80 mm * cos(slot_edge)]])
+  notches = circle(d: 3 mm, center: [0, 104.7 mm]) + circle(d: 3 mm, center: notch) + circle(d: 3 mm, center: [-notch[0], notch[1]])
+  outline = pie - (band & reach) - notches
+  }
+  fan = extrude(fan_plan, 5 mm)
+
+  // Cap that fits over the bearing tube of the lift body.
+  sketch hub_plan on xz(56 mm) { outline = circle(d: 24 mm, center: [0, 62 mm]) }
+  hub = extrude(hub_plan, 5 mm)
+  sketch cap_plan on xz(60.5 mm) { outline = circle(d: 22 mm, center: [0, 62 mm]) }
+  cap = extrude(cap_plan, 4.9 mm)
+  sketch tube_room_plan on xy(56.5 mm) { outline = rect(26 mm, 2.8 mm, center: [0, -64.6 mm]) }
+  tube_room = cut(tube_room_plan, depth: 10.5 mm)
+
+  // Column down to the paste fitting.
+  sketch column_plan on xy(36 mm) { outline = rect(18 mm, 5 mm, center: [0, -58.5 mm]) }
+  column = extrude(column_plan, 20 mm)
+  // why: two forks hold the tap above and below its plug, so the servo turns the plug and not the whole tap.
+  sketch fitting_clamp_plan on xy(34.6 mm) { outline = rect(14 mm, 21 mm, center: [0, -67.5 mm], corner: 2 mm) }
+  fitting_clamp = extrude(fitting_clamp_plan, 4.2 mm)
+  sketch upper_fork_plan on xy(51.2 mm) { outline = rect(14 mm, 21 mm, center: [0, -67.5 mm], corner: 2 mm) }
+  upper_fork = extrude(upper_fork_plan, 4.3 mm)
+
+  // Plate for the servo that turns the tap.
+  sketch tap_plate_plan on yz(-22 mm) { outline = rect(25 mm, 38 mm, center: [-68.5 mm, 50.5 mm], corner: 2 mm) - rect(12.8 mm, 23.4 mm, center: [-72 mm, 50.5 mm]) }
+  tap_plate = extrude(tap_plate_plan, 4 mm)
+  sketch tap_arm_plan on xy(36 mm) { outline = rect(15 mm, 5 mm, center: [-14.5 mm, -58.5 mm]) }
+  tap_arm = extrude(tap_arm_plan, 24 mm)
+
+  // Two rails that carry the camera bar.
+  sketch cross_bar_plan on xy(52 mm) { outline = rect(32.6 mm, 6 mm, center: [2.5 mm, -59 mm]) }
+  cross_bar = extrude(cross_bar_plan, 10 mm)
+  sketch left_rail_plan on xy(55 mm) { outline = rect(4.6 mm, 48 mm, center: [-11.5 mm, -82 mm]) }
+  left_rail = extrude(left_rail_plan, 7 mm)
+  sketch right_rail_plan on xy(55 mm) { outline = rect(4.6 mm, 48 mm, center: [16.5 mm, -82 mm]) }
+  right_rail = extrude(right_rail_plan, 7 mm)
+  sketch camera_bar_plan on xy(55 mm) { outline = rect(32.6 mm, 4 mm, center: [2.5 mm, -104 mm]) }
+  camera_bar = extrude(camera_bar_plan, 23 mm)
+  sketch link_ear_plan on xz(56 mm) { outline = circle(d: 7 mm, center: [9 mm, 51.2 mm]) }
+  link_ear = extrude(link_ear_plan, 5 mm)
+
+  // Room for the bearing tube. Only the small lip touches the inner ring of the front bearing.
+  sketch cap_room_plan on xz(62.4 mm) { outline = circle(d: 16 mm, center: [0, 62 mm]) }
+  cap_room = cut(cap_room_plan, depth: 7.4 mm)
+  sketch lip_plan on xz(62 mm) { outline = circle(d: 7 mm, center: [0, 62 mm]) }
+  lip = extrude(lip_plan, 0.6 mm)
+  pivot_hole = hole(cap.front, at: [0, 62 mm], d: 5.2 mm, countersink_d: 10 mm)
+  sketch neck_plan on xy(55.6 mm) { outline = circle(d: 7 mm + play, center: [0, -72 mm]) + rect(6.5 mm, 10 mm, center: [0, -77 mm]) }
+  neck_slot = cut(neck_plan, depth: 21 mm)
+  tap_servo_screws = hole(tap_plate.left, at: [[-72 mm, 36.6 mm], [-72 mm, 64.4 mm]], d: 1.8 mm)
+  sketch link_hole_plan on xz(61 mm) { outline = circle(d: 1.8 mm, center: [9 mm, 51.2 mm]) }
+  link_hole = cut(link_hole_plan, depth: 5 mm)
+
+  // Cable ties hold the camera, on a dab of foam tape.
+  tie_holes = hole(camera_bar.front, at: [[-9 mm, 71 mm], [9 mm, 71 mm]], d: 3.6 mm)
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame lean_axis = place(origin: [0, -52 mm, 62 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pivot_head = place(origin: [0, -65.4 mm, 62 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame tip_end = place(origin: [0, -72 mm, 0], z: [0, 0, 1])
+  frame tap_servo_seat = place(origin: [-22 mm, -72 mm, 45 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame tap_axis = place(origin: [-13.4 mm, -72 mm, 45 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, -56 mm, 80 mm], z: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Water cap" {
+  material "ABS"
+  bought
+  designation "10 cc barrel adapter cap with O-ring and hose (buy)"
+  // rough: a stand-in with the hose leaving sideways. Cut the hose and join it to the water line.
+  color "#3b6ea5"
+  sketch top_plan on xy(87 mm) { outline = circle(d: 25 mm) }
+  top = extrude(top_plan, 6 mm)
+  sketch plug_plan on xy(87 mm) { outline = circle(d: 15.6 mm) }
+  plug = extrude(plug_plan, 6 mm, down: true)
+  spout = tube(along: [[0, 0, 84 mm], [0, 0, 94.5 mm], [-14 mm, 4 mm, 94.5 mm]], d: 4 mm, bend: 3 mm)
+  frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

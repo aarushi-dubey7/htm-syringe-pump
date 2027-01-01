@@ -1,0 +1,18 @@
+partdown 3
+part "Close-up camera" {
+  material "ABS" (density: 1040 kg/m3)
+  bought
+  designation "The USB webcam, out of its stand (already owned)"
+  mass 60 g
+  // rough: the model is unknown. This is a 24 x 22 x 22 mm stand-in with its lens tilted down at the tip.
+  color "#2f3338"
+  sketch body_plan on xy(58 mm) { outline = rect(24 mm, 22 mm, center: [0, -117 mm], corner: 3 mm) }
+  body = extrude(body_plan, 22 mm)
+  frame lens_axis = place(origin: [0, -114 mm, 60 mm], z: [0, 42, -60])
+  sketch lens_plan on lens_axis { outline = circle(d: 9 mm) }
+  lens = extrude(lens_plan, 4 mm)
+  color lens "#7fb0d6"
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

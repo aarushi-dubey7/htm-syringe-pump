@@ -1,0 +1,14 @@
+partdown 3
+part "Rubber button cap" {
+  material "Polycarbonate"
+  bought
+  designation "Luer-lock injection cap with a soft rubber end, sterile (buy a pack)"
+  // rough: outside sizes are typical ones, not measured.
+  color "#eceff1"
+  sketch body_plan on xz(12 mm) { outline = circle(d: 9 mm, center: [0, 45 mm]) }
+  body = extrude(body_plan, 8 mm)
+  sketch rubber_plan on xz(20 mm) { outline = circle(d: 6.5 mm, center: [0, 45 mm]) }
+  rubber = extrude(rubber_plan, 1.5 mm)
+  color rubber "#c8a24b"
+  frame opening = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
