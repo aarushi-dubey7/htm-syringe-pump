@@ -72,26 +72,59 @@ _This is a later test than the six-machine table, so do not compare 0.57 mm with
 ![Simulated bridal flower for a normal hand, a restless hand, and a restless hand without tracking](images/bridal-flower-simulated.png)
 
 - Comfortable: 0.6 mm lines with 0.6 mm gaps.
-- At the limit: 0.5 mm lines with 0.4 mm gaps, only if the hand stays still.
+- At the limit in this earlier test: 0.5 mm lines with 0.4 mm gaps, only if the hand stays still. The detailed design below did not manage it.
 - A restless hand needs gaps of about 0.8 mm.
+
+## Detailed design
+
+![Detailed model: a plywood box with a clear lid, a phone above, a stop button in the middle and the cradle inside the opening](images/detailed-design.png)
+
+_Drawn on Dec 31. It is a computer model, not a build._
+
+A full-size 3D model is drawn and has been through several checks. Those checks led to these changes:
+
+- The two bearings that hold the leaning nozzle steady are further apart.
+- The stop button moved to the middle, above the arm opening, so either hand can reach it.
+- Covers went over the places where the rolling cradle could pinch fingers or a wrist, and a clear lid was added.
+- The phone arm bolts to the metal frame instead of thin plywood.
+- The lift rod above the hand is shorter.
+- A sealed 24 V adapter replaces the old printer's mains power supply.
+
+**Simulated again with the detailed design:** it reaches about 84% to 89% of the hand over the two sessions. It can draw 0.6 mm lines with 0.6 mm gaps, but only if the camera follows the hand live. Without that, the first version suits simpler designs with gaps of about 1 mm. Gaps of 0.4 mm do not work.
+
+### Wiring
+
+![First draft of the wiring, with the stop button and relay cutting motor power](images/wiring-first-draft.png)
+
+_First draft. Nothing here has been built or tested, so do not wire from it without a check._
+
+- The stop button and a relay cut power to every motor. Motors stay off until the green button is pressed.
+- The old printer's board runs four motors: two for the frame, one for the lift and one for the pump. A fifth motor rolls the cradle.
+- Two small servos lean the nozzle and work the pinch valve.
 
 ## Cost
 
-- **Original budget:** $150 for everything, including syringes, tips, tubing and henna. $200 is the hard cap.
-- **First version:** $151, using owned parts at $0.
-- **Improved version:** roughly $170, **approved Dec 31**. This is still a rough guess until the parts list is done. The extra over $150 mostly pays for the leaning nozzle and the valve.
-- **Reused from the Longer LK4 printer:** four stepper motors, control board, power supply, frame bars, wheels, belts and end switches, if they pass a check.
-- **Other owned parts:** ESP32, SG90 servos, M6 rod, filament, laptop, phone and webcam.
-- Most prices come from search listings and need checking before buying.
+**The detailed design costs more than the limit.** About $170 was approved on Dec 31, with $200 as the hard cap. The full parts list came out higher. These totals are before shipping and tax, and about a third of the prices are guesses.
+
+| Case | Cost |
+|---|---|
+| Buy everything, reusing what the old printer can give | about $324 |
+| Same, with filament, small servos, a lamp, glue and ties already at home | about $246 |
+
+**Options, not decided yet:**
+
+1. Run a paste test first for about $33: syringe, tips, tube and henna, drawing on paper. It tests the biggest unknown before spending more. This is the suggested one.
+2. Raise the limit to about $250.
+3. Stay near $190 by turning the cradle by hand, and adding the lid and half the box later.
 
 ## What is still unknown
 
 - How much the nozzle wobbles on the LK4's real wheels.
 - How much a loaded cradle sags and twists.
 - How long real henna takes to start and stop flowing. Clean line ends are the least certain result.
-- Which motor drives the pump. The parts list reuses four LK4 motors and buys one more NEMA 17.
+- Whether the software can reliably keep the tip from hitting the hand pad.
 - Safety: someone qualified should check the machine before it touches anyone's skin.
 
-## Now in progress
+## Next
 
-The detailed design: a full-size 3D model with real part sizes, a check for clashes and stiffness, then a build order and final parts list.
+Pick a cost option. Nothing should be bought before that.

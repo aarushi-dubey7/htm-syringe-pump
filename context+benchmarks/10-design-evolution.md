@@ -52,6 +52,7 @@ The design came back to a gantry-style frame, but not to the first idea. The fir
 - **First weakness found:** it reached only 18% of finger sides and 13% of hand edges.
 - **Fix:** a nozzle that leans 50° each way, plus separate sessions for the front and back of the hand.
 - **Result in simulation:** about 82% of the whole hand with the nozzle within 20° of square, or 89% within 30°.
+- **Detailed design, same day:** checks moved the stop button, added covers and a lid, and replaced the old printer's power supply. The parts list came out at about $246 to $324, over the $200 cap, so the cost is being decided.
 - **Details:** [09-corexy-cradle-design.md](09-corexy-cradle-design.md)
 
 ## What stayed the same
@@ -65,7 +66,7 @@ The design came back to a gantry-style frame, but not to the first idea. The fir
 
 | | Earlier | Now |
 |---|---|---|
-| Budget | $60, then $100 | About $170 for everything (raised from $150), $200 hard cap |
+| Budget | $60, then $100 | About $170 approved (raised from $150), $200 hard cap. Being decided again |
 | Style | Lines about 1 mm wide, large patterns | Fine bridal detail, lines around 0.5 to 0.6 mm |
 | Area | Flat patches first | Front and back of the hand, including fingers and edges |
 | Whose hand | One user | Any hand, measured by the cameras |

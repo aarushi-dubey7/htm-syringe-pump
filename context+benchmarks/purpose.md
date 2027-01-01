@@ -10,12 +10,12 @@ This folder holds checkpoint updates for the project: context, design decisions,
 - **Extrusion:** motor-driven syringe pump with an M6 x 1.0 lead screw ([08](08-current-design.md)), feeding the nozzle through a tube with a pinch valve.
 - **Paste:** natural premade henna cones, loaded into syringes from the back.
 - **Target style:** bridal henna, in separate front-hand and back-hand sessions.
-- **Budget:** about $170 for everything, $200 hard cap.
+- **Budget:** about $170 approved, $200 hard cap. The parts list came out higher, so this is being decided ([09](09-corexy-cradle-design.md#cost)).
 - **Deadline:** before May 15, 2027.
 
 ## Current status
 
-- Design chosen after comparing six machine types in simulation. Detailed 3D design in progress.
+- Design chosen after comparing six machine types in simulation. The detailed 3D design is drawn.
 - Nothing has been built, and no real henna has been tested.
 - M6 nuts and washers bought. No other parts until the design is final.
 

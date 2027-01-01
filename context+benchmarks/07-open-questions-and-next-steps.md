@@ -4,18 +4,18 @@ _Updated Dec 31, 2026, for the [CoreXY + rolling cradle](09-corexy-cradle-design
 
 ## Next steps
 
-1. Finish the detailed 3D design, then the build order and final parts list. **In progress.**
-2. Confirm real part prices against the approved budget of about $170.
+1. Pick a cost option, because the parts list came out at about $246 to $324 against a $200 cap. See [Cost](09-corexy-cradle-design.md#cost).
+2. Check the label on the LK4's control board, so the wiring can be confirmed.
 3. Measure how much the LK4's nozzle wobbles, with nothing taken apart.
 4. Run each LK4 motor from the printer's screen and note any that skip or grind.
 5. Push real henna through an 18G tip with the syringe standing on a kitchen scale, to replace the guessed paste values.
-6. Buy parts only once the design is final.
+6. Buy parts only after the cost option is picked.
 
 ## Open questions
 
 - How long does real henna take to start and stop flowing?
 - How much does a loaded cradle sag and twist?
-- Which motor drives the pump? The 28BYJ-48 is still suspected dead and has not been confirmed.
+- Can the old printer's board and motors all be reused? The plan uses one of its motors for the pump, in place of the 28BYJ-48.
 - Can the fingertips (43% reached) and hand edges (62%) be improved, or should designs avoid them?
 - Who will do the safety check before the machine touches anyone's skin?
 - What is causing the SO-ARM101 teleop or voltage issue? It no longer blocks the machine.

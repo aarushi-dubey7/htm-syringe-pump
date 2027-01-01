@@ -2,11 +2,11 @@
 
 HTM (Henna Tattoo Machine) is a tabletop machine that draws natural henna on a person's hand. The user places a design on a picture of their hand, and the machine draws it while a camera checks the lines.
 
-**Status, Dec 31, 2026:** the design is chosen, a CoreXY frame with a rolling hand cradle, and the detailed 3D design is in progress. Nothing has been built. All results so far are simulated.
+**Status, Dec 31, 2026:** the design is chosen, a CoreXY frame with a rolling hand cradle, and the detailed 3D design is drawn. The parts list came out over budget, so the next step is picking a cost option. Nothing has been built. All results so far are simulated.
 
-![Mockups of the six machine types that were compared](context%2Bbenchmarks/images/six-machine-mockups.jpg)
+![Detailed 3D model of the chosen machine](context%2Bbenchmarks/images/detailed-design.png)
 
-_A, top left, is the chosen design. Layout mockups only._
+_Computer model of the chosen design. It has not been built._
 
 A frame moves the nozzle over the hand. A cradle rolls the hand and the nozzle leans, so it can reach the curved sides. A motor pushes a syringe to feed the henna.
 
