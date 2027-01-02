@@ -1,0 +1,48 @@
+partdown 3
+part "Rubber star of the coupling" {
+  material "Nitrile rubber" (density: 1200 kg/m3)
+  bought
+  designation "Part of the jaw coupling"
+  color "#c23b2e"
+  sketch ring_plan on xy(87.5 mm) { outline = circle(d: 8.3 mm, center: [33 mm, 0]) }
+  ring = extrude(ring_plan, 7 mm)
+  sketch pad_1a_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [37.0703 mm, 2.35 mm]) }
+  pad_1a = extrude(pad_1a_plan, 7 mm)
+  sketch pad_1b_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [38.0229 mm, 2.9 mm]) }
+  pad_1b = extrude(pad_1b_plan, 7 mm)
+  sketch pad_1c_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [38.9756 mm, 3.45 mm]) }
+  pad_1c = extrude(pad_1c_plan, 7 mm)
+  sketch pad_2a_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [33 mm, 4.7 mm]) }
+  pad_2a = extrude(pad_2a_plan, 7 mm)
+  sketch pad_2b_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [33 mm, 5.8 mm]) }
+  pad_2b = extrude(pad_2b_plan, 7 mm)
+  sketch pad_2c_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [33 mm, 6.9 mm]) }
+  pad_2c = extrude(pad_2c_plan, 7 mm)
+  sketch pad_3a_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [28.9297 mm, 2.35 mm]) }
+  pad_3a = extrude(pad_3a_plan, 7 mm)
+  sketch pad_3b_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [27.9771 mm, 2.9 mm]) }
+  pad_3b = extrude(pad_3b_plan, 7 mm)
+  sketch pad_3c_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [27.0244 mm, 3.45 mm]) }
+  pad_3c = extrude(pad_3c_plan, 7 mm)
+  sketch pad_4a_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [28.9297 mm, -2.35 mm]) }
+  pad_4a = extrude(pad_4a_plan, 7 mm)
+  sketch pad_4b_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [27.9771 mm, -2.9 mm]) }
+  pad_4b = extrude(pad_4b_plan, 7 mm)
+  sketch pad_4c_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [27.0244 mm, -3.45 mm]) }
+  pad_4c = extrude(pad_4c_plan, 7 mm)
+  sketch pad_5a_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [33 mm, -4.7 mm]) }
+  pad_5a = extrude(pad_5a_plan, 7 mm)
+  sketch pad_5b_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [33 mm, -5.8 mm]) }
+  pad_5b = extrude(pad_5b_plan, 7 mm)
+  sketch pad_5c_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [33 mm, -6.9 mm]) }
+  pad_5c = extrude(pad_5c_plan, 7 mm)
+  sketch pad_6a_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [37.0703 mm, -2.35 mm]) }
+  pad_6a = extrude(pad_6a_plan, 7 mm)
+  sketch pad_6b_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [38.0229 mm, -2.9 mm]) }
+  pad_6b = extrude(pad_6b_plan, 7 mm)
+  sketch pad_6c_plan on xy(87.5 mm) { outline = circle(d: 1.45 mm, center: [38.9756 mm, -3.45 mm]) }
+  pad_6c = extrude(pad_6c_plan, 7 mm)
+  sketch hole_plan on xy(94.6 mm) { outline = circle(d: 7.2 mm, center: [33 mm, 0]) }
+  hole = cut(hole_plan, depth: 7.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

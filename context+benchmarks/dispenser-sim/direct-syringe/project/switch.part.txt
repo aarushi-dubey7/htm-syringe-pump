@@ -2,7 +2,7 @@ partdown 3
 part "Stop switch" {
   material "ABS"
   bought
-  designation "Small lever switch, 20 x 6.4 x 10 mm body, two 2.4 mm holes 9.5 mm apart (SS-5GL size)"
+  designation "Small button switch without a lever, 20 x 6.4 x 10 mm body, two 2.4 mm holes 9.5 mm apart (Omron SS-5 or SS-01 size). Wire COM and NO"
   color "#202225"
   sketch body_plan on xz(17 mm) { outline = rect(19.8 mm, 10.2 mm, center: [33 mm, 183.6 mm]) }
   body = extrude(body_plan, 6.4 mm)
@@ -11,19 +11,13 @@ part "Stop switch" {
   sketch m2_2_plan on xz(23.5 mm) { outline = circle(d: 2.35 mm, center: [37.75 mm, 181.4 mm]) }
   m2_2 = cut(m2_2_plan, depth: 6.6 mm)
   sketch button_plan on xy(188.6 mm) { outline = circle(d: 2 mm, center: [33 mm, -20.2 mm]) }
-  button = extrude(button_plan, 0.8 mm)
-  sketch lever_plan on xy(189.5 mm) { outline = rect(18 mm, 3.6 mm, center: [33.5 mm, -20.2 mm]) }
-  lever = extrude(lever_plan, 0.3 mm)
-  sketch hinge_plan on xy(188.7 mm) { outline = rect(0.5 mm, 3.6 mm, center: [24.75 mm, -20.2 mm]) }
-  hinge = extrude(hinge_plan, 0.9 mm)
+  button = extrude(button_plan, 1.1 mm)
   sketch pin_1_plan on xy(172.1 mm) { outline = rect(0.5 mm, 3.2 mm, center: [24.6 mm, -20.2 mm]) }
   pin_1 = extrude(pin_1_plan, 6.5 mm)
   sketch pin_2_plan on xy(172.1 mm) { outline = rect(0.5 mm, 3.2 mm, center: [33 mm, -20.2 mm]) }
   pin_2 = extrude(pin_2_plan, 6.5 mm)
   sketch pin_3_plan on xy(172.1 mm) { outline = rect(0.5 mm, 3.2 mm, center: [41.4 mm, -20.2 mm]) }
   pin_3 = extrude(pin_3_plan, 6.5 mm)
-  color lever "#b9c0c5"
-  color hinge "#b9c0c5"
   color pin_1 "#b9c0c5"
   color pin_2 "#b9c0c5"
   color pin_3 "#b9c0c5"

@@ -6,9 +6,9 @@ part "Printed pusher" {
   sketch arm_plan on xy(106 mm) { outline = rect(61.5 mm, 22 mm, center: [19.25 mm, 0], corner: 3 mm) }
   arm = extrude(arm_plan, 17 mm)
   // Long bores for the two sliding bearings keep the pusher from tilting.
-  sketch arm_back_plan on xy(84 mm) { outline = rect(34 mm, 25.4 mm, center: [33 mm, 12.7 mm], corner: 3 mm) }
+  sketch arm_back_plan on xy(84 mm) { outline = rect(34 mm, 25.7 mm, center: [33 mm, 12.85 mm], corner: 3 mm) }
   arm_back = extrude(arm_back_plan, 39 mm)
-  sketch arm_back_trim_plan on xy(106 mm) { outline = rect(34.2 mm, 10.3 mm, center: [33 mm, 5.05 mm]) }
+  sketch arm_back_trim_plan on xy(106 mm) { outline = rect(34.2 mm, 10.8 mm, center: [33 mm, 5.3 mm]) }
   arm_back_trim = cut(arm_back_trim_plan, depth: 22.1 mm)
   sketch bearing_1_plan on xy(123.1 mm) { outline = circle(d: 12.1 mm, center: [24 mm, 18 mm]) }
   bearing_1 = cut(bearing_1_plan, depth: 35.1 mm)
@@ -38,15 +38,15 @@ part "Printed pusher" {
   top_m6_nut = cut(top_m6_nut_plan, depth: 5.3 mm)
   sketch low_m6_nut_plan on xy(114.8 mm) { outline = move(ngon(6, across: 10.3 mm), by: [33 mm, 0]) }
   low_m6_nut = cut(low_m6_nut_plan, depth: 8.9 mm)
-  sketch bearing_stop_m2_1_plan on xy(123.1 mm) { outline = circle(d: 1.7 mm, center: [31.6 mm, 20.1 mm]) }
+  sketch bearing_stop_m2_1_plan on xy(123.1 mm) { outline = circle(d: 1.7 mm, center: [31.5 mm, 20.6 mm]) }
   bearing_stop_m2_1 = cut(bearing_stop_m2_1_plan, depth: 5.6 mm)
-  sketch bearing_stop_m2_2_plan on xy(123.1 mm) { outline = circle(d: 1.7 mm, center: [34.4 mm, 15.9 mm]) }
+  sketch bearing_stop_m2_2_plan on xy(123.1 mm) { outline = circle(d: 1.7 mm, center: [34.5 mm, 15.4 mm]) }
   bearing_stop_m2_2 = cut(bearing_stop_m2_2_plan, depth: 5.6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
-  frame f_slide_washer_1 = place(origin: [31.6 mm, 20.1 mm, 123 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame f_slide_screw_1 = place(origin: [31.6 mm, 20.1 mm, 123.3 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame f_slide_washer_2 = place(origin: [34.4 mm, 15.9 mm, 123 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame f_slide_screw_2 = place(origin: [34.4 mm, 15.9 mm, 123.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_washer_1 = place(origin: [31.5 mm, 20.6 mm, 123 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_screw_1 = place(origin: [31.5 mm, 20.6 mm, 123.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_washer_2 = place(origin: [34.5 mm, 15.4 mm, 123 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_screw_2 = place(origin: [34.5 mm, 15.4 mm, 123.3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_pusher_nut = place(origin: [0, 0, 113.1 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

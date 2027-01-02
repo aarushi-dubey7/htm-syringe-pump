@@ -6,6 +6,8 @@
 const SIZES = {
         "sod" : 13.6,
         "fth" : 2.5,
+        "fw" : 26,
+        "stem" : 10.2,
         "pdd" : 17,
         "pdt" : 2,
         "shaft" : 5,
@@ -21,6 +23,10 @@ export const pumpSizes = defineFeature(function(context is Context, id is Id, de
         isLength(definition.sod, { (millimeter) : [8, 13.6, 18] } as LengthBoundSpec);
         annotation { "Name" : "Syringe flange thickness" }
         isLength(definition.fth, { (millimeter) : [1, 2.5, 4] } as LengthBoundSpec);
+        annotation { "Name" : "Syringe flange width, across the wings" }
+        isLength(definition.fw, { (millimeter) : [18, 26, 30] } as LengthBoundSpec);
+        annotation { "Name" : "Plunger stem width" }
+        isLength(definition.stem, { (millimeter) : [5, 10.2, 14] } as LengthBoundSpec);
         annotation { "Name" : "Plunger end disc diameter" }
         isLength(definition.pdd, { (millimeter) : [8, 17, 20] } as LengthBoundSpec);
         annotation { "Name" : "Plunger end disc thickness" }
@@ -185,29 +191,29 @@ export const make_holder = defineFeature(function(context is Context, id is Id, 
             ["-", "window_left", boxy(-12, 10, 110, 168, 26.4, 31.6, 4)],
             ["-", "window_right", boxy(19, 47, 116, 170, 26.4, 31.6, 4)],
             // The motor hangs under this shelf.
-            ["+", "motor_shelf", box(11, 55, -22, 29.5, 71, 77, 3)],
+            ["+", "motor_shelf", box(11, 55, -22, 29.5, 71, 78, 3)],
             // The syringe's flange rests here. The slot is open at the front so the syringe slides out.
             ["+", "syringe_shelf", box(-24, 14, -13, 29.5, 91, 97, 3)],
-            ["+", "lip_post", box(13.4, 16.6, -7, 7, 91, ((97 + p.fth) + 3.5), 0)],
+            ["+", "lip_post", box(((p.fw / 2) + 0.4), 16.6, -7, 7, 91, ((97 + p.fth) + 3.5), 0)],
             ["+", "lip", box(9, 16.6, -7, 7, ((97 + p.fth) + 0.25), ((97 + p.fth) + 3.5), 0)],
             // The bearing in this shelf takes the push of the screw, so the motor does not have to.
-            ["+", "top_shelf", box(10, 56, -13, 29.5, 180, 189.6, 2)],
-            ["+", "spring_floor_1", box(10, 20.4, -13, 29.5, 174.5, 180.5, 0)],
-            ["+", "spring_floor_2", box(45.6, 56, -13, 29.5, 174.5, 180.5, 0)],
+            ["+", "top_shelf", box(8, 58, -13, 29.5, 180, 189.6, 2)],
+            ["+", "spring_floor_1", box(8, 20.4, -13, 29.5, 174.5, 180.5, 0)],
+            ["+", "spring_floor_2", box(45.6, 58, -13, 29.5, 174.5, 180.5, 0)],
             ["+", "switch_pad", box(22, 44, -17, -9, 177, 189.6, 0)],
             ["+", "switch_pad_slope", prismx([[-4.5, 180.5], [-9.1, 180.5], [-9.1, 177]], 22, 44)],
             // Ribs stiffen the shelves where printed layers could split.
-            ["+", "rib1", prismx([[27, 175], [15, 175], [27, 164]], 10, 13)],
+            ["+", "rib1", prismx([[27, 175], [15, 175], [27, 164]], 8, 11)],
             ["+", "rib2", prismx([[27, 175], [15, 175], [27, 164]], 53, 56)],
-            ["+", "rib3", prismx([[27, 77], [15, 77], [27, 89]], 11, 14.5)],
-            ["+", "rib4", prismx([[27, 77], [15, 77], [27, 89]], 51.5, 55)],
+            ["+", "rib3", prismx([[27, 78], [15, 78], [27, 90]], 11, 13.7)],
+            ["+", "rib4", prismx([[27, 78], [15, 78], [27, 90]], 52.3, 55)],
             ["+", "rib5", prismx([[27, 91], [15, 91], [27, 79]], -24, -20.5)],
             ["+", "rib6", prismx([[27, 91], [15, 91], [27, 79]], 9.5, 13)],
-            ["-", "motor_hole", cylz(33, 0, 23, 70.9, 77.1)],
-            ["-", "motor_m3_1", cylz(17.5, -15.5, 3.4, 70.9, 77.1)],
-            ["-", "motor_m3_2", cylz(17.5, 15.5, 3.4, 70.9, 77.1)],
-            ["-", "motor_m3_3", cylz(48.5, -15.5, 3.4, 70.9, 77.1)],
-            ["-", "motor_m3_4", cylz(48.5, 15.5, 3.4, 70.9, 77.1)],
+            ["-", "motor_hole", cylz(33, 0, 23, 70.9, 78.1)],
+            ["-", "motor_m3_1", cylz(17.5, -15.5, 3.4, 70.9, 78.1)],
+            ["-", "motor_m3_2", cylz(17.5, 15.5, 3.4, 70.9, 78.1)],
+            ["-", "motor_m3_3", cylz(48.5, -15.5, 3.4, 70.9, 78.1)],
+            ["-", "motor_m3_4", cylz(48.5, 15.5, 3.4, 70.9, 78.1)],
             ["-", "barrel_hole", cylz(0, 0, (p.sod + 0.8), 90.9, 97.1)],
             ["-", "barrel_slot", box(((-(p.sod + 0.8)) / 2), ((p.sod + 0.8) / 2), -14, 0, 90.9, 97.1, 0)],
             ["-", "clamp_m3", cylz(-18.5, 0, 3.4, 90.9, 97.1)],
@@ -215,17 +221,17 @@ export const make_holder = defineFeature(function(context is Context, id is Id, 
             // The bearing drops in from above and sits on a 3 mm ledge.
             ["-", "bearing_seat", cylz(33, 0, 22.1, 183, 189.7)],
             ["-", "nut_hole", cylz(33, 0, 18, 176.9, 183.1)],
-            ["-", "spring_way_1", box(9.9, 20.4, -17.1, 13, 180.4, 189.7, 0)],
-            ["-", "spring_way_2", box(45.6, 56.1, -17.1, 13, 180.4, 189.7, 0)],
-            ["-", "limit_m3_1", cylz(13.2, 0, 3.4, 174.4, 180.5)],
-            ["-", "limit_m3_nut_1", hexz(13.2, 0, 5.8, 174.4, 178)],
-            ["-", "limit_m3_2", cylz(52.8, 0, 3.4, 174.4, 180.5)],
-            ["-", "limit_m3_nut_2", hexz(52.8, 0, 5.8, 174.4, 178)],
+            ["-", "spring_way_1", box(7.9, 20.4, -17.1, 13, 180.4, 189.7, 0)],
+            ["-", "spring_way_2", box(45.6, 58.1, -17.1, 13, 180.4, 189.7, 0)],
+            ["-", "limit_m3_1", cylz(12.8, 0, 3.4, 174.4, 180.5)],
+            ["-", "limit_m3_nut_1", hexz(12.8, 0, 5.8, 174.4, 178)],
+            ["-", "limit_m3_2", cylz(53.2, 0, 3.4, 174.4, 180.5)],
+            ["-", "limit_m3_nut_2", hexz(53.2, 0, 5.8, 174.4, 178)],
             ["-", "switch_m2_1", cyly(28.25, 181.4, 1.7, -17.1, -11)],
             ["-", "switch_m2_2", cyly(37.75, 181.4, 1.7, -17.1, -11)],
-            ["-", "rod_low_1", cylz(24, 18, (6 + p.rodc), 73, 77.1)],
+            ["-", "rod_low_1", cylz(24, 18, (6 + p.rodc), 73, 78.1)],
             ["-", "rod_top_1", cylz(24, 18, (6 + p.rodc), 179.9, 189.7)],
-            ["-", "rod_low_2", cylz(42, 18, (6 + p.rodc), 73, 77.1)],
+            ["-", "rod_low_2", cylz(42, 18, (6 + p.rodc), 73, 78.1)],
             ["-", "rod_top_2", cylz(42, 18, (6 + p.rodc), 179.9, 189.7)],
             ["-", "rod_stop_m2_1", cylz(28.9, 18, 1.7, 184, 189.7)],
             ["-", "rod_stop_m2_2", cylz(37.1, 18, 1.7, 184, 189.7)],
@@ -236,7 +242,10 @@ export const make_holder = defineFeature(function(context is Context, id is Id, 
             ["-", "mount_m3_1", cyly(-19, 66, 3.4, 26.4, 31.6)],
             ["-", "mount_m3_2", cyly(-19, 184, 3.4, 26.4, 31.6)],
             ["-", "mount_m3_3", cyly(50.5, 104, 3.4, 26.4, 31.6)],
-            ["-", "mount_m3_4", cyly(50.5, 160, 3.4, 26.4, 31.6)]
+            ["-", "mount_m3_4", cyly(50.5, 160, 3.4, 26.4, 31.6)],
+            // These two screw heads sit flush, because the pusher passes in front of them.
+            ["-", "mount_head_1", cyly(50.5, 104, 6.5, 26.4, 29.5)],
+            ["-", "mount_head_2", cyly(50.5, 160, 6.5, 26.4, 29.5)]
         ], {});
     });
 
@@ -250,8 +259,8 @@ export const make_pusher = defineFeature(function(context is Context, id is Id, 
         build(context, id + "part", ["Printed pusher", "PETG", 970, [0.1843, 0.498, 0.7686], 1, "Print in PETG, 5 walls, 40% infill"], p.lift, [
             ["+", "arm", box(-11.5, 50, -11, 11, 106, 123, 3)],
             // Long bores for the two sliding bearings keep the pusher from tilting.
-            ["+", "arm_back", box(16, 50, 0, 25.4, 84, 123, 3)],
-            ["-", "arm_back_trim", box(15.9, 50.1, -0.1, 10.2, 83.9, 106, 0)],
+            ["+", "arm_back", box(16, 50, 0, 25.7, 84, 123, 3)],
+            ["-", "arm_back_trim", box(15.9, 50.1, -0.1, 10.7, 83.9, 106, 0)],
             ["-", "bearing_1", cylz(24, 18, 12.1, 88, 123.1)],
             ["-", "rod_way_1", cylz(24, 18, 8, 83.9, 88.1)],
             ["-", "bearing_2", cylz(42, 18, 12.1, 88, 123.1)],
@@ -259,16 +268,16 @@ export const make_pusher = defineFeature(function(context is Context, id is Id, 
             // The round end of the plunger slides into this slot from the front.
             ["-", "disc_slot", cylz(0, 0, (p.pdd + 1), 110, (111 + p.pdt))],
             ["-", "disc_way", box(((-(p.pdd + 1)) / 2), ((p.pdd + 1) / 2), -12, 0, 110, (111 + p.pdt), 0)],
-            ["-", "stem_slot", cylz(0, 0, 11.6, 105.9, 110.1)],
-            ["-", "stem_way", box(-5.8, 5.8, -12, 0, 105.9, 110.1, 0)],
+            ["-", "stem_slot", cylz(0, 0, (p.stem + 1.4), 105.9, 110.1)],
+            ["-", "stem_way", box(((-(p.stem + 1.4)) / 2), ((p.stem + 1.4) / 2), -12, 0, 105.9, 110.1, 0)],
             ["-", "knob_m3", cylz(0, 0, 3.4, 112, 123.1)],
             ["-", "knob_m3_nut", hexz(0, 0, 5.8, 112, ((111 + p.pdt) + 2.7))],
             ["-", "screw_way", cylz(33, 0, 6.8, 105.9, 123.1)],
             // The top nut pushes the plunger down. The spring and lower nut take up the play, so pulling back starts at once.
             ["-", "top_m6_nut", hexz(33, 0, 10.2, 117.8, 123.1)],
             ["-", "low_m6_nut", hexz(33, 0, 10.3, 105.9, 114.8)],
-            ["-", "bearing_stop_m2_1", cylz(31.6, 20.1, 1.7, 117.5, 123.1)],
-            ["-", "bearing_stop_m2_2", cylz(34.4, 15.9, 1.7, 117.5, 123.1)]
+            ["-", "bearing_stop_m2_1", cylz(31.5, 20.6, 1.7, 117.5, 123.1)],
+            ["-", "bearing_stop_m2_2", cylz(34.5, 15.4, 1.7, 117.5, 123.1)]
         ], {});
     });
 
@@ -327,7 +336,7 @@ export const make_knob_clamp = defineFeature(function(context is Context, id is 
             ["-", "groove_11", cylz(-15, -6.0622, 2.4, 103.9, 111.1)],
             ["-", "groove_12", cylz(-12.4378, -3.5, 2.4, 103.9, 111.1)],
             ["-", "m3", cylz(-18.5, 0, 3.2, 103.9, 111.1)],
-            ["-", "m3_head", cylz(-18.5, 0, 5.7, 108, 111.1)]
+            ["-", "m3_head", cylz(-18.5, 0, 5.9, 108, 111.1)]
         ], {});
     });
 
@@ -353,7 +362,7 @@ export const make_knob_pusher = defineFeature(function(context is Context, id is
             ["-", "groove_11", cylz(3.5, -6.0622, 2.4, 124.9, 132.1)],
             ["-", "groove_12", cylz(6.0622, -3.5, 2.4, 124.9, 132.1)],
             ["-", "m3", cylz(0, 0, 3.2, 124.9, 132.1)],
-            ["-", "m3_head", cylz(0, 0, 5.7, 128, 132.1)]
+            ["-", "m3_head", cylz(0, 0, 5.9, 128, 132.1)]
         ], {});
     });
 
@@ -379,13 +388,14 @@ export const make_limit_plate = defineFeature(function(context is Context, id is
         const p = sizes(context);
         build(context, id + "part", ["Printed push limiter plate", "PETG", 970, [0.8784, 0.6275, 0.1882], 1, "Print in PETG, 5 walls, 40% infill"], 0, [
             // Two springs hold this plate down on the bearing. If the tip blocks, the screw lifts it and the switch opens.
-            ["+", "half_1", prismy([[33, 190], [45.9, 190], [45.9, 180.8], [56, 180.8], [56, 183.4], [48.5, 183.4], [48.5, 194], [33, 194]], -12.5, 12.5)],
-            ["+", "half_2", prismy([[33, 190], [20.1, 190], [20.1, 180.8], [10, 180.8], [10, 183.4], [17.5, 183.4], [17.5, 194], [33, 194]], -12.5, 12.5)],
-            ["+", "nose", box(29, 37, -24, -12.4, 191, 194, 0)],
-            ["-", "nut_hole", cylz(33, 0, 18.6, 189.9, 194.1)],
-            ["-", "m2", cylz(33, -20.2, 1.7, 190.9, 194.1)],
-            ["-", "m3_1", cylz(13.2, 0, 3.4, 180.7, 183.5)],
-            ["-", "m3_2", cylz(52.8, 0, 3.4, 180.7, 183.5)]
+            ["+", "half_1", prismy([[33, 190], [45.4, 190], [46.2, 189.2], [46.2, 181.2], [58, 181.2], [58, 184.2], [48.9, 184.2], [48.9, 196], [33, 196]], -12.5, 12.5)],
+            ["+", "half_2", prismy([[33, 190], [20.6, 190], [19.8, 189.2], [19.8, 181.2], [8, 181.2], [8, 184.2], [17.1, 184.2], [17.1, 196], [33, 196]], -12.5, 12.5)],
+            ["+", "nose", box(26, 40, -24, -12.4, 193, 196, 0)],
+            ["-", "nut_hole", cylz(33, 0, 18.6, 189.9, 196.1)],
+            // The small screw slides along this slot until it sits over the button of the switch.
+            ["-", "m2_slot", box(28.5, 37.5, -21.3, -19.1, 192.9, 196.1, 0)],
+            ["-", "m3_1", cylz(12.8, 0, 3.6, 181.1, 184.3)],
+            ["-", "m3_2", cylz(53.2, 0, 3.6, 181.1, 184.3)]
         ], {});
     });
 
@@ -398,7 +408,7 @@ export const make_syringe_group = defineFeature(function(context is Context, id 
         const p = sizes(context);
         build(context, id + "barrel", ["5 ml syringe barrel", "Polypropylene", 905, [0.8941, 0.9333, 0.949], 0.35, "5 ml luer lock syringe, 12 mm bore. Measure yours, brands differ. New one for each person"], 0, [
             ["+", "barrel", rev(0, 0, [[1.1, 26], [2, 26], [2.1, 33.2], [4.95, 33.2], [4.95, 27], [6.1, 27], [6.1, 35], [(p.sod / 2), 35], [(p.sod / 2), 97], [((p.sod / 2) + 1.2), 97], [((p.sod / 2) + 1.2), (97 + p.fth)], [6.03, (97 + p.fth)], [6.03, 37], [1.1, 37]])],
-            ["+", "flange", box(-13, 13, -7.5, 7.5, 97, (97 + p.fth), 5)],
+            ["+", "flange", box(((-p.fw) / 2), (p.fw / 2), -7.5, 7.5, 97, (97 + p.fth), 5)],
             ["-", "bore", cylz(0, 0, 12.06, 96, ((97 + p.fth) + 0.1))]
         ], {});
         build(context, id + "marks", ["Syringe scale", "ABS", 1050, [0.1137, 0.1216, 0.1294], 1, "Printed on the syringe"], 0, [
@@ -470,14 +480,14 @@ export const make_motor_group = defineFeature(function(context is Context, id is
             ["+", "low_cap", box(11.85, 54.15, -21.15, 21.15, 48, 55, 4)],
             ["+", "pilot", cylz(33, 0, 22, 70.9, 73)],
             ["+", "shaft", cylz(33, 0, p.shaft, 48.5, 91)],
-            ["-", "flat", box(35, 36, -3, 3, 75, 91.1, 0)],
-            ["-", "m3_1", cylz(17.5, -15.5, 2.6, 66.5, 71.1)],
+            ["-", "flat", box(35, 36, -3, 3, 74, 91.1, 0)],
+            ["-", "m3_1", cylz(17.5, -15.5, 2.6, 68, 71.1)],
             ["-", "bolt_1", cylz(17.5, -15.5, 5.4, 47.9, 50)],
-            ["-", "m3_2", cylz(17.5, 15.5, 2.6, 66.5, 71.1)],
+            ["-", "m3_2", cylz(17.5, 15.5, 2.6, 68, 71.1)],
             ["-", "bolt_2", cylz(17.5, 15.5, 5.4, 47.9, 50)],
-            ["-", "m3_3", cylz(48.5, -15.5, 2.6, 66.5, 71.1)],
+            ["-", "m3_3", cylz(48.5, -15.5, 2.6, 68, 71.1)],
             ["-", "bolt_3", cylz(48.5, -15.5, 5.4, 47.9, 50)],
-            ["-", "m3_4", cylz(48.5, 15.5, 2.6, 66.5, 71.1)],
+            ["-", "m3_4", cylz(48.5, 15.5, 2.6, 68, 71.1)],
             ["-", "bolt_4", cylz(48.5, 15.5, 5.4, 47.9, 50)],
             ["-", "low_recess", cylz(33, 0, 10, 47.9, 49.5)],
             ["-", "link", box(11, 55, -22, 22, 55, 64, 0)],
@@ -488,28 +498,52 @@ export const make_motor_group = defineFeature(function(context is Context, id is
             ["+", "plug", box(25, 41, 21.1, 26, 49, 55, 0)],
             ["-", "socket", box(26, 40, 22.5, 26.1, 50, 54, 0)]
         ], {});
-        build(context, id + "coupler", ["Shaft coupler, 5 to 6 mm", "6061-T6", 2700, [0.7882, 0.8078, 0.8235], 1, "5 mm to 6 mm flexible clamping coupler, 19 mm wide, 25 mm long"], 0, [
-            ["+", "body", cylz(33, 0, 19, 78.5, 103.5)],
-            ["-", "low", cylz(33, 0, (p.shaft + 0.05), 78.4, 91.3)],
-            ["-", "up", cylz(33, 0, 6.05, 91.2, 103.6)],
-            ["-", "slit_1", box(28, 43, -10, 10, 87.2, 87.8, 0)],
-            ["-", "slit_2", box(23, 38, -10, 10, 89, 89.6, 0)],
-            ["-", "slit_3", box(28, 43, -10, 10, 90.8, 91.4, 0)],
-            ["-", "slit_4", box(23, 38, -10, 10, 92.6, 93.2, 0)],
-            ["-", "slit_5", box(28, 43, -10, 10, 94.4, 95, 0)],
-            ["-", "clamp_slit_1", box(32.5, 33.5, -10, 0, 78.4, 85.6, 0)],
-            ["-", "clamp_screw_1", cylx(-6.3, 82, 3, 23, 43)],
-            ["-", "clamp_slit_2", box(32.5, 33.5, -10, 0, 96.6, 103.6, 0)],
-            ["-", "clamp_screw_2", cylx(-6.3, 100, 3, 23, 43)]
+        build(context, id + "coupler_low", ["Jaw coupling, motor half", "6061-T6", 2700, [0.7882, 0.8078, 0.8235], 1, "5 mm to 6 mm jaw (plum) coupling with a rubber star, 20 mm wide, 25 mm long. Its halves can slide apart a little, so lifting the screw does not pull on the motor"], 0, [
+            ["+", "hub", cylz(33, 0, 20, 78.5, 86.5)],
+            ["+", "jaw_1", cylz(39.9, 0, 5.4, 86.4, 94.5)],
+            ["+", "jaw_2", cylz(29.55, 5.9756, 5.4, 86.4, 94.5)],
+            ["+", "jaw_3", cylz(29.55, -5.9756, 5.4, 86.4, 94.5)],
+            ["-", "bore", cylz(33, 0, (p.shaft + 0.05), 78.4, 86.6)],
+            ["-", "set_screw", cyly(33, 82.5, 3, -10.1, 0)]
         ], {});
-        build(context, id + "screw", ["M6 lead screw", "1018 steel", 7870, [0.7843, 0.6902, 0.4157], 1, "M6 x 1.0 threaded rod, or the M6 bolt on hand with its head and damaged tip cut off, 111 mm"], 0, [
-            ["+", "rod", rev(33, 0, threadPoints(91.6, 92, 110, 202.6))]
+        build(context, id + "coupler_up", ["Jaw coupling, screw half", "6061-T6", 2700, [0.7882, 0.8078, 0.8235], 1, "5 mm to 6 mm jaw (plum) coupling with a rubber star, 20 mm wide, 25 mm long. Its halves can slide apart a little, so lifting the screw does not pull on the motor"], 0, [
+            ["+", "hub", cylz(33, 0, 20, 95.5, 103.5)],
+            ["+", "jaw_1", cylz(36.45, 5.9756, 5.4, 87.5, 95.6)],
+            ["+", "jaw_2", cylz(26.1, 0, 5.4, 87.5, 95.6)],
+            ["+", "jaw_3", cylz(36.45, -5.9756, 5.4, 87.5, 95.6)],
+            ["-", "bore", cylz(33, 0, 6.05, 95.4, 103.6)],
+            ["-", "set_screw", cyly(33, 99.5, 3, -10.1, 0)]
+        ], {});
+        build(context, id + "star", ["Rubber star of the coupling", "Nitrile rubber", 1200, [0.7608, 0.2314, 0.1804], 1, "Part of the jaw coupling"], 0, [
+            ["+", "ring", cylz(33, 0, 8.3, 87.5, 94.5)],
+            ["+", "pad_1a", cylz(37.0703, 2.35, 1.45, 87.5, 94.5)],
+            ["+", "pad_1b", cylz(38.0229, 2.9, 1.45, 87.5, 94.5)],
+            ["+", "pad_1c", cylz(38.9756, 3.45, 1.45, 87.5, 94.5)],
+            ["+", "pad_2a", cylz(33, 4.7, 1.45, 87.5, 94.5)],
+            ["+", "pad_2b", cylz(33, 5.8, 1.45, 87.5, 94.5)],
+            ["+", "pad_2c", cylz(33, 6.9, 1.45, 87.5, 94.5)],
+            ["+", "pad_3a", cylz(28.9297, 2.35, 1.45, 87.5, 94.5)],
+            ["+", "pad_3b", cylz(27.9771, 2.9, 1.45, 87.5, 94.5)],
+            ["+", "pad_3c", cylz(27.0244, 3.45, 1.45, 87.5, 94.5)],
+            ["+", "pad_4a", cylz(28.9297, -2.35, 1.45, 87.5, 94.5)],
+            ["+", "pad_4b", cylz(27.9771, -2.9, 1.45, 87.5, 94.5)],
+            ["+", "pad_4c", cylz(27.0244, -3.45, 1.45, 87.5, 94.5)],
+            ["+", "pad_5a", cylz(33, -4.7, 1.45, 87.5, 94.5)],
+            ["+", "pad_5b", cylz(33, -5.8, 1.45, 87.5, 94.5)],
+            ["+", "pad_5c", cylz(33, -6.9, 1.45, 87.5, 94.5)],
+            ["+", "pad_6a", cylz(37.0703, -2.35, 1.45, 87.5, 94.5)],
+            ["+", "pad_6b", cylz(38.0229, -2.9, 1.45, 87.5, 94.5)],
+            ["+", "pad_6c", cylz(38.9756, -3.45, 1.45, 87.5, 94.5)],
+            ["-", "hole", cylz(33, 0, 7.2, 87.4, 94.6)]
+        ], {});
+        build(context, id + "screw", ["M6 lead screw", "1018 steel", 7870, [0.7843, 0.6902, 0.4157], 1, "M6 x 1.0 threaded rod, or the M6 bolt on hand with its head and damaged tip cut off, 108 mm"], 0, [
+            ["+", "rod", rev(33, 0, threadPoints(95.5, 96, 107, 203.5))]
         ], {});
         build(context, id + "nut_top", ["M6 nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M6 x 1.0 hex nut (on hand)"], p.lift, [
-            ["+", "nut", hexz(33, 0, 9.9, 117.9, 122.9)],
-            ["-", "bore", cylz(33, 0, 6.1, 117.8, 123)],
-            ["-", "bevel_low", rev(33, 0, [[4.9, 117.89], [6.4, 117.89], [6.4, 118.7]])],
-            ["-", "bevel_top", rev(33, 0, [[4.9, 122.91], [6.4, 122.91], [6.4, 122.1]])]
+            ["+", "nut", hexz(33, 0, 9.9, 117.8, 122.8)],
+            ["-", "bore", cylz(33, 0, 6.1, 117.7, 122.9)],
+            ["-", "bevel_low", rev(33, 0, [[4.9, 117.79], [6.4, 117.79], [6.4, 118.6]])],
+            ["-", "bevel_top", rev(33, 0, [[4.9, 122.81], [6.4, 122.81], [6.4, 122]])]
         ], {});
         build(context, id + "nut_low", ["M6 nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M6 x 1.0 hex nut (on hand)"], p.lift, [
             ["+", "nut", hexz(33, 0, 9.9, 106, 111)],
@@ -549,11 +583,11 @@ export const make_motor_group = defineFeature(function(context is Context, id is
             ["+", "washer", cylz(33, 0, 12, 190, 191.6)],
             ["-", "bore", cylz(33, 0, 6.4, 189.9, 191.7)]
         ], {});
-        build(context, id + "spring", ["Spring that takes up the play", "304 stainless", 7930, [0.6039, 0.6353, 0.6588], 1, "Small compression spring, 10 mm outside, about 20 N when squeezed to 3.5 mm"], p.lift, [
-            ["+", "coil_1", rev(33, 0, [[4.9, 111.6], [4.7536, 111.9536], [4.4, 112.1], [4.0464, 111.9536], [3.9, 111.6], [4.0464, 111.2464], [4.4, 111.1], [4.7536, 111.2464]])],
-            ["+", "coil_2", rev(33, 0, [[4.9, 112.7], [4.7536, 113.0536], [4.4, 113.2], [4.0464, 113.0536], [3.9, 112.7], [4.0464, 112.3464], [4.4, 112.2], [4.7536, 112.3464]])],
-            ["+", "coil_3", rev(33, 0, [[4.9, 113.8], [4.7536, 114.1536], [4.4, 114.3], [4.0464, 114.1536], [3.9, 113.8], [4.0464, 113.4464], [4.4, 113.3], [4.7536, 113.4464]])],
-            ["+", "core", rev(33, 0, [[4.3, 111.6], [4.5, 111.6], [4.5, 113.8], [4.3, 113.8]])]
+        build(context, id + "spring", ["Spring that takes up the play", "304 stainless", 7930, [0.6039, 0.6353, 0.6588], 1, "Small compression spring, 10 mm outside, about 20 N when squeezed to 3.8 mm"], p.lift, [
+            ["+", "coil_1", rev(33, 0, [[4.9, 111.5], [4.7536, 111.8536], [4.4, 112], [4.0464, 111.8536], [3.9, 111.5], [4.0464, 111.1464], [4.4, 111], [4.7536, 111.1464]])],
+            ["+", "coil_2", rev(33, 0, [[4.9, 112.9], [4.7536, 113.2536], [4.4, 113.4], [4.0464, 113.2536], [3.9, 112.9], [4.0464, 112.5464], [4.4, 112.4], [4.7536, 112.5464]])],
+            ["+", "coil_3", rev(33, 0, [[4.9, 114.3], [4.7536, 114.6536], [4.4, 114.8], [4.0464, 114.6536], [3.9, 114.3], [4.0464, 113.9464], [4.4, 113.8], [4.7536, 113.9464]])],
+            ["+", "core", rev(33, 0, [[4.3, 111.5], [4.5, 111.5], [4.5, 114.3], [4.3, 114.3]])]
         ], {});
         build(context, id + "bearing", ["608 bearing", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "608 bearing, 8 x 22 x 7 mm"], 0, [
             ["+", "body", cylz(33, 0, 22, 183, 190)],
@@ -561,7 +595,7 @@ export const make_motor_group = defineFeature(function(context is Context, id is
             ["-", "shield_low", rev(33, 0, [[6.1, 182.9], [9.3, 182.9], [9.3, 183.6], [6.1, 183.6]])],
             ["-", "shield_top", rev(33, 0, [[6.1, 189.4], [9.3, 189.4], [9.3, 190.1], [6.1, 190.1]])]
         ], {});
-        build(context, id + "rod_1", ["Guide rod", "304 stainless", 7930, [0.8275, 0.8471, 0.8627], 1, "6 mm smooth steel rod, 116.5 mm long"], 0, [
+        build(context, id + "rod_1", ["Guide rod", "1018 steel", 7870, [0.8275, 0.8471, 0.8627], 1, "6 mm hardened, ground linear shaft, 116.5 mm long. Plain soft rod wears under these bearings"], 0, [
             ["+", "rod", cylz(24, 18, 6, 73, 189.5)]
         ], {});
         build(context, id + "slide_1", ["Long sliding bearing", "1018 steel", 7870, [0.5451, 0.5765, 0.6039], 1, "LM6LUU long bearing, 6 x 12 x 35 mm"], p.lift, [
@@ -570,7 +604,7 @@ export const make_motor_group = defineFeature(function(context is Context, id is
             ["-", "groove_1", rev(24, 18, [[5.6, 91.5], [6.1, 91.5], [6.1, 92.6], [5.6, 92.6]])],
             ["-", "groove_2", rev(24, 18, [[5.6, 118.4], [6.1, 118.4], [6.1, 119.5], [5.6, 119.5]])]
         ], {});
-        build(context, id + "rod_2", ["Guide rod", "304 stainless", 7930, [0.8275, 0.8471, 0.8627], 1, "6 mm smooth steel rod, 116.5 mm long"], 0, [
+        build(context, id + "rod_2", ["Guide rod", "1018 steel", 7870, [0.8275, 0.8471, 0.8627], 1, "6 mm hardened, ground linear shaft, 116.5 mm long. Plain soft rod wears under these bearings"], 0, [
             ["+", "rod", cylz(42, 18, 6, 73, 189.5)]
         ], {});
         build(context, id + "slide_2", ["Long sliding bearing", "1018 steel", 7870, [0.5451, 0.5765, 0.6039], 1, "LM6LUU long bearing, 6 x 12 x 35 mm"], p.lift, [
@@ -589,36 +623,34 @@ export const make_limiter_group = defineFeature(function(context is Context, id 
     {
         const p = sizes(context);
         build(context, id + "limit_spring_1", ["Push limiter spring", "304 stainless", 7930, [0.8863, 0.7176, 0.1176], 1, "Yellow die spring, 8 x 4 x 20 mm, the kind used under 3D printer beds, about 7.6 N per mm"], 0, [
-            ["+", "coil_1", rev(13.2, 0, [[2.1, 183.4], [3.95, 183.4], [3.95, 185.2], [2.1, 185.2]])],
-            ["+", "coil_2", rev(13.2, 0, [[2.1, 186.0583], [3.95, 186.0583], [3.95, 187.8583], [2.1, 187.8583]])],
-            ["+", "coil_3", rev(13.2, 0, [[2.1, 188.7167], [3.95, 188.7167], [3.95, 190.5167], [2.1, 190.5167]])],
-            ["+", "coil_4", rev(13.2, 0, [[2.1, 191.375], [3.95, 191.375], [3.95, 193.175], [2.1, 193.175]])],
-            ["+", "coil_5", rev(13.2, 0, [[2.1, 194.0333], [3.95, 194.0333], [3.95, 195.8333], [2.1, 195.8333]])],
-            ["+", "coil_6", rev(13.2, 0, [[2.1, 196.6917], [3.95, 196.6917], [3.95, 198.4917], [2.1, 198.4917]])],
-            ["+", "coil_7", rev(13.2, 0, [[2.1, 199.35], [3.95, 199.35], [3.95, 201.15], [2.1, 201.15]])],
-            ["+", "core", rev(13.2, 0, [[2.1, 183.4], [2.3, 183.4], [2.3, 201.15], [2.1, 201.15]])]
+            ["+", "coil_1", rev(12.8, 0, [[2.1, 184.2], [3.95, 184.2], [3.95, 186], [2.1, 186]])],
+            ["+", "coil_2", rev(12.8, 0, [[2.1, 186.8583], [3.95, 186.8583], [3.95, 188.6583], [2.1, 188.6583]])],
+            ["+", "coil_3", rev(12.8, 0, [[2.1, 189.5167], [3.95, 189.5167], [3.95, 191.3167], [2.1, 191.3167]])],
+            ["+", "coil_4", rev(12.8, 0, [[2.1, 192.175], [3.95, 192.175], [3.95, 193.975], [2.1, 193.975]])],
+            ["+", "coil_5", rev(12.8, 0, [[2.1, 194.8333], [3.95, 194.8333], [3.95, 196.6333], [2.1, 196.6333]])],
+            ["+", "coil_6", rev(12.8, 0, [[2.1, 197.4917], [3.95, 197.4917], [3.95, 199.2917], [2.1, 199.2917]])],
+            ["+", "coil_7", rev(12.8, 0, [[2.1, 200.15], [3.95, 200.15], [3.95, 201.95], [2.1, 201.95]])],
+            ["+", "core", rev(12.8, 0, [[2.1, 184.2], [2.3, 184.2], [2.3, 201.95], [2.1, 201.95]])]
         ], {});
         build(context, id + "limit_spring_2", ["Push limiter spring", "304 stainless", 7930, [0.8863, 0.7176, 0.1176], 1, "Yellow die spring, 8 x 4 x 20 mm, the kind used under 3D printer beds, about 7.6 N per mm"], 0, [
-            ["+", "coil_1", rev(52.8, 0, [[2.1, 183.4], [3.95, 183.4], [3.95, 185.2], [2.1, 185.2]])],
-            ["+", "coil_2", rev(52.8, 0, [[2.1, 186.0583], [3.95, 186.0583], [3.95, 187.8583], [2.1, 187.8583]])],
-            ["+", "coil_3", rev(52.8, 0, [[2.1, 188.7167], [3.95, 188.7167], [3.95, 190.5167], [2.1, 190.5167]])],
-            ["+", "coil_4", rev(52.8, 0, [[2.1, 191.375], [3.95, 191.375], [3.95, 193.175], [2.1, 193.175]])],
-            ["+", "coil_5", rev(52.8, 0, [[2.1, 194.0333], [3.95, 194.0333], [3.95, 195.8333], [2.1, 195.8333]])],
-            ["+", "coil_6", rev(52.8, 0, [[2.1, 196.6917], [3.95, 196.6917], [3.95, 198.4917], [2.1, 198.4917]])],
-            ["+", "coil_7", rev(52.8, 0, [[2.1, 199.35], [3.95, 199.35], [3.95, 201.15], [2.1, 201.15]])],
-            ["+", "core", rev(52.8, 0, [[2.1, 183.4], [2.3, 183.4], [2.3, 201.15], [2.1, 201.15]])]
+            ["+", "coil_1", rev(53.2, 0, [[2.1, 184.2], [3.95, 184.2], [3.95, 186], [2.1, 186]])],
+            ["+", "coil_2", rev(53.2, 0, [[2.1, 186.8583], [3.95, 186.8583], [3.95, 188.6583], [2.1, 188.6583]])],
+            ["+", "coil_3", rev(53.2, 0, [[2.1, 189.5167], [3.95, 189.5167], [3.95, 191.3167], [2.1, 191.3167]])],
+            ["+", "coil_4", rev(53.2, 0, [[2.1, 192.175], [3.95, 192.175], [3.95, 193.975], [2.1, 193.975]])],
+            ["+", "coil_5", rev(53.2, 0, [[2.1, 194.8333], [3.95, 194.8333], [3.95, 196.6333], [2.1, 196.6333]])],
+            ["+", "coil_6", rev(53.2, 0, [[2.1, 197.4917], [3.95, 197.4917], [3.95, 199.2917], [2.1, 199.2917]])],
+            ["+", "coil_7", rev(53.2, 0, [[2.1, 200.15], [3.95, 200.15], [3.95, 201.95], [2.1, 201.95]])],
+            ["+", "core", rev(53.2, 0, [[2.1, 184.2], [2.3, 184.2], [2.3, 201.95], [2.1, 201.95]])]
         ], {});
-        build(context, id + "switch", ["Stop switch", "ABS", 1050, [0.1255, 0.1333, 0.1451], 1, "Small lever switch, 20 x 6.4 x 10 mm body, two 2.4 mm holes 9.5 mm apart (SS-5GL size)"], 0, [
+        build(context, id + "switch", ["Stop switch", "ABS", 1050, [0.1255, 0.1333, 0.1451], 1, "Small button switch without a lever, 20 x 6.4 x 10 mm body, two 2.4 mm holes 9.5 mm apart (Omron SS-5 or SS-01 size). Wire COM and NO"], 0, [
             ["+", "body", boxy(23.1, 42.9, 178.5, 188.7, -23.4, -17, 0)],
             ["-", "m2_1", cyly(28.25, 181.4, 2.35, -23.5, -16.9)],
             ["-", "m2_2", cyly(37.75, 181.4, 2.35, -23.5, -16.9)],
-            ["+", "button", cylz(33, -20.2, 2, 188.6, 189.4)],
-            ["+", "lever", box(24.5, 42.5, -22, -18.4, 189.5, 189.8, 0)],
-            ["+", "hinge", box(24.5, 25, -22, -18.4, 188.7, 189.6, 0)],
+            ["+", "button", cylz(33, -20.2, 2, 188.6, 189.7)],
             ["+", "pin_1", box(24.35, 24.85, -21.8, -18.6, 172.1, 178.6, 0)],
             ["+", "pin_2", box(32.75, 33.25, -21.8, -18.6, 172.1, 178.6, 0)],
             ["+", "pin_3", box(41.15, 41.65, -21.8, -18.6, 172.1, 178.6, 0)]
-        ], {4 : [0.7255, 0.7529, 0.7725], 5 : [0.7255, 0.7529, 0.7725], 6 : [0.7255, 0.7529, 0.7725], 7 : [0.7255, 0.7529, 0.7725], 8 : [0.7255, 0.7529, 0.7725]});
+        ], {4 : [0.7255, 0.7529, 0.7725], 5 : [0.7255, 0.7529, 0.7725], 6 : [0.7255, 0.7529, 0.7725]});
     });
 
 annotation { "Feature Type Name" : "13 Screws, nuts and washers" }
@@ -628,16 +660,26 @@ export const make_screws = defineFeature(function(context is Context, id is Id, 
     }
     {
         const p = sizes(context);
+        const washer_m3 = build(context, id + "washer_m3", ["M3 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M3 washer, 7 mm wide"], 0, [
+            ["+", "washer", cylz(0, 0, 7, 0, 0.5)],
+            ["-", "bore", cylz(0, 0, 3.2, -0.1, 0.6)]
+        ], {});
+        place(context, id + "washer_m3_places", washer_m3, ["M3 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M3 washer, 7 mm wide"], [
+            ["M3 washer, motor", [17.5, -15.5, 78], [0, 0, 1]],
+            ["M3 washer, motor", [17.5, 15.5, 78], [0, 0, 1]],
+            ["M3 washer, motor", [48.5, -15.5, 78], [0, 0, 1]],
+            ["M3 washer, motor", [48.5, 15.5, 78], [0, 0, 1]]
+        ]);
         const s3x10 = build(context, id + "m3x10", ["M3 x 10 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M3 x 10 mm socket head screw"], 0, [
             ["+", "head", cylz(0, 0, 5.5, 0, 3)],
             ["+", "shank", cylz(0, 0, 2.9, -10, 0.1)],
             ["-", "key", hexz(0, 0, 2.5, 1.35, 3.1)]
         ], {});
         place(context, id + "m3x10_places", s3x10, ["M3 x 10 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M3 x 10 mm socket head screw"], [
-            ["M3 x 10 screw, motor", [17.5, -15.5, 77], [0, 0, 1]],
-            ["M3 x 10 screw, motor", [17.5, 15.5, 77], [0, 0, 1]],
-            ["M3 x 10 screw, motor", [48.5, -15.5, 77], [0, 0, 1]],
-            ["M3 x 10 screw, motor", [48.5, 15.5, 77], [0, 0, 1]]
+            ["M3 x 10 screw, motor", [17.5, -15.5, 78.5], [0, 0, 1]],
+            ["M3 x 10 screw, motor", [17.5, 15.5, 78.5], [0, 0, 1]],
+            ["M3 x 10 screw, motor", [48.5, -15.5, 78.5], [0, 0, 1]],
+            ["M3 x 10 screw, motor", [48.5, 15.5, 78.5], [0, 0, 1]]
         ]);
         const s3x8 = build(context, id + "m3x8", ["M3 x 8 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M3 x 8 mm socket head screw"], 0, [
             ["+", "head", cylz(0, 0, 5.5, 0, 3)],
@@ -648,13 +690,13 @@ export const make_screws = defineFeature(function(context is Context, id is Id, 
             ["M3 x 8 screw, clip", [-5, 28.3, 63], [0, 1, 0]],
             ["M3 x 8 screw, clip", [5, 28.3, 63], [0, 1, 0]]
         ]);
-        const washer_m3 = build(context, id + "washer_m3", ["M3 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M3 washer, 7 mm wide"], 0, [
-            ["+", "washer", cylz(0, 0, 7, 0, 0.5)],
-            ["-", "bore", cylz(0, 0, 3.2, -0.1, 0.6)]
+        const washer_m3_wide = build(context, id + "washer_m3_wide", ["Wide M3 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "Wide M3 washer, 9 mm across, 0.8 mm thick"], 0, [
+            ["+", "washer", cylz(0, 0, 9, 0, 0.8)],
+            ["-", "bore", cylz(0, 0, 3.2, -0.1, 0.9)]
         ], {});
-        place(context, id + "washer_m3_places", washer_m3, ["M3 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M3 washer, 7 mm wide"], [
-            ["M3 washer, limit", [13.2, 0, 201.15], [0, 0, 1]],
-            ["M3 washer, limit", [52.8, 0, 201.15], [0, 0, 1]]
+        place(context, id + "washer_m3_wide_places", washer_m3_wide, ["Wide M3 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "Wide M3 washer, 9 mm across, 0.8 mm thick"], [
+            ["Wide M3 washer, limit", [12.8, 0, 201.95], [0, 0, 1]],
+            ["Wide M3 washer, limit", [53.2, 0, 201.95], [0, 0, 1]]
         ]);
         const s3x30 = build(context, id + "m3x30", ["M3 x 30 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M3 x 30 mm socket head screw"], 0, [
             ["+", "head", cylz(0, 0, 5.5, 0, 3)],
@@ -662,8 +704,8 @@ export const make_screws = defineFeature(function(context is Context, id is Id, 
             ["-", "key", hexz(0, 0, 2.5, 1.35, 3.1)]
         ], {});
         place(context, id + "m3x30_places", s3x30, ["M3 x 30 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M3 x 30 mm socket head screw"], [
-            ["M3 x 30 screw, limit", [13.2, 0, 201.65], [0, 0, 1]],
-            ["M3 x 30 screw, limit", [52.8, 0, 201.65], [0, 0, 1]]
+            ["M3 x 30 screw, limit", [12.8, 0, 202.75], [0, 0, 1]],
+            ["M3 x 30 screw, limit", [53.2, 0, 202.75], [0, 0, 1]]
         ]);
         const s3_lock = build(context, id + "m3_lock", ["M3 lock nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M3 nylon lock nut"], 0, [
             ["+", "nut", hexz(0, 0, 5.5, 0, 2.9)],
@@ -671,8 +713,20 @@ export const make_screws = defineFeature(function(context is Context, id is Id, 
             ["-", "bore", cylz(0, 0, 3.05, -0.1, 4.1)]
         ], {});
         place(context, id + "m3_lock_places", s3_lock, ["M3 lock nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M3 nylon lock nut"], [
-            ["M3 lock nut, limit", [13.2, 0, 178], [0, 0, -1]],
-            ["M3 lock nut, limit", [52.8, 0, 178], [0, 0, -1]]
+            ["M3 lock nut, limit", [12.8, 0, 178], [0, 0, -1]],
+            ["M3 lock nut, limit", [53.2, 0, 178], [0, 0, -1]]
+        ]);
+        const washer_m2 = build(context, id + "washer_m2", ["M2 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M2 washer, 5 mm wide"], 0, [
+            ["+", "washer", cylz(0, 0, 5, 0, 0.3)],
+            ["-", "bore", cylz(0, 0, 2.2, -0.1, 0.4)]
+        ], {});
+        place(context, id + "washer_m2_places", washer_m2, ["M2 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M2 washer, 5 mm wide"], [
+            ["M2 washer, switch", [28.25, -23.4, 181.4], [0, -1, 0]],
+            ["M2 washer, switch", [37.75, -23.4, 181.4], [0, -1, 0]],
+            ["M2 washer, rod", [28.9, 18, 189.6], [0, 0, 1]],
+            ["M2 washer, rod", [37.1, 18, 189.6], [0, 0, 1]],
+            ["M2 washer, slide", [31.5, 20.6, 123 + p.lift], [0, 0, 1]],
+            ["M2 washer, slide", [34.5, 15.4, 123 + p.lift], [0, 0, 1]]
         ]);
         const s2x12 = build(context, id + "m2x12", ["M2 x 12 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 12 mm socket head screw"], 0, [
             ["+", "head", cylz(0, 0, 3.8, 0, 2)],
@@ -680,37 +734,35 @@ export const make_screws = defineFeature(function(context is Context, id is Id, 
             ["-", "key", hexz(0, 0, 1.5, 0.9, 2.1)]
         ], {});
         place(context, id + "m2x12_places", s2x12, ["M2 x 12 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 12 mm socket head screw"], [
-            ["M2 x 12 screw, switch", [28.25, -23.4, 181.4], [0, -1, 0]],
-            ["M2 x 12 screw, switch", [37.75, -23.4, 181.4], [0, -1, 0]]
+            ["M2 x 12 screw, switch", [28.25, -23.7, 181.4], [0, -1, 0]],
+            ["M2 x 12 screw, switch", [37.75, -23.7, 181.4], [0, -1, 0]]
         ]);
-        const s2x6 = build(context, id + "m2x6", ["M2 x 6 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 6 mm socket head screw"], 0, [
+        const s2x10 = build(context, id + "m2x10", ["M2 x 10 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 10 mm socket head screw"], 0, [
             ["+", "head", cylz(0, 0, 3.8, 0, 2)],
-            ["+", "shank", cylz(0, 0, 1.9, -6, 0.1)],
+            ["+", "shank", cylz(0, 0, 1.9, -10, 0.1)],
             ["-", "key", hexz(0, 0, 1.5, 0.9, 2.1)]
         ], {});
-        place(context, id + "m2x6_places", s2x6, ["M2 x 6 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 6 mm socket head screw"], [
-            ["M2 x 6 screw, striker", [33, -20.2, 195.9], [0, 0, 1]],
-            ["M2 x 6 screw, rod", [28.9, 18, 189.9], [0, 0, 1]],
-            ["M2 x 6 screw, rod", [37.1, 18, 189.9], [0, 0, 1]],
-            ["M2 x 6 screw, slide", [31.6, 20.1, 123.3 + p.lift], [0, 0, 1]],
-            ["M2 x 6 screw, slide", [34.4, 15.9, 123.3 + p.lift], [0, 0, 1]]
+        place(context, id + "m2x10_places", s2x10, ["M2 x 10 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 10 mm socket head screw"], [
+            ["M2 x 10 screw, striker", [33, -20.2, 199.7], [0, 0, 1]]
         ]);
         const s2_nut = build(context, id + "m2_nut", ["M2 nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M2 hex nut"], 0, [
             ["+", "nut", hexz(0, 0, 4, 0, 1.6)],
             ["-", "bore", cylz(0, 0, 2.05, -0.1, 1.7)]
         ], {});
         place(context, id + "m2_nut_places", s2_nut, ["M2 nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M2 hex nut"], [
-            ["M2 nut, striker", [33, -20.2, 194.1], [0, 0, 1]]
+            ["M2 nut, striker", [33, -20.2, 196], [0, 0, 1]],
+            ["M2 nut, striker", [33, -20.2, 191.4], [0, 0, 1]]
         ]);
-        const washer_m2 = build(context, id + "washer_m2", ["M2 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M2 washer, 5 mm wide"], 0, [
-            ["+", "washer", cylz(0, 0, 5, 0, 0.3)],
-            ["-", "bore", cylz(0, 0, 2.2, -0.1, 0.4)]
+        const s2x5 = build(context, id + "m2x5", ["M2 x 5 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 5 mm socket head screw"], 0, [
+            ["+", "head", cylz(0, 0, 3.8, 0, 2)],
+            ["+", "shank", cylz(0, 0, 1.9, -5, 0.1)],
+            ["-", "key", hexz(0, 0, 1.5, 0.9, 2.1)]
         ], {});
-        place(context, id + "washer_m2_places", washer_m2, ["M2 washer", "304 stainless", 7930, [0.7255, 0.7529, 0.7725], 1, "M2 washer, 5 mm wide"], [
-            ["M2 washer, rod", [28.9, 18, 189.6], [0, 0, 1]],
-            ["M2 washer, rod", [37.1, 18, 189.6], [0, 0, 1]],
-            ["M2 washer, slide", [31.6, 20.1, 123 + p.lift], [0, 0, 1]],
-            ["M2 washer, slide", [34.4, 15.9, 123 + p.lift], [0, 0, 1]]
+        place(context, id + "m2x5_places", s2x5, ["M2 x 5 screw", "304 stainless", 7930, [0.2902, 0.3098, 0.3294], 1, "M2 x 5 mm socket head screw"], [
+            ["M2 x 5 screw, rod", [28.9, 18, 189.9], [0, 0, 1]],
+            ["M2 x 5 screw, rod", [37.1, 18, 189.9], [0, 0, 1]],
+            ["M2 x 5 screw, slide", [31.5, 20.6, 123.3 + p.lift], [0, 0, 1]],
+            ["M2 x 5 screw, slide", [34.5, 15.4, 123.3 + p.lift], [0, 0, 1]]
         ]);
         const s3_nut = build(context, id + "m3_nut", ["M3 nut", "1018 steel", 7870, [0.7255, 0.7529, 0.7725], 1, "M3 hex nut"], 0, [
             ["+", "nut", hexz(0, 0, 5.5, 0, 2.4)],

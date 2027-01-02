@@ -1,0 +1,20 @@
+partdown 3
+part "Jaw coupling, screw half" {
+  material "6061-T6"
+  bought
+  designation "5 mm to 6 mm jaw (plum) coupling with a rubber star, 20 mm wide, 25 mm long. Its halves can slide apart a little, so lifting the screw does not pull on the motor"
+  color "#c9ced2"
+  sketch hub_plan on xy(95.5 mm) { outline = circle(d: 20 mm, center: [33 mm, 0]) }
+  hub = extrude(hub_plan, 8 mm)
+  sketch jaw_1_plan on xy(87.5 mm) { outline = circle(d: 5.4 mm, center: [36.45 mm, 5.9756 mm]) }
+  jaw_1 = extrude(jaw_1_plan, 8.1 mm)
+  sketch jaw_2_plan on xy(87.5 mm) { outline = circle(d: 5.4 mm, center: [26.1 mm, 0]) }
+  jaw_2 = extrude(jaw_2_plan, 8.1 mm)
+  sketch jaw_3_plan on xy(87.5 mm) { outline = circle(d: 5.4 mm, center: [36.45 mm, -5.9756 mm]) }
+  jaw_3 = extrude(jaw_3_plan, 8.1 mm)
+  sketch bore_plan on xy(103.6 mm) { outline = circle(d: 6.05 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 8.2 mm)
+  sketch set_screw_plan on xz(10.1 mm) { outline = circle(d: 3 mm, center: [33 mm, 99.5 mm]) }
+  set_screw = cut(set_screw_plan, depth: 10.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

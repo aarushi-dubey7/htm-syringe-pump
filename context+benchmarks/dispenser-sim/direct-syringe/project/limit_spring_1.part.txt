@@ -4,21 +4,21 @@ part "Push limiter spring" {
   bought
   designation "Yellow die spring, 8 x 4 x 20 mm, the kind used under 3D printer beds, about 7.6 N per mm"
   color "#e2b71e"
-  sketch coil_1_plan on xz { outline = polygon([[15.3 mm, -17.75 mm], [17.15 mm, -17.75 mm], [17.15 mm, -15.95 mm], [15.3 mm, -15.95 mm]]) }
-  coil_1 = revolve(coil_1_plan, axis: y, at: 13.2 mm)
-  sketch coil_2_plan on xz { outline = polygon([[15.3 mm, -15.0917 mm], [17.15 mm, -15.0917 mm], [17.15 mm, -13.2917 mm], [15.3 mm, -13.2917 mm]]) }
-  coil_2 = revolve(coil_2_plan, axis: y, at: 13.2 mm)
-  sketch coil_3_plan on xz { outline = polygon([[15.3 mm, -12.4333 mm], [17.15 mm, -12.4333 mm], [17.15 mm, -10.6333 mm], [15.3 mm, -10.6333 mm]]) }
-  coil_3 = revolve(coil_3_plan, axis: y, at: 13.2 mm)
-  sketch coil_4_plan on xz { outline = polygon([[15.3 mm, -9.775 mm], [17.15 mm, -9.775 mm], [17.15 mm, -7.975 mm], [15.3 mm, -7.975 mm]]) }
-  coil_4 = revolve(coil_4_plan, axis: y, at: 13.2 mm)
-  sketch coil_5_plan on xz { outline = polygon([[15.3 mm, -7.1167 mm], [17.15 mm, -7.1167 mm], [17.15 mm, -5.3167 mm], [15.3 mm, -5.3167 mm]]) }
-  coil_5 = revolve(coil_5_plan, axis: y, at: 13.2 mm)
-  sketch coil_6_plan on xz { outline = polygon([[15.3 mm, -4.4583 mm], [17.15 mm, -4.4583 mm], [17.15 mm, -2.6583 mm], [15.3 mm, -2.6583 mm]]) }
-  coil_6 = revolve(coil_6_plan, axis: y, at: 13.2 mm)
-  sketch coil_7_plan on xz { outline = polygon([[15.3 mm, -1.8 mm], [17.15 mm, -1.8 mm], [17.15 mm, 0], [15.3 mm, 0]]) }
-  coil_7 = revolve(coil_7_plan, axis: y, at: 13.2 mm)
-  sketch core_plan on xz { outline = polygon([[15.3 mm, -17.75 mm], [15.5 mm, -17.75 mm], [15.5 mm, 0], [15.3 mm, 0]]) }
-  core = revolve(core_plan, axis: y, at: 13.2 mm)
+  sketch coil_1_plan on xz { outline = polygon([[14.9 mm, -17.75 mm], [16.75 mm, -17.75 mm], [16.75 mm, -15.95 mm], [14.9 mm, -15.95 mm]]) }
+  coil_1 = revolve(coil_1_plan, axis: y, at: 12.8 mm)
+  sketch coil_2_plan on xz { outline = polygon([[14.9 mm, -15.0917 mm], [16.75 mm, -15.0917 mm], [16.75 mm, -13.2917 mm], [14.9 mm, -13.2917 mm]]) }
+  coil_2 = revolve(coil_2_plan, axis: y, at: 12.8 mm)
+  sketch coil_3_plan on xz { outline = polygon([[14.9 mm, -12.4333 mm], [16.75 mm, -12.4333 mm], [16.75 mm, -10.6333 mm], [14.9 mm, -10.6333 mm]]) }
+  coil_3 = revolve(coil_3_plan, axis: y, at: 12.8 mm)
+  sketch coil_4_plan on xz { outline = polygon([[14.9 mm, -9.775 mm], [16.75 mm, -9.775 mm], [16.75 mm, -7.975 mm], [14.9 mm, -7.975 mm]]) }
+  coil_4 = revolve(coil_4_plan, axis: y, at: 12.8 mm)
+  sketch coil_5_plan on xz { outline = polygon([[14.9 mm, -7.1167 mm], [16.75 mm, -7.1167 mm], [16.75 mm, -5.3167 mm], [14.9 mm, -5.3167 mm]]) }
+  coil_5 = revolve(coil_5_plan, axis: y, at: 12.8 mm)
+  sketch coil_6_plan on xz { outline = polygon([[14.9 mm, -4.4583 mm], [16.75 mm, -4.4583 mm], [16.75 mm, -2.6583 mm], [14.9 mm, -2.6583 mm]]) }
+  coil_6 = revolve(coil_6_plan, axis: y, at: 12.8 mm)
+  sketch coil_7_plan on xz { outline = polygon([[14.9 mm, -1.8 mm], [16.75 mm, -1.8 mm], [16.75 mm, 0], [14.9 mm, 0]]) }
+  coil_7 = revolve(coil_7_plan, axis: y, at: 12.8 mm)
+  sketch core_plan on xz { outline = polygon([[14.9 mm, -17.75 mm], [15.1 mm, -17.75 mm], [15.1 mm, 0], [14.9 mm, 0]]) }
+  core = revolve(core_plan, axis: y, at: 12.8 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

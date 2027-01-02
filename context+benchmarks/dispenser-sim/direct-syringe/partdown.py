@@ -34,7 +34,7 @@ FR={}
 def frame(k,nm,o,z=(0,0,1),x=(1,0,0)): FR.setdefault(k,[]).append((nm,o,z,x))
 FWD=((0,0,0),(0,-1,0)); DOWN=((0,0,0),(0,0,-1))
 for k in parts: frame(k,'o',(0,0,0))
-frame('bearing','spin',(SX,0,0)); frame('holder','ls_at',(0,0,201.15)); frame('screw','spin',(SX,0,0)); frame('holder','fwd',*FWD); frame('barrel','fwd',*FWD); frame('pusher','fwd',*FWD); frame('plunger','fwd',*FWD)
+frame('bearing','spin',(SX,0,0)); frame('holder','ls_at',(0,0,201.95)); frame('screw','spin',(SX,0,0)); frame('holder','fwd',*FWD); frame('barrel','fwd',*FWD); frame('pusher','fwd',*FWD); frame('plunger','fwd',*FWD)
 frame('barrel','down',*DOWN); frame('tip','down',*DOWN); frame('holder','toe_at',(-18.5,0,0)); frame('clamp','turn',(-18.5,0,0))
 frame('barrel','henna_at',(0,0,37)); frame('barrel','end_at',(0,0,5)); frame('holder','skin_at',(0,0,0),(1,0,0),(0,1,0))
 for nm,k,par,o,up in SCR: frame(par,'f_'+nm,o,up,(1,0,0) if up[0]==0 else (0,1,0))
@@ -47,7 +47,7 @@ def asm():
     J.append('joint lift_j = prismatic(holder.o, bearing.o, same_way: true, limit: 0..2 mm, at: 0 mm)'); fx('limit_plate','bearing.o','limit_plate.o')
     for i in '12': J.append(f'joint limit_spring_{i}_j = fixed(holder.ls_at, limit_spring_{i}.o, same_way: true)')
     J.append('joint screw_j = revolute(bearing.spin, screw.spin, same_way: true)')
-    for k in ('coupler','lock_1','lock_2','lock_3','lock_4','washer_low','washer_top','sleeve'): fx(k,'screw.o',k+'.o')
+    for k in ('coupler_low','coupler_up','star','lock_1','lock_2','lock_3','lock_4','washer_low','washer_top','sleeve'): fx(k,'screw.o',k+'.o')
     J.append('joint carriage_j = prismatic(holder.o, pusher.o, same_way: true, limit: 0..44 mm, at: 40 mm)')
     for k in ('nut_top','nut_low','spring','slide_1','slide_2'): fx(k,'pusher.o',k+'.o')
     J+=['joint end_knob_j = prismatic(pusher.o, knob_pusher.o, same_way: true, limit: 0..1 mm, at: 0 mm)','joint toe_j = revolute(holder.toe_at, clamp.turn, same_way: true, limit: 0..90 deg, at: 0 deg)',
@@ -58,7 +58,7 @@ def asm():
     J+=['joint tip_j = prismatic(barrel.down, tip.down, same_way: true, limit: 0..40 mm, at: 0 mm)','joint skin_j = prismatic(holder.skin_at, skin.slide, same_way: true, limit: -22..22 mm, at: 0 mm)']
     for nm,k,par,o,up in SCR: fx(nm,f'{par}.f_{nm}',nm+'.o')
     return '\n'.join(L+['  '+j for j in J]+['}'])+'\n'
-LOCAL={'limit_spring_1':201.15,'limit_spring_2':201.15,'henna':37,'henna_end':5}   # drawn from their own lower end, so the movie can shrink them
+LOCAL={'limit_spring_1':201.95,'limit_spring_2':201.95,'henna':37,'henna_end':5}   # drawn from their own lower end, so the movie can shrink them
 def write():
     for g in glob.glob(OUT+'/*.part.txt'): os.remove(g)
     for k,p in parts.items():

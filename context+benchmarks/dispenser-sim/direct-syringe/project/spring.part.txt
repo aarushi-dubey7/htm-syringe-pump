@@ -2,15 +2,15 @@ partdown 3
 part "Spring that takes up the play" {
   material "304 stainless"
   bought
-  designation "Small compression spring, 10 mm outside, about 20 N when squeezed to 3.5 mm"
+  designation "Small compression spring, 10 mm outside, about 20 N when squeezed to 3.8 mm"
   color "#9aa2a8"
-  sketch coil_1_plan on xz { outline = polygon([[37.9 mm, 111.6 mm], [37.7536 mm, 111.9536 mm], [37.4 mm, 112.1 mm], [37.0464 mm, 111.9536 mm], [36.9 mm, 111.6 mm], [37.0464 mm, 111.2464 mm], [37.4 mm, 111.1 mm], [37.7536 mm, 111.2464 mm]]) }
+  sketch coil_1_plan on xz { outline = polygon([[37.9 mm, 111.5 mm], [37.7536 mm, 111.8536 mm], [37.4 mm, 112 mm], [37.0464 mm, 111.8536 mm], [36.9 mm, 111.5 mm], [37.0464 mm, 111.1464 mm], [37.4 mm, 111 mm], [37.7536 mm, 111.1464 mm]]) }
   coil_1 = revolve(coil_1_plan, axis: y, at: 33 mm)
-  sketch coil_2_plan on xz { outline = polygon([[37.9 mm, 112.7 mm], [37.7536 mm, 113.0536 mm], [37.4 mm, 113.2 mm], [37.0464 mm, 113.0536 mm], [36.9 mm, 112.7 mm], [37.0464 mm, 112.3464 mm], [37.4 mm, 112.2 mm], [37.7536 mm, 112.3464 mm]]) }
+  sketch coil_2_plan on xz { outline = polygon([[37.9 mm, 112.9 mm], [37.7536 mm, 113.2536 mm], [37.4 mm, 113.4 mm], [37.0464 mm, 113.2536 mm], [36.9 mm, 112.9 mm], [37.0464 mm, 112.5464 mm], [37.4 mm, 112.4 mm], [37.7536 mm, 112.5464 mm]]) }
   coil_2 = revolve(coil_2_plan, axis: y, at: 33 mm)
-  sketch coil_3_plan on xz { outline = polygon([[37.9 mm, 113.8 mm], [37.7536 mm, 114.1536 mm], [37.4 mm, 114.3 mm], [37.0464 mm, 114.1536 mm], [36.9 mm, 113.8 mm], [37.0464 mm, 113.4464 mm], [37.4 mm, 113.3 mm], [37.7536 mm, 113.4464 mm]]) }
+  sketch coil_3_plan on xz { outline = polygon([[37.9 mm, 114.3 mm], [37.7536 mm, 114.6536 mm], [37.4 mm, 114.8 mm], [37.0464 mm, 114.6536 mm], [36.9 mm, 114.3 mm], [37.0464 mm, 113.9464 mm], [37.4 mm, 113.8 mm], [37.7536 mm, 113.9464 mm]]) }
   coil_3 = revolve(coil_3_plan, axis: y, at: 33 mm)
-  sketch core_plan on xz { outline = polygon([[37.3 mm, 111.6 mm], [37.5 mm, 111.6 mm], [37.5 mm, 113.8 mm], [37.3 mm, 113.8 mm]]) }
+  sketch core_plan on xz { outline = polygon([[37.3 mm, 111.5 mm], [37.5 mm, 111.5 mm], [37.5 mm, 114.3 mm], [37.3 mm, 114.3 mm]]) }
   core = revolve(core_plan, axis: y, at: 33 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

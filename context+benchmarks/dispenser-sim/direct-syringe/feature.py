@@ -171,7 +171,7 @@ def steps(p):
     L=[]
     for m,nm,k,a,why in p.ops:
         if why: L.append('            // '+why)
-        if p.k=='screw': s='rev(33, 0, threadPoints(91.6, 92, 110, 202.6))'
+        if p.k=='screw': s='rev(33, 0, threadPoints(95.5, 96, 107, 203.5))'
         elif p.k=='henna': s='cylz(0, 0, 11.9, 37, 37 + max(p.lift, 0.5))'
         else: s=f'{k}('+', '.join(pts(x) if isinstance(x,(list,tuple)) else E(x) for x in a)+')'
         L.append(f'            ["{m}", "{nm}", {s}],')
@@ -192,7 +192,7 @@ export const {name} = defineFeature(function(context is Context, id is Id, defin
 '''
 def write():
     S=PAR+[('lift','Pusher height above empty (0 to 44)',40.)]
-    lo={'sod':8,'fth':1,'pdd':8,'pdt':.8,'shaft':3,'rodc':0,'lift':0}; hi={'sod':18,'fth':4,'pdd':20,'pdt':4,'shaft':8,'rodc':.6,'lift':44}
+    lo={'fw':18,'stem':5,'sod':8,'fth':1,'pdd':8,'pdt':.8,'shaft':3,'rodc':0,'lift':0}; hi={'fw':30,'stem':14,'sod':18,'fth':4,'pdd':20,'pdt':4,'shaft':8,'rodc':.6,'lift':44}
     o=LIB.replace('@SIZES@',',\n'.join(f'        "{k}" : {n(v)}' for k,_,v in S))
     o=o.replace('@PRE@','\n'.join(f'        annotation {{ "Name" : "{t}" }}\n        isLength(definition.{k}, {{ (millimeter) : [{n(lo[k])}, {n(v)}, {n(hi[k])}] }} as LengthBoundSpec);' for k,t,v in S))
     i=2

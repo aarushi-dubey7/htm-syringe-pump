@@ -37,7 +37,7 @@ S.append({'title':'Blocked tip','duration':'7 s','camera':cam(28,176,120,'-24 de
  'steps':[chg(0,.05,'henna',scale=[1,1,.5]),drv(.6,2.4,'screw_j','-720 deg','Block the tip'),drv(1,2,'lift_j','1.5 mm'),
   *[chg(1,2,f'limit_spring_{i}',scale=[1,1,.915]) for i in '12'],drv(4,1.2,'screw_j','0 deg'),drv(4,1.2,'lift_j','0 mm'),*[chg(4,1.2,f'limit_spring_{i}',scale=[1,1,1]) for i in '12']],
  'electronics':{'sensors':{'up':{'joint':'lift_j'}},'loop':{'trip':'up > 0.5 mm'},'outputs':[
-  mark('Two springs',12,212,'hold the orange plate down with about 34 N'),mark('Stop switch',33,182,'lets go when the plate lifts, so the motor stops',y=-26),mark('Screw',33,160,'climbs because the pusher cannot move')]},
+  mark('Two springs',12,212,'hold the orange plate down with about 34 N'),mark('Stop switch',33,182,'lets go when the plate lifts about 0.2 mm, so the motor stops',y=-26),mark('Screw',33,160,'climbs because the pusher cannot move')]},
  'expect':['joint of lift_j under 0.2 mm']})
 S.append({'title':'Refill','duration':'11 s','camera':cam(6,98,330,'-32 deg','16 deg'),
  'joints':{'carriage_j':{**m,'start':'2 mm'}},

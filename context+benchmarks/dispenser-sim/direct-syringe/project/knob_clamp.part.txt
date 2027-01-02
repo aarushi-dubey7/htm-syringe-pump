@@ -31,7 +31,7 @@ part "Printed clamp knob" {
   groove_12 = cut(groove_12_plan, depth: 7.2 mm)
   sketch m3_plan on xy(111.1 mm) { outline = circle(d: 3.2 mm, center: [-18.5 mm, 0]) }
   m3 = cut(m3_plan, depth: 7.2 mm)
-  sketch m3_head_plan on xy(111.1 mm) { outline = circle(d: 5.7 mm, center: [-18.5 mm, 0]) }
+  sketch m3_head_plan on xy(111.1 mm) { outline = circle(d: 5.9 mm, center: [-18.5 mm, 0]) }
   m3_head = cut(m3_head_plan, depth: 3.1 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame f_clamp_screw = place(origin: [-18.5 mm, 0, 108 mm], z: [0, 0, 1], x: [1, 0, 0])
