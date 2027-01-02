@@ -1,0 +1,90 @@
+partdown 3
+part "Head plate C" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#e6dfd1"
+  sketch plan on xz(-28 mm) { outline = rect(150 mm, 228 mm, center: [-21 mm, 194 mm], corner: 5 mm) + rect(30 mm, 56 mm, center: [0, 62 mm], corner: 4 mm) }
+  back = extrude(plan, 6 mm)
+  sketch shelf_small_plan on xz(-23 mm) { outline = rect(28 mm, 4 mm, center: [32 mm, 160 mm]) }
+  shelf_small = extrude(shelf_small_plan, 37 mm)
+  sketch shelf_small_hole_plan on xy(162.01 mm) { outline = circle(d: 14 mm, center: [32 mm, 0]) }
+  shelf_small_hole = cut(shelf_small_hole_plan, depth: 4.02 mm)
+  sketch shelf_small_rod_plan on xy(162.01 mm) { outline = circle(d: 5.05 mm, center: [32 mm, 13 mm]) }
+  shelf_small_rod = cut(shelf_small_rod_plan, depth: 3.01 mm)
+  sketch top_small_plan on xz(-23 mm) { outline = rect(16 mm, 8 mm, center: [32 mm, 260 mm], corner: 1.5 mm) }
+  top_small = extrude(top_small_plan, 30 mm)
+  sketch top_small_screw_plan on xy(264.01 mm) { outline = circle(d: 6.3 mm, center: [32 mm, 0]) }
+  top_small_screw = cut(top_small_screw_plan, depth: 8.02 mm)
+  sketch top_small_rod_plan on xy(262 mm) { outline = circle(d: 5.05 mm, center: [32 mm, 13 mm]) }
+  top_small_rod = cut(top_small_rod_plan, depth: 6.01 mm)
+  sketch shelf_big_plan on xz(-23 mm) { outline = rect(28 mm, 4 mm, center: [-38 mm, 170 mm]) }
+  shelf_big = extrude(shelf_big_plan, 37 mm)
+  sketch shelf_big_hole_plan on xy(172.01 mm) { outline = circle(d: 14 mm, center: [-38 mm, 0]) }
+  shelf_big_hole = cut(shelf_big_hole_plan, depth: 4.02 mm)
+  sketch shelf_big_rod_plan on xy(172.01 mm) { outline = circle(d: 5.05 mm, center: [-38 mm, 13 mm]) }
+  shelf_big_rod = cut(shelf_big_rod_plan, depth: 3.01 mm)
+  sketch top_big_plan on xz(-23 mm) { outline = rect(16 mm, 8 mm, center: [-38 mm, 277 mm], corner: 1.5 mm) }
+  top_big = extrude(top_big_plan, 30 mm)
+  sketch top_big_screw_plan on xy(281.01 mm) { outline = circle(d: 6.3 mm, center: [-38 mm, 0]) }
+  top_big_screw = cut(top_big_screw_plan, depth: 8.02 mm)
+  sketch top_big_rod_plan on xy(279 mm) { outline = circle(d: 5.05 mm, center: [-38 mm, 13 mm]) }
+  top_big_rod = cut(top_big_rod_plan, depth: 6.01 mm)
+  sketch sad_s0_plan on xz(-23 mm) { outline = rect(12.8 mm, 8 mm, center: [0, 141 mm]) }
+  sad_s0 = extrude(sad_s0_plan, 20.5 mm)
+  sketch sad_s0_bore_plan on xy(145.01 mm) { outline = circle(d: 6.9 mm, center: [0, 0]) }
+  sad_s0_bore = cut(sad_s0_bore_plan, depth: 8.02 mm)
+  sketch sad_s1_plan on xz(-23 mm) { outline = rect(12.8 mm, 8 mm, center: [0, 188 mm]) }
+  sad_s1 = extrude(sad_s1_plan, 20.5 mm)
+  sketch sad_s1_bore_plan on xy(192.01 mm) { outline = circle(d: 6.9 mm, center: [0, 0]) }
+  sad_s1_bore = cut(sad_s1_bore_plan, depth: 8.02 mm)
+  sketch sad_b0_plan on xz(-23 mm) { outline = rect(23 mm, 8 mm, center: [-72 mm, 141 mm]) }
+  sad_b0 = extrude(sad_b0_plan, 20.5 mm)
+  sketch sad_b0_bore_plan on xy(145.01 mm) { outline = circle(d: 17.1 mm, center: [-72 mm, 0]) }
+  sad_b0_bore = cut(sad_b0_bore_plan, depth: 8.02 mm)
+  sketch sad_b1_plan on xz(-23 mm) { outline = rect(23 mm, 8 mm, center: [-72 mm, 199 mm]) }
+  sad_b1 = extrude(sad_b1_plan, 20.5 mm)
+  sketch sad_b1_bore_plan on xy(203.01 mm) { outline = circle(d: 17.1 mm, center: [-72 mm, 0]) }
+  sad_b1_bore = cut(sad_b1_bore_plan, depth: 8.02 mm)
+  sketch servo_low_plan on xz(-22 mm) { outline = rect(12.8 mm, 23.4 mm, center: [0, 54.5 mm]) }
+  servo_low = cut(servo_low_plan, depth: 6 mm)
+  sketch servo_top_plan on xz(-22 mm) { outline = rect(12.8 mm, 23.4 mm, center: [0, 100.5 mm]) }
+  servo_top = cut(servo_top_plan, depth: 6 mm)
+  sketch letter_plan on xz(-22 mm) { letter = text("C", height: 14 mm, font: bold, at: [-91 mm, 288 mm]) }
+  letter = extrude(letter_plan, 1 mm)
+  sketch name_plan on xz(-22 mm) { one = text("Small syringe refilled", height: 6 mm, font: bold, at: [-74 mm, 296.5 mm])
+      two = text("from a big one", height: 6 mm, font: bold, at: [-74 mm, 287 mm]) }
+  names = extrude(name_plan, 1 mm)
+  color letter "#26292c"
+  color names "#26292c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_skin = place(origin: [0, 0, -0.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame f_tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tip_henna = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tap_low = place(origin: [0, 0, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_plug_low = place(origin: [0, 0, 49 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_servo_low = place(origin: [0, 16 mm, 49 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame f_tap_top = place(origin: [0, 0, 95 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_plug_top = place(origin: [0, 0, 95 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_servo_top = place(origin: [0, 16 mm, 95 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame f_tube_low = place(origin: [0, 0, 62.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tube_top = place(origin: [0, 0, 108.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_link = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_neck = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_refill_tube = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_refill_henna = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_syringe_small = place(origin: [0, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_henna_small = place(origin: [0, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_arm_small = place(origin: [0, 0, 202 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_motor_small = place(origin: [32 mm, 0, 158 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_coupler_small = place(origin: [32 mm, 0, 165 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_screw_small = place(origin: [32 mm, 0, 173 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_rod_small = place(origin: [32 mm, 13 mm, 159 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_syringe_big = place(origin: [-72 mm, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_henna_big = place(origin: [-72 mm, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_arm_big = place(origin: [-72 mm, 0, 215 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_motor_big = place(origin: [-38 mm, 0, 168 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_coupler_big = place(origin: [-38 mm, 0, 175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_screw_big = place(origin: [-38 mm, 0, 183 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_rod_big = place(origin: [-38 mm, 13 mm, 169 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

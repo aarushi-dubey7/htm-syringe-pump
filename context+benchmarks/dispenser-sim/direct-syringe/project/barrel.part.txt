@@ -1,0 +1,18 @@
+partdown 3
+part "5 ml syringe barrel" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "5 ml luer lock syringe, 12 mm bore. Measure yours, brands differ. New one for each person"
+  color "#e4eef2"
+  sketch barrel_plan on xz { outline = polygon([[1.1 mm, 26 mm], [2 mm, 26 mm], [2.1 mm, 33.2 mm], [4.95 mm, 33.2 mm], [4.95 mm, 27 mm], [6.1 mm, 27 mm], [6.1 mm, 35 mm], [6.8 mm, 35 mm], [6.8 mm, 97 mm], [8 mm, 97 mm], [8 mm, 99.5 mm], [6.03 mm, 99.5 mm], [6.03 mm, 37 mm], [1.1 mm, 37 mm]]) }
+  barrel = revolve(barrel_plan, axis: y)
+  sketch flange_plan on xy(97 mm) { outline = rect(26 mm, 15 mm, center: [0, 0], corner: 5 mm) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch bore_plan on xy(99.6 mm) { outline = circle(d: 12.06 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 3.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame henna_at = place(origin: [0, 0, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame end_at = place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

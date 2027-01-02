@@ -1,0 +1,13 @@
+partdown 3
+part "10 ml syringe plunger" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "Comes with the 10 ml syringe"
+  color "#8b939a"
+  // z = 0 is the rubber's lower face. The disc ends level with the arm that pushes it.
+  sketch stem_half on xz { outline = polygon([[0, 6 mm], [2.5 mm, 6 mm], [2.5 mm, 79.5 mm], [10 mm, 79.5 mm], [10 mm, 81 mm], [0, 81 mm]]) }
+  stem = revolve(stem_half, axis: y)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,64 @@
+partdown 3
+part "Syringe scale" {
+  material "ABS"
+  bought
+  designation "Printed on the syringe"
+  color "#1d1f21"
+  sketch mark_0_plan on xy(37 mm) { outline = rect(3.6 mm, 0.95 mm, center: [-1.8 mm, -6.375 mm]) }
+  mark_0 = extrude(mark_0_plan, 0.3 mm)
+  sketch mark_1_plan on xy(38.751 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_1 = extrude(mark_1_plan, 0.3 mm)
+  sketch mark_2_plan on xy(40.502 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_2 = extrude(mark_2_plan, 0.3 mm)
+  sketch mark_3_plan on xy(42.253 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_3 = extrude(mark_3_plan, 0.3 mm)
+  sketch mark_4_plan on xy(44.004 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_4 = extrude(mark_4_plan, 0.3 mm)
+  sketch mark_5_plan on xy(45.755 mm) { outline = rect(3.6 mm, 0.95 mm, center: [-1.8 mm, -6.375 mm]) }
+  mark_5 = extrude(mark_5_plan, 0.3 mm)
+  sketch mark_6_plan on xy(47.506 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_6 = extrude(mark_6_plan, 0.3 mm)
+  sketch mark_7_plan on xy(49.257 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_7 = extrude(mark_7_plan, 0.3 mm)
+  sketch mark_8_plan on xy(51.008 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_8 = extrude(mark_8_plan, 0.3 mm)
+  sketch mark_9_plan on xy(52.759 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_9 = extrude(mark_9_plan, 0.3 mm)
+  sketch mark_10_plan on xy(54.51 mm) { outline = rect(3.6 mm, 0.95 mm, center: [-1.8 mm, -6.375 mm]) }
+  mark_10 = extrude(mark_10_plan, 0.3 mm)
+  sketch mark_11_plan on xy(56.261 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_11 = extrude(mark_11_plan, 0.3 mm)
+  sketch mark_12_plan on xy(58.012 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_12 = extrude(mark_12_plan, 0.3 mm)
+  sketch mark_13_plan on xy(59.763 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_13 = extrude(mark_13_plan, 0.3 mm)
+  sketch mark_14_plan on xy(61.514 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_14 = extrude(mark_14_plan, 0.3 mm)
+  sketch mark_15_plan on xy(63.265 mm) { outline = rect(3.6 mm, 0.95 mm, center: [-1.8 mm, -6.375 mm]) }
+  mark_15 = extrude(mark_15_plan, 0.3 mm)
+  sketch mark_16_plan on xy(65.016 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_16 = extrude(mark_16_plan, 0.3 mm)
+  sketch mark_17_plan on xy(66.767 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_17 = extrude(mark_17_plan, 0.3 mm)
+  sketch mark_18_plan on xy(68.518 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_18 = extrude(mark_18_plan, 0.3 mm)
+  sketch mark_19_plan on xy(70.269 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_19 = extrude(mark_19_plan, 0.3 mm)
+  sketch mark_20_plan on xy(72.02 mm) { outline = rect(3.6 mm, 0.95 mm, center: [-1.8 mm, -6.375 mm]) }
+  mark_20 = extrude(mark_20_plan, 0.3 mm)
+  sketch mark_21_plan on xy(73.771 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_21 = extrude(mark_21_plan, 0.3 mm)
+  sketch mark_22_plan on xy(75.522 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_22 = extrude(mark_22_plan, 0.3 mm)
+  sketch mark_23_plan on xy(77.273 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_23 = extrude(mark_23_plan, 0.3 mm)
+  sketch mark_24_plan on xy(79.024 mm) { outline = rect(2 mm, 0.95 mm, center: [-1 mm, -6.375 mm]) }
+  mark_24 = extrude(mark_24_plan, 0.3 mm)
+  sketch mark_25_plan on xy(80.775 mm) { outline = rect(3.6 mm, 0.95 mm, center: [-1.8 mm, -6.375 mm]) }
+  mark_25 = extrude(mark_25_plan, 0.3 mm)
+  sketch line_plan on xy(37 mm) { outline = rect(0.3 mm, 0.95 mm, center: [0, -6.375 mm]) }
+  line = extrude(line_plan, 44.075 mm)
+  sketch inside_plan on xy(97.1 mm) { outline = circle(d: 13.6 mm, center: [0, 0]) }
+  inside = cut(inside_plan, depth: 61.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

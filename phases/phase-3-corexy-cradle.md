@@ -6,7 +6,7 @@ _Dec 30, 2026 to now. **Current phase.** All results are simulated and nothing h
 
 A new machine, chosen on Dec 31 after comparing six types. A frame moves the nozzle over the hand, a cradle rolls the hand, and the nozzle leans to reach the curved sides.
 
-On Jan 1, the mechanical design was finished on the computer (CAD pack version 3). Nothing is built.
+On Jan 1, the mechanical design was finished on the computer (CAD pack version 3). Nothing is built. Later on Jan 1, the dispenser changed to a 5 mL syringe with no tap, and the old LK4 printer was dropped. CAD pack version 3 is older than that.
 
 ![The six machine types that were compared; the chosen one is top left](../context+benchmarks/images/six-machine-mockups.jpg)
 
@@ -16,11 +16,13 @@ On Jan 1, the mechanical design was finished on the computer (CAD pack version 3
 - Front hand and back hand are separate sessions, aimed at bridal henna.
 - The detailed 3D model and a first wiring draft are done.
 - About $170 in total was approved, but the parts list came out at about $246 to $324.
-- On Jan 1, the full machine came out at about $437 to $475, over the $200 cap. Dispenser round 3 is finished. It recommends a barrel with a turning tap, not confirmed. The head weighs about 1.55 kg, and a rerun barely changed line precision (simulated).
+- On Jan 1, the full machine came out at about $437 to $475, over the $200 cap set earlier. Later that day, the cost was about $478 for the machine plus about $35 for the syringe unit, before tax and shipping. Not decided.
+- Dispenser round 3 recommended a turning tap earlier on Jan 1. It was replaced by a 5 mL syringe with no tap, chosen in simulation. The head weighs about 1.55 kg, and a rerun barely changed line precision (simulated).
+- A smaller box is being considered. The pump could lie flat outside it with a Bowden tube. This is an idea, not confirmed.
 
 ## Next
 
-Pick a cost option before buying anything. Suggested: buy in stages, starting with a $122 henna test, not decided. The software plan is a draft awaiting review.
+Set the box size, and choose a small box or full bridal coverage. Hand test the 5 mL syringe pull-back. Confirm the controller boards, then set the budget. Pick a cost option before buying anything. The software plan is a draft awaiting review.
 
 ## Notes from this phase
 

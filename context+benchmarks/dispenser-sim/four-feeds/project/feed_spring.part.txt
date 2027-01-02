@@ -1,0 +1,9 @@
+partdown 3
+part "Spring that keeps the pump fed" {
+  material "304 stainless"
+  bought
+  designation "Long soft compression spring"
+  color "#9aa2a8"
+  coil = tube(along: helix(d: 10.5 mm, pitch: 3.914 mm, turns: 7, about: place(origin: [0, 0, -28.1 mm], z: [0, 0, 1])), d: 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Long sliding bearing" {
+  material "1018 steel"
+  bought
+  designation "LM6LUU long bearing, 6 x 12 x 35 mm"
+  color "#8b939a"
+  sketch shell_plan on xy(88 mm) { outline = circle(d: 12 mm, center: [42 mm, 18 mm]) }
+  shell = extrude(shell_plan, 35 mm)
+  sketch bore_plan on xy(123.1 mm) { outline = circle(d: 6.1 mm, center: [42 mm, 18 mm]) }
+  bore = cut(bore_plan, depth: 35.2 mm)
+  sketch groove_1_plan on xz(-18 mm) { outline = polygon([[47.6 mm, 91.5 mm], [48.1 mm, 91.5 mm], [48.1 mm, 92.6 mm], [47.6 mm, 92.6 mm]]) }
+  groove_1 = cut(groove_1_plan, axis: y, at: 42 mm)
+  sketch groove_2_plan on xz(-18 mm) { outline = polygon([[47.6 mm, 118.4 mm], [48.1 mm, 118.4 mm], [48.1 mm, 119.5 mm], [47.6 mm, 119.5 mm]]) }
+  groove_2 = cut(groove_2_plan, axis: y, at: 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

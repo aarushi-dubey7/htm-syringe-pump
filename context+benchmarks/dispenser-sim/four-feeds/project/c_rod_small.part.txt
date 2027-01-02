@@ -1,0 +1,10 @@
+partdown 3
+part "Guide rod" {
+  material "304 stainless"
+  bought
+  designation "5 mm steel rod"
+  color "#c5cbd0"
+  sketch rod_plan on xy(0) { outline = circle(d: 5 mm, center: [0, 0]) }
+  rod = extrude(rod_plan, 102.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

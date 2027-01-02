@@ -1,0 +1,11 @@
+partdown 3
+part "Henna in the syringe" {
+  material "Henna paste" (density: 1150 kg/m3)
+  made by "filled by hand"
+  color "#7a4a1e"
+  sketch henna_half on xz { outline = polygon([[0, 0], [7.2 mm, 0], [7.2 mm, 40 mm], [0, 40 mm]]) }
+  henna = revolve(henna_half, axis: y)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

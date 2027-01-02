@@ -1,5 +1,7 @@
 # Materials & Budget
 
+> **Updated late Jan 1, 2027:** the old Longer LK4 printer is no longer used, so its motors, board, bars, wheels and switches must be bought. The dispenser is a 5 mL syringe with no tap, so the syringe and tip list below applies. The costs in the notes below are older. The current figures are about $478 for the machine plus about $35 for the syringe unit, before tax and shipping, and about $427 to $439 for a cheaper version without the dispenser. Not decided. See the [Late Jan 1 update](09-corexy-cradle-design.md#late-jan-1-update).
+
 > **Updated Jan 1, 2027:** the full machine is now about $437 to $475, or $359 to $397 with supplies that may be at home. Both are over the $200 cap. Suggested: buy in stages, starting with a $122 henna test. Not decided, so hold off on buying. See the [Jan 1 update](09-corexy-cradle-design.md#jan-1-2027-update).
 
 > **Updated Dec 31, 2026:** the machine is now a [CoreXY frame with a rolling cradle](09-corexy-cradle-design.md). The budget is about $170 for everything, with a $200 hard cap, and it replaces the $60 cap below. The detailed parts list came out at about $246 to $324, so a cost option still has to be picked. Hold off on buying until then.

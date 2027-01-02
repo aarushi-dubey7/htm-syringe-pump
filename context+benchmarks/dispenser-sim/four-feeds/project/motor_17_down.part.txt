@@ -1,0 +1,13 @@
+partdown 3
+part "Pump motor (NEMA 17)" {
+  material "1018 steel"
+  bought
+  designation "NEMA 17 geared stepper motor"
+  color "#3b4045"
+  sketch body_plan on xy { outline = rect(42 mm, 42 mm, corner: 3 mm) }
+  body = extrude(body_plan, 34 mm, down: true)
+  sketch shaft_plan on xy(-0.5 mm) { outline = circle(d: 5 mm, center: [0, 0]) }
+  shaft = extrude(shaft_plan, 8.5 mm)
+  color shaft "#8b939a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

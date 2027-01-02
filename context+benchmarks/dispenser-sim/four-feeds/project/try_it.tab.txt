@@ -1,0 +1,3326 @@
+{
+ "title": "Try it",
+ "about": "Illustrated, not simulated: the line, the plunger travel and the rotor speed are exaggerated so you can see them.",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "illustrated",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "a_skin",
+   "a_tip",
+   "a_tip_henna",
+   "a_tap",
+   "a_plug",
+   "a_slug",
+   "a_servo",
+   "a_tube",
+   "a_feed",
+   "a_syringe",
+   "a_henna",
+   "a_arm",
+   "a_plunger",
+   "a_rubber",
+   "a_motor",
+   "a_coupler",
+   "a_screw",
+   "a_rod",
+   "b_skin",
+   "b_tip",
+   "b_tube",
+   "b_valve",
+   "b_henna_in",
+   "b_henna_out",
+   "b_seal",
+   "b_pin",
+   "b_henna_neck",
+   "b_crank",
+   "b_servo",
+   "b_feed",
+   "b_tip_end",
+   "b_tip_henna",
+   "b_syringe",
+   "b_henna",
+   "b_arm",
+   "b_plunger",
+   "b_rubber",
+   "b_motor",
+   "b_coupler",
+   "b_screw",
+   "b_rod",
+   "c_skin",
+   "c_tip",
+   "c_tip_henna",
+   "c_tap_low",
+   "c_plug_low",
+   "c_slug_low",
+   "c_servo_low",
+   "c_tap_top",
+   "c_plug_top",
+   "c_slug_top",
+   "c_servo_top",
+   "c_tube_low",
+   "c_tube_top",
+   "c_link",
+   "c_neck",
+   "c_refill_tube",
+   "c_refill_henna",
+   "c_syringe_small",
+   "c_henna_small",
+   "c_arm_small",
+   "c_plunger_small",
+   "c_rubber_small",
+   "c_motor_small",
+   "c_coupler_small",
+   "c_screw_small",
+   "c_rod_small",
+   "c_syringe_big",
+   "c_henna_big",
+   "c_arm_big",
+   "c_plunger_big",
+   "c_rubber_big",
+   "c_motor_big",
+   "c_coupler_big",
+   "c_screw_big",
+   "c_rod_big",
+   "e_skin",
+   "e_tip",
+   "e_tip_henna",
+   "e_pump",
+   "e_orbit",
+   "e_rotor",
+   "e_cup",
+   "e_shaft_seal",
+   "e_motor",
+   "e_feed_tube",
+   "e_feed_henna",
+   "e_syringe",
+   "e_henna",
+   "e_plunger",
+   "e_rubber",
+   "e_spring",
+   "e_cap"
+  ]
+ },
+ "joints": {
+  "a_arm_j": {
+   "friction": "15 N",
+   "sound": "motor"
+  },
+  "b_arm_j": {
+   "friction": "15 N",
+   "sound": "motor"
+  },
+  "c_arm_small_j": {
+   "friction": "15 N",
+   "sound": "motor"
+  },
+  "c_arm_big_j": {
+   "friction": "15 N",
+   "sound": "motor"
+  },
+  "e_plunger_j": {
+   "friction": "15 N",
+   "sound": "plain"
+  },
+  "a_skin_j": {
+   "friction": "3 N",
+   "start": "22 mm",
+   "sound": "plain"
+  },
+  "b_skin_j": {
+   "friction": "3 N",
+   "start": "22 mm",
+   "sound": "plain"
+  },
+  "c_skin_j": {
+   "friction": "3 N",
+   "start": "22 mm",
+   "sound": "plain"
+  },
+  "e_skin_j": {
+   "friction": "3 N",
+   "start": "22 mm",
+   "sound": "plain"
+  },
+  "b_pin_j": {
+   "friction": "3 N",
+   "sound": "motor"
+  },
+  "a_plug_j": {
+   "friction": "0.05 N·m",
+   "sound": "motor"
+  },
+  "c_plug_low_j": {
+   "friction": "0.05 N·m",
+   "sound": "motor"
+  },
+  "c_plug_top_j": {
+   "friction": "0.05 N·m",
+   "sound": "motor"
+  },
+  "e_orbit_j": {
+   "friction": "0.02 N·m",
+   "sound": "motor"
+  }
+ },
+ "scenes": [
+  {
+   "title": "A Turning tap",
+   "duration": "8 s",
+   "camera": {
+    "from": [
+     "14 deg",
+     "7 deg"
+    ],
+    "at": [
+     "-226 mm",
+     "0 mm",
+     "134 mm"
+    ],
+    "span": "400 mm"
+   },
+   "joints": {
+    "a_plug_j": {
+     "friction": "0.05 N·m",
+     "sound": "motor",
+     "start": "90 deg"
+    }
+   },
+   "props": {
+    "a_line": {
+     "on": "a_skin",
+     "at": [
+      "-22 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "20.0 mm",
+         0,
+         0
+        ],
+        [
+         "40 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "a_tail": {
+     "on": "a_skin",
+     "at": [
+      "18 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "2.0 mm",
+         0,
+         0
+        ],
+        [
+         "4 mm",
+         0,
+         0
+        ]
+       ],
+       "d": [
+        "1.8 mm",
+        "1.1 mm",
+        "0.4 mm"
+       ],
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "a_flow": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-240 mm",
+         "-0.2 mm",
+         "144 mm"
+        ],
+        [
+         "-240 mm",
+         "-0.2 mm",
+         "106 mm"
+        ],
+        [
+         "-240 mm",
+         "-0.2 mm",
+         "76 mm"
+        ],
+        [
+         "-240 mm",
+         "-0.2 mm",
+         "46 mm"
+        ],
+        [
+         "-240 mm",
+         "-0.2 mm",
+         "24 mm"
+        ]
+       ],
+       "d": "1.6 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_valve",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_in",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_out",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_seal",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_neck",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_crank",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_servo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_feed",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_end",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_coupler",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_rod",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tap_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plug_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_slug_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_servo_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tap_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plug_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_slug_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_servo_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tube_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tube_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_link",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_neck",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_refill_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_refill_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_syringe_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_henna_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_arm_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plunger_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rubber_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_motor_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_coupler_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_screw_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rod_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_syringe_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_henna_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_arm_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plunger_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rubber_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_motor_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_coupler_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_screw_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rod_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_pump",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_orbit",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_rotor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_cup",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_shaft_seal",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_feed_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_feed_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_spring",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_cap",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.6 s",
+     "drive": "a_plug_j",
+     "to": "0 deg",
+     "hold": "999 s",
+     "button": "Draw a line"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.2 s",
+     "change": "a_flow",
+     "opacity": 1
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "drive": "a_arm_j",
+     "to": "34 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "change": "a_henna",
+     "scale": [
+      1,
+      1,
+      0.7391
+     ]
+    },
+    {
+     "t": "1 s",
+     "for": "4.4 s",
+     "drive": "a_skin_j",
+     "to": "-22 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "change": "a_line",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "5 s",
+     "for": "0.4 s",
+     "drive": "a_plug_j",
+     "to": "90 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "5 s",
+     "for": "0.2 s",
+     "change": "a_flow",
+     "opacity": 0
+    },
+    {
+     "t": "5 s",
+     "for": "0.4 s",
+     "change": "a_tail",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "3.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-236 mm",
+       "0 mm",
+       "58 mm"
+      ],
+      "span": "150 mm"
+     }
+    },
+    {
+     "t": "6.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-226 mm",
+       "0 mm",
+       "134 mm"
+      ],
+      "span": "400 mm"
+     }
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "tap": {
+      "joint": "a_plug_j"
+     }
+    },
+    "loop": {
+     "open": "tap < 20 deg"
+    },
+    "outputs": [
+     {
+      "mark": "Motor",
+      "at": [
+       "-195 mm",
+       "-24 mm",
+       "149 mm"
+      ],
+      "text": "turns the screw, which lowers the arm"
+     },
+     {
+      "mark": "Syringe",
+      "at": [
+       "-250 mm",
+       "-6 mm",
+       "166 mm"
+      ],
+      "text": "holds the henna"
+     },
+     {
+      "mark": "Tap",
+      "at": [
+       "-252 mm",
+       "-6 mm",
+       "65 mm"
+      ],
+      "text": "OPEN: henna runs through",
+      "when": "open"
+     },
+     {
+      "mark": "Tap",
+      "at": [
+       "-252 mm",
+       "-6 mm",
+       "65 mm"
+      ],
+      "text": "SHUT: a quarter turn blocks it",
+      "when": "not(open)"
+     },
+     {
+      "mark": "Tip",
+      "at": [
+       "-244 mm",
+       "-6 mm",
+       "28 mm"
+      ],
+      "text": "leaves a small tail at the end"
+     }
+    ]
+   },
+   "expect": [
+    "joint of a_plug_j over 80 deg"
+   ]
+  },
+  {
+   "title": "B Pull-back valve",
+   "duration": "8 s",
+   "camera": {
+    "from": [
+     "14 deg",
+     "7 deg"
+    ],
+    "at": [
+     "-98 mm",
+     "0 mm",
+     "134 mm"
+    ],
+    "span": "400 mm"
+   },
+   "joints": {
+    "b_pin_j": {
+     "friction": "3 N",
+     "sound": "motor",
+     "start": "3.6 mm"
+    }
+   },
+   "props": {
+    "b_line": {
+     "on": "b_skin",
+     "at": [
+      "-22 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "20.0 mm",
+         0,
+         0
+        ],
+        [
+         "40 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "b_flow": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-112 mm",
+         "-0.2 mm",
+         "144 mm"
+        ],
+        [
+         "-112 mm",
+         "-0.2 mm",
+         "106 mm"
+        ],
+        [
+         "-112 mm",
+         "-0.2 mm",
+         "78 mm"
+        ]
+       ],
+       "d": "1.6 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    },
+    "b_flow_low": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-112 mm",
+         "-0.2 mm",
+         "58 mm"
+        ],
+        [
+         "-112 mm",
+         "-0.2 mm",
+         "41 mm"
+        ],
+        [
+         "-112 mm",
+         "-0.2 mm",
+         "24 mm"
+        ]
+       ],
+       "d": "1.6 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tap",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plug",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_slug",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_servo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_feed",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_coupler",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_rod",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tap_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plug_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_slug_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_servo_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tap_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plug_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_slug_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_servo_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tube_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tube_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_link",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_neck",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_refill_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_refill_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_syringe_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_henna_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_arm_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plunger_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rubber_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_motor_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_coupler_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_screw_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rod_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_syringe_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_henna_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_arm_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plunger_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rubber_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_motor_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_coupler_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_screw_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rod_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_pump",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_orbit",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_rotor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_cup",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_shaft_seal",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_feed_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_feed_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_spring",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_cap",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_end",
+     "scale": [
+      1,
+      1,
+      0.03
+     ]
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.35 s",
+     "drive": "b_pin_j",
+     "to": "3 mm",
+     "hold": "999 s",
+     "button": "Draw a line"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.35 s",
+     "change": "b_tip_end",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "0.65 s",
+     "for": "0.35 s",
+     "drive": "b_pin_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "0.2 s",
+     "change": "b_flow",
+     "opacity": 1
+    },
+    {
+     "t": "1 s",
+     "for": "0.2 s",
+     "change": "b_flow_low",
+     "opacity": 1
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "drive": "b_arm_j",
+     "to": "34 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "change": "b_henna",
+     "scale": [
+      1,
+      1,
+      0.7391
+     ]
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "drive": "b_skin_j",
+     "to": "-18 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "change": "b_line",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "4.9 s",
+     "for": "0.2 s",
+     "change": "b_flow",
+     "opacity": 0
+    },
+    {
+     "t": "4.9 s",
+     "for": "0.2 s",
+     "change": "b_flow_low",
+     "opacity": 0
+    },
+    {
+     "t": "5 s",
+     "for": "0.5 s",
+     "drive": "b_pin_j",
+     "to": "3 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.6 s",
+     "drive": "b_pin_j",
+     "to": "3.6 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.6 s",
+     "change": "b_tip_end",
+     "scale": [
+      1,
+      1,
+      0.03
+     ]
+    },
+    {
+     "t": "3.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-104 mm",
+       "0 mm",
+       "56 mm"
+      ],
+      "span": "130 mm"
+     }
+    },
+    {
+     "t": "7 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-98 mm",
+       "0 mm",
+       "134 mm"
+      ],
+      "span": "400 mm"
+     }
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "pin": {
+      "joint": "b_pin_j"
+     }
+    },
+    "loop": {
+     "shut": "pin > 2.9 mm"
+    },
+    "outputs": [
+     {
+      "mark": "Motor",
+      "at": [
+       "-67 mm",
+       "-24 mm",
+       "149 mm"
+      ],
+      "text": "turns the screw, which lowers the arm"
+     },
+     {
+      "mark": "Syringe",
+      "at": [
+       "-122 mm",
+       "-6 mm",
+       "166 mm"
+      ],
+      "text": "holds the henna"
+     },
+     {
+      "mark": "Blue pin",
+      "at": [
+       "-126 mm",
+       "-6 mm",
+       "65 mm"
+      ],
+      "text": "OPEN: henna flows around its thin neck",
+      "when": "not(shut)"
+     },
+     {
+      "mark": "Blue pin",
+      "at": [
+       "-126 mm",
+       "-6 mm",
+       "65 mm"
+      ],
+      "text": "PULLED BACK: shuts and sucks henna up",
+      "when": "shut"
+     },
+     {
+      "mark": "Tip",
+      "at": [
+       "-116 mm",
+       "-6 mm",
+       "28 mm"
+      ],
+      "text": "stops with a clean end"
+     }
+    ]
+   },
+   "expect": [
+    "joint of b_pin_j over 3.4 mm"
+   ]
+  },
+  {
+   "title": "C Small + big syringe",
+   "duration": "14 s",
+   "camera": {
+    "from": [
+     "14 deg",
+     "7 deg"
+    ],
+    "at": [
+     "58 mm",
+     "0 mm",
+     "154 mm"
+    ],
+    "span": "470 mm"
+   },
+   "joints": {
+    "c_plug_low_j": {
+     "friction": "0.05 N·m",
+     "sound": "motor",
+     "start": "90 deg"
+    }
+   },
+   "props": {
+    "c_line": {
+     "on": "c_skin",
+     "at": [
+      "-22 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "20.0 mm",
+         0,
+         0
+        ],
+        [
+         "40 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "c_tail": {
+     "on": "c_skin",
+     "at": [
+      "18 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "1.75 mm",
+         0,
+         0
+        ],
+        [
+         "3.5 mm",
+         0,
+         0
+        ]
+       ],
+       "d": [
+        "1.8 mm",
+        "1.1 mm",
+        "0.4 mm"
+       ],
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "c_flow": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "78 mm",
+         "-0.2 mm",
+         "166 mm"
+        ],
+        [
+         "78 mm",
+         "-0.2 mm",
+         "116 mm"
+        ],
+        [
+         "78 mm",
+         "-0.2 mm",
+         "66 mm"
+        ],
+        [
+         "78 mm",
+         "-0.2 mm",
+         "24 mm"
+        ]
+       ],
+       "d": "1.5 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    },
+    "c_refill": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "6 mm",
+         "-0.2 mm",
+         "166 mm"
+        ],
+        [
+         "6 mm",
+         "-0.2 mm",
+         "135 mm"
+        ],
+        [
+         "13 mm",
+         "-0.2 mm",
+         "118 mm"
+        ],
+        [
+         "30 mm",
+         "-0.2 mm",
+         "111 mm"
+        ],
+        [
+         "53 mm",
+         "-0.2 mm",
+         "111 mm"
+        ],
+        [
+         "74 mm",
+         "-0.2 mm",
+         "111 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    },
+    "c_refill_up": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "78 mm",
+         "-0.2 mm",
+         "115 mm"
+        ],
+        [
+         "78 mm",
+         "-0.2 mm",
+         "136 mm"
+        ],
+        [
+         "78 mm",
+         "-0.2 mm",
+         "156 mm"
+        ]
+       ],
+       "d": "1.5 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tap",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plug",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_slug",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_servo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_feed",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_coupler",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_rod",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_valve",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_in",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_out",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_seal",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_neck",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_crank",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_servo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_feed",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_end",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_coupler",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_rod",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_pump",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_orbit",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_rotor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_cup",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_shaft_seal",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_feed_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_feed_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_spring",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "e_cap",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.6 s",
+     "drive": "c_plug_low_j",
+     "to": "0 deg",
+     "hold": "999 s",
+     "button": "Draw a line"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.2 s",
+     "change": "c_flow",
+     "opacity": 1
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "drive": "c_arm_small_j",
+     "to": "6 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "change": "c_henna_small",
+     "scale": [
+      1,
+      1,
+      0.25
+     ]
+    },
+    {
+     "t": "1 s",
+     "for": "4.4 s",
+     "drive": "c_skin_j",
+     "to": "-22 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "4 s",
+     "change": "c_line",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "5 s",
+     "for": "0.2 s",
+     "change": "c_flow",
+     "opacity": 0
+    },
+    {
+     "t": "5 s",
+     "for": "0.4 s",
+     "drive": "c_plug_low_j",
+     "to": "90 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "5 s",
+     "for": "0.4 s",
+     "change": "c_tail",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "7 s",
+     "for": "0.6 s",
+     "drive": "c_plug_top_j",
+     "to": "90 deg",
+     "hold": "999 s",
+     "button": "Refill the small syringe"
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.2 s",
+     "change": "c_refill",
+     "opacity": 1
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.2 s",
+     "change": "c_refill_up",
+     "opacity": 1
+    },
+    {
+     "t": "7.7 s",
+     "for": "3.5 s",
+     "drive": "c_arm_small_j",
+     "to": "40 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "7.7 s",
+     "for": "3.5 s",
+     "change": "c_henna_small",
+     "scale": [
+      1,
+      1,
+      1.6667
+     ]
+    },
+    {
+     "t": "7.7 s",
+     "for": "3.5 s",
+     "drive": "c_arm_big_j",
+     "to": "30.3 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "7.7 s",
+     "for": "3.5 s",
+     "change": "c_henna_big",
+     "scale": [
+      1,
+      1,
+      0.8912
+     ]
+    },
+    {
+     "t": "11.2 s",
+     "for": "0.2 s",
+     "change": "c_refill",
+     "opacity": 0
+    },
+    {
+     "t": "11.2 s",
+     "for": "0.2 s",
+     "change": "c_refill_up",
+     "opacity": 0
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.6 s",
+     "drive": "c_plug_top_j",
+     "to": "0 deg",
+     "hold": "999 s"
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "top": {
+      "joint": "c_plug_top_j"
+     },
+     "low": {
+      "joint": "c_plug_low_j"
+     }
+    },
+    "loop": {
+     "fill": "top > 70 deg",
+     "feed": "top < 20 deg",
+     "open": "low < 20 deg"
+    },
+    "outputs": [
+     {
+      "mark": "Big syringe",
+      "at": [
+       "-4 mm",
+       "-6 mm",
+       "181 mm"
+      ],
+      "text": "stores most of the henna"
+     },
+     {
+      "mark": "Small syringe",
+      "at": [
+       "81 mm",
+       "-6 mm",
+       "198 mm"
+      ],
+      "text": "thin, so it meters finely"
+     },
+     {
+      "mark": "Top tap",
+      "at": [
+       "66 mm",
+       "-6 mm",
+       "111 mm"
+      ],
+      "text": "joins big to small: REFILLING",
+      "when": "fill"
+     },
+     {
+      "mark": "Top tap",
+      "at": [
+       "66 mm",
+       "-6 mm",
+       "111 mm"
+      ],
+      "text": "joins small to tip",
+      "when": "feed"
+     },
+     {
+      "mark": "Low tap",
+      "at": [
+       "66 mm",
+       "-6 mm",
+       "65 mm"
+      ],
+      "text": "OPEN: drawing",
+      "when": "open"
+     },
+     {
+      "mark": "Low tap",
+      "at": [
+       "66 mm",
+       "-6 mm",
+       "65 mm"
+      ],
+      "text": "SHUT",
+      "when": "not(open)"
+     }
+    ]
+   },
+   "expect": [
+    "joint of c_plug_top_j under 5 deg",
+    "joint of c_plug_low_j over 80 deg"
+   ]
+  },
+  {
+   "title": "E Twisting-rotor pump",
+   "duration": "8 s",
+   "camera": {
+    "from": [
+     "14 deg",
+     "7 deg"
+    ],
+    "at": [
+     "218 mm",
+     "0 mm",
+     "134 mm"
+    ],
+    "span": "400 mm"
+   },
+   "props": {
+    "e_line": {
+     "on": "e_skin",
+     "at": [
+      "-22 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "19.5 mm",
+         0,
+         0
+        ],
+        [
+         "39 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "e_tail": {
+     "on": "e_skin",
+     "at": [
+      "17 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "2.5 mm",
+         0,
+         0
+        ],
+        [
+         "5 mm",
+         0,
+         0
+        ]
+       ],
+       "d": [
+        "1.8 mm",
+        "1.1 mm",
+        "0.4 mm"
+       ],
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "e_flow": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "180 mm",
+         "-0.2 mm",
+         "166 mm"
+        ],
+        [
+         "180 mm",
+         "-0.2 mm",
+         "129 mm"
+        ],
+        [
+         "187 mm",
+         "-0.2 mm",
+         "113 mm"
+        ],
+        [
+         "204 mm",
+         "-0.2 mm",
+         "106 mm"
+        ],
+        [
+         "228 mm",
+         "-0.2 mm",
+         "106 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    },
+    "e_flow_low": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "238 mm",
+         "-0.2 mm",
+         "52 mm"
+        ],
+        [
+         "238 mm",
+         "-0.2 mm",
+         "36 mm"
+        ],
+        [
+         "238 mm",
+         "-0.2 mm",
+         "24 mm"
+        ]
+       ],
+       "d": "1.6 mm",
+       "flow": "25 mm/s",
+       "finish": "gloss",
+       "color": "#a8713a",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tap",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plug",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_slug",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_servo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_feed",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_coupler",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "a_rod",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_valve",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_in",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_out",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_seal",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_neck",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_crank",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_servo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_feed",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_end",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_syringe",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_plunger",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_rubber",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_coupler",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_rod",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_skin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tip",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tip_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tap_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plug_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_slug_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_servo_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tap_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plug_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_slug_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_servo_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tube_low",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_tube_top",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_link",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_neck",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_refill_tube",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_refill_henna",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_syringe_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_henna_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_arm_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plunger_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rubber_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_motor_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_coupler_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_screw_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rod_small",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_syringe_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_henna_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_arm_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_plunger_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rubber_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_motor_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_coupler_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_screw_big",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "c_rod_big",
+     "opacity": 0
+    },
+    {
+     "t": "0.6 s",
+     "for": "4 s",
+     "drive": "e_orbit_j",
+     "to": "-684 deg",
+     "hold": "999 s",
+     "button": "Draw a line"
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.2 s",
+     "change": "e_flow",
+     "opacity": 1
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.2 s",
+     "change": "e_flow_low",
+     "opacity": 1
+    },
+    {
+     "t": "0.6 s",
+     "for": "4 s",
+     "drive": "e_plunger_j",
+     "to": "34 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.6 s",
+     "for": "4 s",
+     "change": "e_henna",
+     "scale": [
+      1,
+      1,
+      0.85
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "4 s",
+     "change": "e_spring",
+     "scale": [
+      1,
+      1,
+      1.2083
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "4.5 s",
+     "drive": "e_skin_j",
+     "to": "-22 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.6 s",
+     "for": "4 s",
+     "change": "e_line",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.2 s",
+     "change": "e_flow",
+     "opacity": 0
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.2 s",
+     "change": "e_flow_low",
+     "opacity": 0
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.5 s",
+     "change": "e_tail",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "1.2 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "238 mm",
+       "0 mm",
+       "78 mm"
+      ],
+      "span": "190 mm"
+     }
+    },
+    {
+     "t": "5.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "218 mm",
+       "0 mm",
+       "134 mm"
+      ],
+      "span": "400 mm"
+     }
+    }
+   ],
+   "electronics": {
+    "outputs": [
+     {
+      "mark": "Feed syringe",
+      "at": [
+       "170 mm",
+       "-6 mm",
+       "171 mm"
+      ],
+      "text": "a spring pushes henna toward the pump"
+     },
+     {
+      "mark": "Motor",
+      "at": [
+       "238 mm",
+       "-24 mm",
+       "151 mm"
+      ],
+      "text": "only turns the rotor"
+     },
+     {
+      "mark": "Rotor",
+      "at": [
+       "224 mm",
+       "-6 mm",
+       "78 mm"
+      ],
+      "text": "each turn carries pockets of henna down"
+     },
+     {
+      "mark": "Tip",
+      "at": [
+       "234 mm",
+       "-6 mm",
+       "28 mm"
+      ],
+      "text": "flow depends on rotor speed"
+     }
+    ]
+   },
+   "expect": []
+  }
+ ]
+}

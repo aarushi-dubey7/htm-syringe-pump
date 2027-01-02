@@ -1,27 +1,31 @@
 # Open Questions & Next Steps
 
-_Updated Jan 1, 2027, for the [CoreXY + rolling cradle](09-corexy-cradle-design.md). Dispenser round 3 and the CAD pack were finished on Jan 1, see [day 4](../Build%20Logs/Day-work/day4.md)._
+_Updated late Jan 1, 2027, for the [CoreXY + rolling cradle](09-corexy-cradle-design.md). The dispenser is now a 5 mL syringe with no tap, see [day 4](../Build%20Logs/Day-work/day4.md). The steps below replace the earlier list, which is kept in [09](09-corexy-cradle-design.md#jan-1-2027-update)._
 
 ## Next steps
 
-1. Pick a cost option. The full machine is about $437 to $475, over the $200 cap. Suggested: buy in stages, starting with a $122 henna test. See [Jan 1 update](09-corexy-cradle-design.md#jan-1-2027-update).
-2. Confirm the dispenser. Round 3 recommends a 10 cc barrel with a turning tap, not confirmed. Confirm the syringe and the turning tap. See [round 3](dispenser-sim/v3/DESIGNS.md).
-3. Measure henna stiffness, the biggest unknown. Push real henna through an 18G tip with the syringe standing on a kitchen scale, to replace the guessed paste values.
-4. Measure the old printer. The CAD sizes marked "Measure first" depend on it. Check the label on the LK4's control board, and measure how much its nozzle wobbles, with nothing taken apart. See [cad-pack](cad-pack/README.md).
-5. Run each LK4 motor from the printer's screen and note any that skip or grind.
-6. Bench test the relay (four tests) and the tap before any hand goes in.
-7. Find out the phone model, and whether a spare laptop can run Linux. The software plan needs Linux for Klipper.
-8. Film a resting hand from above for 3 minutes beside a ruler.
-9. Review the software plan, which is a draft.
-10. Buy parts only after the cost option is picked.
+1. Set the box size. The upright pump is 206 mm tall and does not fit a small box. Sizes asked about so far: 7.5 x 10 in, then 7.5 wide x 14 long x 7 high. Try them as a cardboard box first. See [09](09-corexy-cradle-design.md#late-jan-1-update).
+2. Choose a small box (Bowden layout, pump outside) or full bridal coverage. See [10, section 7](10-design-evolution.md#7-a-smaller-box-being-decided).
+3. Hand test a 5 mL syringe pull-back. Use a short test strip for each filling. Check for sticking, because a late pull-back cancels the gain over a tap. See [direct-syringe](dispenser-sim/direct-syringe/README.md).
+4. Confirm the controller boards. The recommended choice is a FYSETC E4 running FluidNC, with a Pico. Not chosen, and nothing is bought.
+5. Set the budget. About $478 for the machine plus about $35 for the syringe unit, before tax and shipping. A cheaper version without the dispenser is about $427 to $439. Not decided. Pick a cost option before buying anything. See [Late Jan 1 update](09-corexy-cradle-design.md#late-jan-1-update).
+6. Film a resting hand from above for 3 minutes beside a ruler.
+7. Measure the real 5 mL syringe before printing. The sizes in the direct-syringe folder are typical ones.
+8. Measure henna stiffness, the biggest unknown. Push real henna through an 18G tip with the syringe standing on a kitchen scale, to replace the guessed paste values.
+9. Bench test the relay (four tests) before any hand goes in.
 
 ## Open questions
 
+- Box size, and whether the pump can sit outside the box.
+- Small box with a pump outside, or full bridal coverage? The small box is simulated at 43 to 45% of the hand, against 85 to 87%.
+- Which camera sees the whole hand?
+- Does the plunger stick, and does the pull-back land in time on a real syringe?
+- Is the overload trip near 34 to 36 N, and does normal pushing stay well below it?
 - How long does real henna take to start and stop flowing?
 - How much does a loaded cradle sag and twist?
-- Can the old printer's board and motors all be reused? The plan uses one of its motors for the pump, in place of the 28BYJ-48.
 - Can the fingertips (43% reached) and hand edges (62%) be improved, or should designs avoid them?
 - Who will do the safety check before the machine touches anyone's skin?
+- Replaced: "Can the old printer's board and motors all be reused?" The LK4 is no longer used, so its motors, board, bars, wheels and switches must be replaced.
 - What is causing the SO-ARM101 teleop or voltage issue? It no longer blocks the machine.
 
 ## Benchmarks to record (fill in as measured)
@@ -33,5 +37,6 @@ _Updated Jan 1, 2027, for the [CoreXY + rolling cradle](09-corexy-cradle-design.
 | Line width (18G / 20G / 22G) | 0.5–1 mm | — |
 | Start delay after PUSH | minimal | — |
 | Ooze after STOP (with/without retraction) | none | — |
-| LK4 nozzle wobble | as small as possible | — |
+| Pull-back tail with no tap | as small as possible | — (0.04 mm simulated) |
+| LK4 nozzle wobble | as small as possible | — (LK4 no longer used, row kept) |
 | Repeatability, same drawing twice | ≤0.5 mm | — (0.45 mm simulated) |

@@ -1,0 +1,13 @@
+partdown 3
+part "Small motor (NEMA 11)" {
+  material "1018 steel"
+  bought
+  designation "NEMA 11 stepper motor, 28 x 28 x 32 mm"
+  color "#3b4045"
+  sketch body_plan on xy { outline = rect(28 mm, 28 mm, corner: 3 mm) }
+  body = extrude(body_plan, 32 mm, down: true)
+  sketch shaft_plan on xy(-0.5 mm) { outline = circle(d: 5 mm, center: [0, 0]) }
+  shaft = extrude(shaft_plan, 15 mm)
+  color shaft "#8b939a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

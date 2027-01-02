@@ -1,0 +1,10 @@
+partdown 3
+part "Henna in the tap" {
+  material "Henna paste" (density: 1150 kg/m3)
+  made by "filled by hand"
+  color "#7a4a1e"
+  flow = tube(along: [[0, 0, 7.7 mm], [0, 0, -7.7 mm]], d: 2.96 mm)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

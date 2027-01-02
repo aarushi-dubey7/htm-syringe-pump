@@ -1,0 +1,14 @@
+partdown 3
+part "M2 x 5 screw" {
+  material "304 stainless"
+  bought
+  designation "M2 x 5 mm socket head screw"
+  color "#4a4f54"
+  sketch head_plan on xy(0) { outline = circle(d: 3.8 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2 mm)
+  sketch shank_plan on xy(-5 mm) { outline = circle(d: 1.9 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 5.1 mm)
+  sketch key_plan on xy(2.1 mm) { outline = move(ngon(6, across: 1.5 mm), by: [0, 0]) }
+  key = cut(key_plan, depth: 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

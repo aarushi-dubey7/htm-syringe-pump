@@ -1,0 +1,12 @@
+partdown 3
+part "Wide M3 washer" {
+  material "304 stainless"
+  bought
+  designation "Wide M3 washer, 9 mm across, 0.8 mm thick"
+  color "#b9c0c5"
+  sketch washer_plan on xy(0) { outline = circle(d: 9 mm, center: [0, 0]) }
+  washer = extrude(washer_plan, 0.8 mm)
+  sketch bore_plan on xy(0.9 mm) { outline = circle(d: 3.2 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
