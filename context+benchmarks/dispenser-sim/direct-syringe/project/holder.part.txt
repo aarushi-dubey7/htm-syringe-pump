@@ -1,0 +1,69 @@
+partdown 3
+part "Printed holder" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  color "#e6dfd1"
+  sketch plan on xz(-31.5 mm) { outline = rect(80 mm, 130 mm, center: [16 mm, 121 mm], corner: 4 mm) - rect(22 mm, 58 mm, center: [-1 mm, 139 mm], corner: 4 mm) - rect(28 mm, 54 mm, center: [33 mm, 143 mm], corner: 4 mm) }
+  back = extrude(plan, 5 mm)
+  // The motor hangs under this shelf.
+  sketch motor_shelf_plan on xy(77 mm) { outline = rect(44 mm, 49 mm, center: [33 mm, 2.5 mm]) }
+  motor_shelf = extrude(motor_shelf_plan, 6 mm, down: true)
+  sketch motor_hole_plan on xy(77.1 mm) { outline = circle(d: 23 mm, center: [33 mm, 0]) }
+  motor_hole = cut(motor_hole_plan, depth: 6.2 mm)
+  sketch motor_screw0_plan on xy(77.1 mm) { outline = circle(d: 3.4 mm, center: [17.5 mm, -15.5 mm]) }
+  motor_screw0 = cut(motor_screw0_plan, depth: 6.2 mm)
+  sketch motor_screw1_plan on xy(77.1 mm) { outline = circle(d: 3.4 mm, center: [48.5 mm, -15.5 mm]) }
+  motor_screw1 = cut(motor_screw1_plan, depth: 6.2 mm)
+  sketch motor_screw2_plan on xy(77.1 mm) { outline = circle(d: 3.4 mm, center: [17.5 mm, 15.5 mm]) }
+  motor_screw2 = cut(motor_screw2_plan, depth: 6.2 mm)
+  sketch motor_screw3_plan on xy(77.1 mm) { outline = circle(d: 3.4 mm, center: [48.5 mm, 15.5 mm]) }
+  motor_screw3 = cut(motor_screw3_plan, depth: 6.2 mm)
+  // The syringe's flange rests on this shelf, and the slot is open at the front so the syringe slides out.
+  sketch syringe_shelf_plan on xy(97 mm) { outline = rect(38 mm, 40 mm, center: [-5 mm, 7 mm]) }
+  syringe_shelf = extrude(syringe_shelf_plan, 6 mm, down: true)
+  sketch barrel_hole_plan on xy(97.1 mm) { outline = circle(d: 14.4 mm, center: [0, 0]) }
+  barrel_hole = cut(barrel_hole_plan, depth: 6.2 mm)
+  sketch barrel_slot_plan on xy(97.1 mm) { outline = rect(14.4 mm, 14 mm, center: [0, -7 mm]) }
+  barrel_slot = cut(barrel_slot_plan, depth: 6.2 mm)
+  sketch clamp_hole_plan on xy(97.1 mm) { outline = circle(d: 4.4 mm, center: [-18.5 mm, 0]) }
+  clamp_hole = cut(clamp_hole_plan, depth: 6.2 mm)
+  sketch clamp_nut_plan on xy(94.4 mm) { outline = move(ngon(6, across: 7.3 mm), by: [-18.5 mm, 0]) }
+  clamp_nut = cut(clamp_nut_plan, depth: 3.5 mm)
+  // why: springy clip, 1.2 mm narrower than the syringe at its mouth, keeps the syringe upright.
+  sketch clip_plan on xy(68 mm) { outline = circle(r: 9.3 mm) + rect(8 mm, 18.5 mm, center: [0, 17.75 mm]) - circle(r: 6.9 mm) - rect(30 mm, 10 mm, center: [0, -8 mm]) }
+  clip = extrude(clip_plan, 10 mm, down: true)
+  // The bearing in this shelf takes the push of the screw, so the motor does not have to.
+  sketch top_shelf_plan on xy(186 mm) { outline = rect(42 mm, 40 mm, center: [33 mm, 7 mm]) }
+  top_shelf = extrude(top_shelf_plan, 10 mm, down: true)
+  sketch bearing_seat_plan on xy(183 mm) { outline = circle(d: 22.1 mm, center: [33 mm, 0]) }
+  bearing_seat = cut(bearing_seat_plan, depth: 7.1 mm)
+  sketch collar_hole_plan on xy(186.1 mm) { outline = circle(d: 17 mm, center: [33 mm, 0]) }
+  collar_hole = cut(collar_hole_plan, depth: 3.2 mm)
+  sketch rod_low0_plan on xy(77.1 mm) { outline = circle(d: 6.15 mm, center: [24 mm, 18 mm]) }
+  rod_low0 = cut(rod_low0_plan, depth: 4.1 mm)
+  sketch rod_top0_plan on xy(186.1 mm) { outline = circle(d: 6.15 mm, center: [24 mm, 18 mm]) }
+  rod_top0 = cut(rod_top0_plan, depth: 10.2 mm)
+  sketch rod_low1_plan on xy(77.1 mm) { outline = circle(d: 6.15 mm, center: [42 mm, 18 mm]) }
+  rod_low1 = cut(rod_low1_plan, depth: 4.1 mm)
+  sketch rod_top1_plan on xy(186.1 mm) { outline = circle(d: 6.15 mm, center: [42 mm, 18 mm]) }
+  rod_top1 = cut(rod_top1_plan, depth: 10.2 mm)
+  sketch mount0_plan on xz(-26.5 mm) { outline = circle(d: 3.4 mm, center: [-19 mm, 66 mm]) }
+  mount0 = cut(mount0_plan, depth: 5.1 mm)
+  sketch mount1_plan on xz(-26.5 mm) { outline = circle(d: 3.4 mm, center: [-19 mm, 178 mm]) }
+  mount1 = cut(mount1_plan, depth: 5.1 mm)
+  sketch mount2_plan on xz(-26.5 mm) { outline = circle(d: 3.4 mm, center: [50.5 mm, 104 mm]) }
+  mount2 = cut(mount2_plan, depth: 5.1 mm)
+  sketch mount3_plan on xz(-26.5 mm) { outline = circle(d: 3.4 mm, center: [50.5 mm, 168 mm]) }
+  mount3 = cut(mount3_plan, depth: 5.1 mm)
+  // why: a screw and washer here stop the bearing from dropping when the plunger pulls back.
+  sketch keeper0_plan on xy(184 mm) { outline = circle(d: 2.6 mm, center: [18.8 mm, -4 mm]) }
+  keeper0 = cut(keeper0_plan, depth: 8.1 mm)
+  sketch keeper1_plan on xy(184 mm) { outline = circle(d: 2.6 mm, center: [47.2 mm, -4 mm]) }
+  keeper1 = cut(keeper1_plan, depth: 8.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(back.start, at: [16 mm, 121 mm])
+  frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame skin_at = place(origin: [0, 0, -0.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame toe_at = place(origin: [-18.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spin = place(origin: [33 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

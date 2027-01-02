@@ -1,0 +1,12 @@
+partdown 3
+part "Lock collar" {
+  material "6061-T6"
+  bought
+  designation "8 mm lock collar"
+  color "#aab2b8"
+  sketch c_plan on xy(183 mm) { outline = circle(d: 14 mm, center: [33 mm, 0]) }
+  c = extrude(c_plan, 8 mm)
+  sketch bore_plan on xy(191.1 mm) { outline = circle(d: 8.2 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 8.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

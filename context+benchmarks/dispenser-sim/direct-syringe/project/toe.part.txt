@@ -1,0 +1,15 @@
+partdown 3
+part "Printed clamp" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  color "#d9a441"
+  sketch toe_plan on xy(104 mm) { outline = rect(15.2 mm, 10 mm, center: [-16.4 mm, 0]) }
+  toe = extrude(toe_plan, 4.5 mm, down: true)
+  sketch heel_plan on xy(99.6 mm) { outline = rect(2.5 mm, 10 mm, center: [-22.75 mm, 0]) }
+  heel = extrude(heel_plan, 2.6 mm, down: true)
+  sketch hole_plan on xy(104.1 mm) { outline = circle(d: 4.4 mm, center: [-18.5 mm, 0]) }
+  hole = cut(hole_plan, depth: 5.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(toe.start, at: [-16.4 mm, 0])
+  frame turn = place(origin: [-18.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

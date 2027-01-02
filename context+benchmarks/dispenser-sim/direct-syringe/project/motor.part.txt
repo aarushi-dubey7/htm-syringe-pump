@@ -1,0 +1,15 @@
+partdown 3
+part "Motor" {
+  material "Motor iron and copper" (density: 3400 kg/m3)
+  bought
+  designation "NEMA 17 stepper motor, 42 x 42 x 23 mm, 17 N·cm, 5 mm shaft"
+  color "#3b4045"
+  sketch body_plan on xy(71 mm) { outline = rect(42.3 mm, 42.3 mm, center: [33 mm, 0], corner: 4 mm) }
+  body = extrude(body_plan, 23 mm, down: true)
+  sketch pilot_plan on xy(70.9 mm) { outline = circle(d: 22 mm, center: [33 mm, 0]) }
+  pilot = extrude(pilot_plan, 2.1 mm)
+  sketch shaft_plan on xy(72 mm) { outline = circle(d: 5 mm, center: [33 mm, 0]) }
+  shaft = extrude(shaft_plan, 19 mm)
+  color shaft "#8b939a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

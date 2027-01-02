@@ -1,0 +1,22 @@
+partdown 3
+part "Lead screw nut" {
+  material "360 brass"
+  bought
+  designation "T8 nut, 2 mm lead, anti-backlash type with a spring"
+  color "#c8a24b"
+  sketch flange_plan on xy(117 mm) { outline = circle(d: 22 mm, center: [33 mm, 0]) }
+  flange = extrude(flange_plan, 3.5 mm)
+  sketch body_plan on xy(105.5 mm) { outline = circle(d: 10.2 mm, center: [33 mm, 0]) }
+  body = extrude(body_plan, 11.6 mm)
+  sketch bore_plan on xy(121 mm) { outline = circle(d: 8.2 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 16 mm)
+  sketch h0_plan on xy(120.6 mm) { outline = circle(d: 3.4 mm, center: [41 mm, 0]) }
+  h0 = cut(h0_plan, depth: 3.7 mm)
+  sketch h1_plan on xy(120.6 mm) { outline = circle(d: 3.4 mm, center: [25 mm, 0]) }
+  h1 = cut(h1_plan, depth: 3.7 mm)
+  sketch h2_plan on xy(120.6 mm) { outline = circle(d: 3.4 mm, center: [33 mm, 8 mm]) }
+  h2 = cut(h2_plan, depth: 3.7 mm)
+  sketch h3_plan on xy(120.6 mm) { outline = circle(d: 3.4 mm, center: [33 mm, -8 mm]) }
+  h3 = cut(h3_plan, depth: 3.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

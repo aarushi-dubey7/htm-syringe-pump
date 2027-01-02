@@ -1,0 +1,9 @@
+partdown 3
+part "Henna at the opening" {
+  material "Henna paste" (density: 1150 kg/m3)
+  made by "filled by hand"
+  color "#7a4a1e"
+  sketch h_half on xz { outline = polygon([[0, 0], [0.59 mm, 0], [0.2 mm, -5 mm], [0, -5 mm]]) }
+  h = revolve(h_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

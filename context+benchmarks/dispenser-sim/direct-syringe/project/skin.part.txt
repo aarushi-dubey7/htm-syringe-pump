@@ -1,0 +1,11 @@
+partdown 3
+part "Skin" {
+  material "Silicone skin" (density: 1100 kg/m3)
+  made by mold
+  color "#e9c19a"
+  sketch plan on yz(-50 mm) { outline = path([-32 mm, -14 mm], line([-32 mm, -10 mm]), arc([32 mm, -10 mm], through: [0, 0]), line([32 mm, -14 mm])) }
+  strip = extrude(plan, 100 mm)
+  soft = fillet(edges(strip.start + strip.end, strip.sides, convex), 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, -1])
+}

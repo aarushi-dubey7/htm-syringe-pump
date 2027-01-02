@@ -1,0 +1,9 @@
+partdown 3
+part "Henna in the syringe" {
+  material "Henna paste" (density: 1150 kg/m3)
+  made by "filled by hand"
+  color "#7a4a1e"
+  sketch h_plan on xy(0) { outline = circle(d: 11.96 mm, center: [0, 0]) }
+  h = extrude(h_plan, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

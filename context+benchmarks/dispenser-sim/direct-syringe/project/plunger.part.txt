@@ -1,0 +1,11 @@
+partdown 3
+part "Plunger" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "Comes with the syringe"
+  color "#dfe5e8"
+  sketch stem_half on xz { outline = polygon([[0, 42 mm], [4.6 mm, 42 mm], [4.6 mm, 110 mm], [8.5 mm, 110 mm], [8.5 mm, 112 mm], [0, 112 mm]]) }
+  stem = revolve(stem_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

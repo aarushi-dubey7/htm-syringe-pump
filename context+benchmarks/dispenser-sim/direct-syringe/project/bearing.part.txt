@@ -1,0 +1,12 @@
+partdown 3
+part "608 bearing" {
+  material "1018 steel"
+  bought
+  designation "608 bearing, 8 x 22 x 7 mm"
+  color "#8b939a"
+  sketch b_plan on xy(176 mm) { outline = circle(d: 22 mm, center: [33 mm, 0]) }
+  b = extrude(b_plan, 7 mm)
+  sketch bore_plan on xy(183.1 mm) { outline = circle(d: 8.2 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 7.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

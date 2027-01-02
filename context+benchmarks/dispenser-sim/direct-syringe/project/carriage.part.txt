@@ -1,0 +1,48 @@
+partdown 3
+part "Printed pusher" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  color "#3f8fcf"
+  sketch grip_plan on xy(120 mm) { outline = rect(23.1 mm, 22 mm, center: [0.05 mm, 0]) }
+  grip = extrude(grip_plan, 14 mm, down: true)
+  sketch bar_plan on xy(120 mm) { outline = rect(37.5 mm, 37 mm, center: [30.25 mm, 6.5 mm]) }
+  bar = extrude(bar_plan, 14 mm, down: true)
+  sketch boss0_plan on xy(101 mm) { outline = circle(d: 15.4 mm, center: [24 mm, 18 mm]) }
+  boss0 = extrude(boss0_plan, 19 mm)
+  sketch boss1_plan on xy(101 mm) { outline = circle(d: 15.4 mm, center: [42 mm, 18 mm]) }
+  boss1 = extrude(boss1_plan, 19 mm)
+  sketch boss_link_plan on xy(120 mm) { outline = rect(18 mm, 6 mm, center: [33 mm, 22 mm]) }
+  boss_link = extrude(boss_link_plan, 19 mm, down: true)
+  sketch bearing0_plan on xy(120.1 mm) { outline = circle(d: 12.1 mm, center: [24 mm, 18 mm]) }
+  bearing0 = cut(bearing0_plan, depth: 19.2 mm)
+  sketch bearing1_plan on xy(120.1 mm) { outline = circle(d: 12.1 mm, center: [42 mm, 18 mm]) }
+  bearing1 = cut(bearing1_plan, depth: 19.2 mm)
+  // The round end of the plunger slides into this slot from the front.
+  sketch end_slot_plan on xy(113 mm) { outline = circle(d: 18 mm, center: [0, 0]) }
+  end_slot = cut(end_slot_plan, depth: 3.2 mm)
+  sketch end_way_plan on xy(113 mm) { outline = rect(18 mm, 12 mm, center: [0, -6 mm]) }
+  end_way = cut(end_way_plan, depth: 3.2 mm)
+  sketch stem_slot_plan on xy(110 mm) { outline = circle(d: 11.6 mm, center: [0, 0]) }
+  stem_slot = cut(stem_slot_plan, depth: 4.1 mm)
+  sketch stem_way_plan on xy(110 mm) { outline = rect(11.6 mm, 12 mm, center: [0, -6 mm]) }
+  stem_way = cut(stem_way_plan, depth: 4.1 mm)
+  sketch knob_hole_plan on xy(120.1 mm) { outline = circle(d: 4.4 mm, center: [0, 0]) }
+  knob_hole = cut(knob_hole_plan, depth: 7.2 mm)
+  sketch knob_nut_plan on xy(116.3 mm) { outline = move(ngon(6, across: 7.3 mm), by: [0, 0]) }
+  knob_nut = cut(knob_nut_plan, depth: 3.4 mm)
+  sketch nut_body_plan on xy(120.1 mm) { outline = circle(d: 10.6 mm, center: [33 mm, 0]) }
+  nut_body = cut(nut_body_plan, depth: 14.2 mm)
+  sketch nut_flange_plan on xy(120.1 mm) { outline = circle(d: 22.4 mm, center: [33 mm, 0]) }
+  nut_flange = cut(nut_flange_plan, depth: 3.1 mm)
+  sketch nut_screw0_plan on xy(117.1 mm) { outline = circle(d: 2.8 mm, center: [41 mm, 0]) }
+  nut_screw0 = cut(nut_screw0_plan, depth: 10.1 mm)
+  sketch nut_screw1_plan on xy(117.1 mm) { outline = circle(d: 2.8 mm, center: [25 mm, 0]) }
+  nut_screw1 = cut(nut_screw1_plan, depth: 10.1 mm)
+  sketch nut_screw2_plan on xy(117.1 mm) { outline = circle(d: 2.8 mm, center: [33 mm, 8 mm]) }
+  nut_screw2 = cut(nut_screw2_plan, depth: 10.1 mm)
+  sketch nut_screw3_plan on xy(117.1 mm) { outline = circle(d: 2.8 mm, center: [33 mm, -8 mm]) }
+  nut_screw3 = cut(nut_screw3_plan, depth: 10.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(grip.start, at: [20 mm, 0])
+  frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

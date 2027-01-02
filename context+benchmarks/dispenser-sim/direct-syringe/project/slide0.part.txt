@@ -1,0 +1,12 @@
+partdown 3
+part "Sliding bearing" {
+  material "1018 steel"
+  bought
+  designation "LM6UU bearing, 6 x 12 x 19 mm"
+  color "#8b939a"
+  sketch b_plan on xy(101 mm) { outline = circle(d: 12 mm, center: [24 mm, 18 mm]) }
+  b = extrude(b_plan, 19 mm)
+  sketch bore_plan on xy(120.1 mm) { outline = circle(d: 6.1 mm, center: [24 mm, 18 mm]) }
+  bore = cut(bore_plan, depth: 19.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
