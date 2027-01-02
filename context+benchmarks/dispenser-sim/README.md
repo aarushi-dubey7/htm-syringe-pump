@@ -267,3 +267,10 @@ The numbers come from random samples. With 20 runs per design, the 95th percenti
 | B8 | score | 0.68 | 0.72 |
 
 Use 20 runs only to check your setup. Use 200 or more to compare designs. The run counts behind earlier written-up dispenser numbers were not recorded, so treat those numbers as unchecked.
+
+## Do we need a tap at all? (2027-01-01)
+- `no_valve.py` compares stopping the henna by only pulling the plunger back, with a 220 mm tube, an 80 mm tube, and the syringe right above the tip. `PINCH=1 python3 no_valve.py 12` runs a pinch that pushes out a quarter as much henna.
+- `no_valve_calibrated.py 10` does the same after a short test strip for each filling, then makes the pull-back 25% too small and too big. Takes about 3 minutes.
+- Result, middle values per filling: syringe right above the tip, no valve, tail about 0.1 mm. Turning tap 1.5 mm, pull-back pin 1.0 mm. With an 80 mm tube and no valve, 2.6 mm.
+- Without the test strip, one fixed pull-back sucked air into the tip in about 4 of 12 fillings. Pull-back 25% too big did it in 4 to 6 of 10.
+- Only 10 simulated fillings per design. Plunger sticking and henna drying are not included, and the thickness of the henna is a guess. Another AI model has not checked this yet.
