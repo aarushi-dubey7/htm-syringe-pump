@@ -4,11 +4,11 @@ part "Screw and wide washer" {
   bought
   designation "M3 x 10 screw with a 10 mm wide washer"
   color "#b9c0c5"
-  sketch washer_plan on xy(178 mm) { outline = circle(d: 10 mm, center: [47.2 mm, -4 mm]) }
+  sketch washer_plan on xy(181 mm) { outline = circle(d: 10 mm, center: [47.2 mm, -4 mm]) }
   washer = extrude(washer_plan, 1 mm)
-  sketch head_plan on xy(176 mm) { outline = circle(d: 5.5 mm, center: [47.2 mm, -4 mm]) }
+  sketch head_plan on xy(179 mm) { outline = circle(d: 5.5 mm, center: [47.2 mm, -4 mm]) }
   head = extrude(head_plan, 2.1 mm)
-  sketch stud_plan on xy(178.5 mm) { outline = circle(d: 2.5 mm, center: [47.2 mm, -4 mm]) }
+  sketch stud_plan on xy(181.5 mm) { outline = circle(d: 2.5 mm, center: [47.2 mm, -4 mm]) }
   stud = extrude(stud_plan, 8.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

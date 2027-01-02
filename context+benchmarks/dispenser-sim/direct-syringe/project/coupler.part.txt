@@ -2,13 +2,13 @@ partdown 3
 part "Shaft coupler" {
   material "6061-T6"
   bought
-  designation "5 mm to 8 mm flexible clamping coupler, 19 x 25 mm"
+  designation "5 mm to 6 mm flexible clamping coupler, 19 x 25 mm"
   color "#aab2b8"
   sketch body_plan on xy(78.5 mm) { outline = circle(d: 19 mm, center: [33 mm, 0]) }
   body = extrude(body_plan, 25 mm)
   sketch low_plan on xy(91.3 mm) { outline = circle(d: 5.05 mm, center: [33 mm, 0]) }
   low = cut(low_plan, depth: 12.9 mm)
-  sketch up_plan on xy(103.6 mm) { outline = circle(d: 8.05 mm, center: [33 mm, 0]) }
+  sketch up_plan on xy(103.6 mm) { outline = circle(d: 6.05 mm, center: [33 mm, 0]) }
   up = cut(up_plan, depth: 12.4 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

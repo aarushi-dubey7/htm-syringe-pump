@@ -3,10 +3,10 @@ part "Printed knob on an M4 screw" {
   material "PETG"
   made by print(walls: 4, infill: 40)
   color "#3b4045"
-  sketch k_plan on xy(122 mm) { outline = move(circle(d: 11 mm) - spin(circle(d: 2.4 mm, center: [6 mm, 0]), count: 8), by: [0, 0]) }
+  sketch k_plan on xy(125 mm) { outline = move(circle(d: 11 mm) - spin(circle(d: 2.4 mm, center: [6 mm, 0]), count: 8), by: [0, 0]) }
   k = extrude(k_plan, 7 mm)
   sketch stud_plan on xy(112 mm) { outline = circle(d: 4 mm, center: [0, 0]) }
-  stud = extrude(stud_plan, 11 mm)
+  stud = extrude(stud_plan, 14 mm)
   color stud "#b9c0c5"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

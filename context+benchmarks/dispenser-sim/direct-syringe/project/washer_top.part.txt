@@ -1,0 +1,12 @@
+partdown 3
+part "M6 flat washer" {
+  material "1018 steel"
+  bought
+  designation "M6 flat washer (on hand)"
+  color "#8b939a"
+  sketch c_plan on xy(189 mm) { outline = circle(d: 12 mm, center: [33 mm, 0]) }
+  c = extrude(c_plan, 1.6 mm)
+  sketch bore_plan on xy(190.7 mm) { outline = circle(d: 6.4 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 1.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

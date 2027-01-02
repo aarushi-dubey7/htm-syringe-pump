@@ -1,0 +1,9 @@
+partdown 3
+part "Spring that takes up the play" {
+  material "304 stainless"
+  bought
+  designation "Small compression spring, 10 mm outside, about 20 N when squeezed to 3.5 mm"
+  color "#9aa2a8"
+  coil = tube(along: helix(d: 8.8 mm, pitch: 1.2 mm, turns: 2, about: place(origin: [33 mm, 0, 111.8 mm], z: [0, 0, 1])), d: 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

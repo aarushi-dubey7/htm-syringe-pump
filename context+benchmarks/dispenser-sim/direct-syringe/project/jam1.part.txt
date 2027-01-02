@@ -1,0 +1,12 @@
+partdown 3
+part "M6 nut" {
+  material "1018 steel"
+  bought
+  designation "M6 x 1.0 hex nut (on hand)"
+  color "#b9c0c5"
+  sketch h_plan on xy(170.4 mm) { outline = move(ngon(6, across: 9.9 mm), by: [33 mm, 0]) }
+  h = extrude(h_plan, 5 mm)
+  sketch bore_plan on xy(175.5 mm) { outline = circle(d: 6.1 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 5.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

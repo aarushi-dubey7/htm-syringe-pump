@@ -18,8 +18,8 @@ m={'friction':'8 N','sound':'motor'}; p={'friction':'6 N','sound':'plain'}
 joints={'carriage_j':m,'screw_j':{'friction':'0.3 N·m','sound':'plain'},'end_knob_j':p,'clamp_knob_j':p,'toe_j':{'friction':'0.05 N·m','sound':'plain'},'syringe_j':p,'plunger_j':p,'tip_j':p,'skin_j':{'friction':'15 N','start':'22 mm','sound':'plain'}}
 names=re.findall(r'use (\w+) = part',open(HERE+'/project/main.asm.txt').read())
 WIDE=cam(14,92,330)
-def pump(t,T,a,b):    # carriage a to b mm; screw turns once per 2 mm
-    return [drv(t,T,'carriage_j',mm(b)),drv(t,T,'screw_j',f'{round(-(40-b)*180)} deg'),chg(t,T,'henna',scale=[1,1,round(max(b,.05)/40,4)])]
+def pump(t,T,a,b):    # carriage a to b mm; screw turns once per 1 mm
+    return [drv(t,T,'carriage_j',mm(b)),drv(t,T,'screw_j',f'{round(-(40-b)*360)} deg'),chg(t,T,'henna',scale=[1,1,round(max(b,.05)/40,4)])]
 S=[]
 up='carriage_j > 0'
 S.append({'title':'Draw and stop','duration':'11 s','camera':WIDE,'props':{**line('l1',-22,20),**line('l2',4,16)},
