@@ -1,6 +1,6 @@
 # How to Run the Simulations
 
-_Last updated: Jan 1, 2027. Add a row or section here when a new simulation is added or an old one changes._
+_Last updated: late Jan 1, 2027. Add a row or section here when a new simulation is added or an old one changes._
 
 **Everything here is simulated.** Nothing has been measured or tested on real henna yet. The [limits](#what-is-still-a-guess) section lists what is guessed.
 
@@ -48,6 +48,34 @@ python3 look_interval.py
 ```
 
 This needs only numpy, takes about 2 seconds, and uses seed 3.
+
+## Choosing the 5 mL syringe
+
+These scripts compared the no-tap syringe with the other feeds. They are in [dispenser-sim/](dispenser-sim/). The number is how many fillings to simulate, and matches the saved results where those are given. Results are in the [direct-syringe README](dispenser-sim/direct-syringe/README.md) and the [dispenser README](dispenser-sim/README.md#do-we-need-a-tap-at-all-2027-01-01).
+
+| Script | Question | Command |
+|---|---|---|
+| [no_valve.py](dispenser-sim/no_valve.py) | Can henna be stopped by a pull-back alone, with a 220 mm tube, an 80 mm tube, or the syringe right above the tip? | `python3 no_valve.py 12` (add `PINCH=1` in front for the smaller pinch) |
+| [no_valve_calibrated.py](dispenser-sim/no_valve_calibrated.py) | Same, after a test strip for each filling, with the pull-back 25% too small, right, and 25% too big | `python3 no_valve_calibrated.py 10` |
+| [fair_tap.py](dispenser-sim/fair_tap.py) | Syringe right above the tip, with and without a tap, given the same number of test settings | `python3 fair_tap.py 12` and `python3 fair_tap.py 12 40` (the second number sets the henna below the tap) |
+| [play_in_pump.py](dispenser-sim/play_in_pump.py) | How much play in the pump can no-tap drawing stand? | `python3 play_in_pump.py 16` |
+| [sideways.py](dispenser-sim/sideways.py) | Syringe lying sideways, joined to the tip by a stiff bend or soft tube, against standing upright | `python3 sideways.py 12` |
+| [bowden.py](dispenser-sim/bowden.py) | Syringe and motor at the side, with a long PTFE tube, with or without a tap at the nozzle | `python3 bowden.py 6` |
+| [bowden_valve.py](dispenser-sim/bowden_valve.py) | Upright pump against a 400 mm tube with a pull-back valve at the nozzle | `python3 bowden_valve.py 20` |
+| [tube_lag.py](dispenser-sim/tube_lag.py) | Start and stop lag at the tip, for a 300 mm x 3 mm tube with a pull-back valve | `python3 tube_lag.py 24` |
+
+Run every command from `context+benchmarks/dispenser-sim`, with a Python that has numpy and numba. The scripts import `sim2.py` from their own folder, so keep the folder layout. They use 4 processes, and they use the paste and error model from [sim2.py](dispenser-sim/sim2.py).
+
+**Checked on Jan 2, 2027:** all eight were run again on Linux with these commands. The results given in the two READMEs came out the same. Each run took between half a minute and two minutes on 4 cores, except `no_valve_calibrated.py`, which took about 3 minutes.
+
+What to look for:
+
+- `fair_tap.py 12`: tail 0.04 mm with no tap and 0.97 mm with a tap. `fair_tap.py 12 40`: 1.59 mm with a tap.
+- `fair_tap.py` also makes the pull-back late: 0.1 s gives a 0.53 mm tail, 0.2 s gives 1.09 mm, 0.3 s gives 1.62 mm.
+- `bowden_valve.py 20`: typical error 0.28 upright and 0.71 with the tube, using a test strip. With one fixed setting the typical errors are 0.75 and 0.73, but the worst upright filling is 51.8 against 1.44. So the chosen design depends on the test strip.
+- `tube_lag.py 24`: with no timing correction, lines start about 40 ms late and stop about 65 ms late.
+
+These only show that the code repeats itself. Real henna has not been tested.
 
 ## Machine simulations
 
