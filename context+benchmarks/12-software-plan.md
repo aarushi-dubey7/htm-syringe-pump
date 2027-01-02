@@ -16,7 +16,7 @@ Three choices shape everything else:
 
 - **Two small boards, no Linux computer.** The recommended motor board is a [FYSETC E4](https://fysetc.github.io/E4), which has four motor drivers built in. It runs FluidNC, free motion software set up with one settings file. A Pico you own runs everything else. Both plug into your laptop by USB. The choice isn’t confirmed and nothing has been bought.
 - **Only one stroke is ever waiting.** The app sends the next stroke only after the last one has finished and been checked.
-- **The cradle and nozzle lean move only between strokes, with the nozzle raised.** During a stroke, only the frame, lift and pump move. The tap turns while the nozzle pauses at each end. This is much easier to write, test and keep safe.
+- **The cradle and nozzle lean move only between strokes, with the nozzle raised.** During a stroke, only the frame, lift and pump move. This is much easier to write, test and keep safe.
 
 ## One session, start to finish
 
@@ -65,25 +65,25 @@ The simulation code already picks roll and lean and checks for collisions (`a2.p
 
 ## Henna timing
 
-Henna keeps flowing after the pump stops, so the tap has to act early. The software treats each cone as different and measures it. This assumes the turning tap, which isn’t confirmed yet. A pull-back valve would need the same steps and one extra setting.
+Henna keeps flowing after the pump stops, so the pump has to act early. The dispenser is a 5 mL syringe right above the tip, with no tap. To end a line, the pump motor pulls the plunger back a little. The software treats each filling as different and measures how much pull-back it needs.
 
-**For each new cone**
+**For each filling**
 
-1. Prime over the waste cup. The round 3 dispenser simulation puts the median at about 90 seconds and the 95th percentile at about 200 seconds, using about 0.36 mL at the 95th percentile. These are for the turning tap with middle-guess henna.
-2. Draw a test card of short lines with different start and stop timings, from 0 to 0.4 seconds early.
-3. The webcam picks the timing with the cleanest ends and measures the line width.
-4. Save those numbers for this cone. If no timing works, the cone is too thick, lumpy or full of air.
+1. Push out the air, then prime over the waste cup until the flow is steady. Time this on the real syringe.
+2. Draw a test strip of short lines with different pull-back amounts and start timings.
+3. The webcam picks the setting with the cleanest ends and measures the line width.
+4. Save those numbers for this filling. If no setting works, the henna is too thick, lumpy or full of air, or the plunger rubber is sticking.
 
 **For each stroke**
 
 1. Come down to 1 mm above the skin.
-2. Pause, open the tap and start the pump slightly before moving.
+2. Push the plunger forward by the last pull-back amount, then start moving.
 3. Draw at 6 mm/s (*start*), with the pump matched to the speed.
-4. Ease the pump off before the end, pause to shut the tap, then lift.
+4. Pull the plunger back just before the end, then lift.
 
-**In FluidNC**, set up the pump as a fourth axis. The app puts a pump distance in every move, so henna flow stays matched to the nozzle. It must also work out each move’s speed so the nozzle, not the pump, sets the pace. With a 14.5 mm syringe and an M6 screw, one tiny motor step pushes about 0.05 µL, or one step per 0.26 mm of a 0.5 mm line. That is fine enough.
+**In FluidNC**, set up the pump as a fourth axis. The app puts a pump distance in every move, so henna flow stays matched to the nozzle. It must also work out each move’s speed so the nozzle, not the pump, sets the pace. With a 12 mm syringe bore and a screw that moves 1 mm per turn, one tiny motor step pushes about 0.035 µL, or one step per 0.18 mm of a 0.5 mm line. That is fine enough.
 
-The Pico turns the tap, so the tap isn’t locked in step with the motors. That is why the nozzle pauses. A pause could leave a blob at line ends, so test this first, on paper. If the blobs won’t go away, a six-driver board such as the [Jackpot3](https://docs.v1e.com/electronics/jackpot3/) should be able to turn the tap in step.
+The pull-back is part of the same motion as the frame, so it stays in step with the nozzle. The risk is a sticky plunger. In simulation, a pull-back that arrives about 0.2 seconds late loses its advantage over a tap, and 25% too much sucks in air. Test this by hand, then on paper.
 
 After a pause, draw a 10 mm test line on the card before returning to the hand. How long henna can sit in the tip before it dries is unknown, so measure it on paper.
 
@@ -151,13 +151,13 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Tip or nozzle holder to pad and cradle | Refuse below 3 mm (*start*) |
 | Cradle roll, palm down | −45° to +15° |
 | Cradle roll, palm up | −15° to +45° |
-| Lift travel with the tap dispenser | −15 to 62 mm |
+| Lift travel, old dispenser (recheck) | −15 to 62 mm |
 | Lift above 60 mm | Forward-back position must be 0 or more |
 | Roll or lean change | Only with the nozzle raised clear of everything |
-| Full lean and full roll the same way | Forbidden with the lift under 50 mm, because the tap servo or laser can hit the cradle |
+| Full lean and full roll the same way | Forbidden with the lift under 50 mm, because the old dispenser or laser can hit the cradle (recheck) |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set FluidNC’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm, pump 0 to 56 mm in the current model. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set FluidNC’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm, pump 0 to 44 mm. The pump number is for the 5 mL syringe. The others come from the earlier dispenser, so recheck them once the syringe unit is in the 3D model: it is taller and heavier. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
 
 ### What happens when something goes wrong
 
@@ -166,24 +166,24 @@ Also set FluidNC’s own travel limits: head −125 to 125 mm, beam −14 to 190
 | Hand moved more than 3 mm | Phone or webcam | Finishes the stroke (2 seconds at most), lifts, rescans |
 | Tip touched something | Lift switch on the Pico, opened outside a planned touch-down | Pico drops the relay itself, without waiting for the laptop. Green button, then home again |
 | Camera stops sending pictures | Picture is over 0.5 seconds old | No new stroke starts |
-| App crashes, laptop sleeps or the Pico’s cable falls out | Pico hears nothing for 1 second (*start*) | Pico shuts the tap, then cuts motor power. The nozzle stays where it stopped, so it may leave a blob |
+| App crashes, laptop sleeps or the Pico’s cable falls out | Pico hears nothing for 1 second (*start*) | Pico cuts motor power. The nozzle stays where it stopped and can ooze, so lift it by hand |
 | Pico freezes | Its own watchdog timer restarts it, and the app stops hearing from it | The relay drops out and cuts motor power |
 | E4 disconnects or restarts | App stops hearing from it | App tells the Pico to cut motor power. Home again before drawing |
 | Motor slips | Recheck at the home switch between sections, over 0.2 mm off | Stops and asks for a new home |
-| Henna runs out or clogs | Two missing lines, or pump at its end | Shuts the tap, parks, asks for a refill |
-| Pump pushes too hard | Pump spring slips at 30 N (about 180 kPa) and opens a switch on the Pico | The spring limits the force. The pump stops within one stroke, then the nozzle lifts, parks and asks you to clear the clog or check the tap |
-| Tap doesn’t turn fully | Stuck shut: no line, or the pump spring slips. Stuck open: the webcam sees a drip or a tail | Stops the pump, lifts, parks over the waste cup, tries the tap once more, then asks you |
+| Henna runs out or clogs | Two missing lines, or pump at its end | Pulls the plunger back, parks, asks for a refill |
+| Pump pushes too hard | Two missing lines. A pressure switch to the Pico would catch it sooner, but the syringe design doesn’t have one yet | The pump motor’s current is set low so it stalls before it can push dangerously hard. The machine pulls back, lifts, parks and asks you to clear the clog |
+| Pull-back is wrong | Too little: tails or drips. Too much: gaps at line starts | Parks and draws the test strip again, then asks you if it still fails |
 
-The tap servo can’t report its position, and a stiff tap may be close to its limit. So test the tap over the waste cup before every session: shut it, build up pressure for 3 seconds (*start*) and look for drips, then open it and check that henna flows. Don’t draw on a hand if either check fails.
+Before every session, test the pump over the waste cup: push a little henna out, pull back, and watch the tip for 3 seconds (*start*). Don’t draw on a hand if it drips.
 
 Six things to know:
 
-- **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight, about 270 g, and not the motor’s force.
+- **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight and not the motor’s force. The syringe unit alone is about 440 g, heavier than the earlier dispenser, so a spring that carries most of the weight matters more now.
 - **Planned touch-downs get a short window.** The laptop asks the Pico to allow one slow touch-down, and the Pico ends that window by itself after a time limit. Inside it, the relay still drops if the switch stays open longer than 0.5 seconds (*start*). Outside it, any opening longer than 5 to 10 milliseconds (*start*) drops the relay, so vibration doesn’t trip it.
-- **After a touch trips the relay, start again.** The lift shouldn’t drive down without power, and the nozzle can be raised by hand. The tap stays where it was, so it may drip. Take the hand out, press green, home again, and set the pump’s starting point again because its position is no longer known.
+- **After a touch trips the relay, start again.** The lift shouldn’t drive down without power, and the nozzle can be raised by hand. The plunger can’t pull back without power, so the tip may drip. Take the hand out, press green, home again, and set the pump’s starting point again because its position is no longer known.
 - **A software stop has its own command.** FluidNC acts on its hold and reset characters as soon as they arrive, while ordinary commands wait in line. The stop button is still the real stop.
 - **The Pico’s cutoff must be proven.** Close the app, pull each USB cable and time how long the motors take to lose power. Time the touch switch the same way. The Pico’s “relay on” signal must match the wiring, because a low-triggered relay module works the opposite way from a transistor. Repeat the bench tests after any change.
-- **After any power cut, the tap may be stuck open.** The pump has stopped, but leftover pressure can drip. Lift the lid, slide the hand out, and always home again before drawing.
+- **After any power cut, the tip may drip.** The pump has stopped, but leftover pressure can drip. Lift the lid, slide the hand out, and always home again before drawing.
 
 Before any real hand goes in, test every fault above with an empty cradle, then a dummy hand, and have someone qualified check the machine.
 
@@ -196,7 +196,7 @@ Each stage ends with a test, and the next one waits until it passes. The dates a
 | 0. No parts needed | Draw a five-petal flower in Inkscape. Film your resting hand from above for 3 minutes beside a ruler. | You know how far a resting hand drifts | Jan 8 |
 | 1. Boards talk | FluidNC on the E4, the watchdog on the Pico, both plugged into the laptop, one loose motor turning | The stop button kills the motor, and it stays off until green | Jan 24 |
 | 2. Pen on paper | Frame moves and homes. A pen draws the flower. | Two drawings of the flower match within 0.5 mm | Feb 14 |
-| 3. Henna on paper | Pump, tap, priming and test card. Test the pause at line ends first. | 1 mm lines with 1 mm gaps don’t merge, and line ends land within 0.8 mm | Mar 7 |
+| 3. Henna on paper | Pump, priming and test strip. Test the pull-back at line ends first. | 1 mm lines with 1 mm gaps don’t merge, and line ends land within 0.8 mm | Mar 7 |
 | 4. Curved dummy hand | Cradle roll, lean, scanning and the gatekeeper, on a 3D-printed hand | The nozzle follows the curve without ever touching | Apr 4 |
 | 5. The full app | Pick, place, draw and check, still on the dummy | Someone else can run it from the screen alone | Apr 18 |
 | 6. Break it on purpose | Every fault in the table, plus a qualified check | Each fault ends the way the table says | Apr 25 |
@@ -240,7 +240,7 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 | Board | Motors and outputs | Switches |
 | --- | --- | --- |
 | FYSETC E4, 12 to 24 V | Two frame motors, lift motor, pump motor | Beam home, head home, lift home |
-| Pico, by USB | Roll motor (through a TMC2209), lean servo, tap servo, laser, relay | Tip touch, roll zero, pump slip |
+| Pico, by USB | Roll motor (through a TMC2209), lean servo, laser, relay | Tip touch, roll zero, and a pump pressure switch if one is added |
 
 - **All four E4 motor drivers and all three of its switch inputs are used.** Anything added later goes on the Pico.
 - **The pump has no home switch.** Set its starting point by hand at each refill.
@@ -251,9 +251,9 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 ### Still unknown
 
 - Whether a phone or the Logitech webcam takes the whole-hand photo. One webcam could do both by taking several pictures and joining them.
-- Whether the E4 and Pico are the final choice.
+- Whether the E4 and Pico are the final choice. Using your own ESP32 with plug-in drivers is cheaper but needs much more wiring.
 - Whether the Logitech can focus close enough to see a 0.5 mm line. It has to be opened and refocused by hand.
-- Which dispenser is final.
+- Whether the 5 mL syringe unit needs a pressure switch, and its final size and weight.
 - The budget, which now also includes the laser, a switch and the motor board.
 
 ## Sources
