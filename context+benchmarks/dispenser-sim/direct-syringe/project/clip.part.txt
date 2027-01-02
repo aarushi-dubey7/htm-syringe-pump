@@ -1,12 +1,22 @@
 partdown 3
 part "Printed syringe clip" {
   material "PETG"
-  made by print(walls: 4, infill: 40)
-  color "#d9a441"
-  // why: a separate piece printed lying flat, so its two arms bend along the layers and do not split.
-  sketch plan on xy(68 mm) { outline = circle(r: 9.3 mm) + rect(18 mm, 6.5 mm, center: [0, 23.25 mm]) + rect(8 mm, 15 mm, center: [0, 14 mm]) - circle(r: 6.9 mm) - rect(30 mm, 10 mm, center: [0, -7.3 mm]) }
-  clip = extrude(plan, 10 mm, down: true)
-  s0 = cut(along: [[-5 mm, 27.5 mm, 63 mm], [-5 mm, 17.5 mm, 63 mm]], d: 2.6 mm)
-  s1 = cut(along: [[5 mm, 27.5 mm, 63 mm], [5 mm, 17.5 mm, 63 mm]], d: 2.6 mm)
+  made by print(walls: 5, infill: 40)
+  color "#e0a030"
+  // A separate piece printed lying flat, so its two arms bend along the layers and do not split.
+  sketch ring_plan on xy(58 mm) { outline = circle(d: 18.6 mm, center: [0, 0]) }
+  ring = extrude(ring_plan, 10 mm)
+  sketch neck_plan on xy(58 mm) { outline = rect(8 mm, 14 mm, center: [0, 14 mm]) }
+  neck = extrude(neck_plan, 10 mm)
+  sketch foot_plan on xy(58 mm) { outline = rect(18 mm, 6.5 mm, center: [0, 23.25 mm]) }
+  foot = extrude(foot_plan, 10 mm)
+  sketch bore_plan on xy(68.1 mm) { outline = circle(d: 13.8 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 10.2 mm)
+  sketch mouth_plan on xy(68.1 mm) { outline = rect(24 mm, 11.7 mm, center: [0, -8.15 mm]) }
+  mouth = cut(mouth_plan, depth: 10.2 mm)
+  sketch m3_1_plan on xz(-19.9 mm) { outline = circle(d: 2.6 mm, center: [-5 mm, 63 mm]) }
+  m3_1 = cut(m3_1_plan, depth: 6.7 mm)
+  sketch m3_2_plan on xz(-19.9 mm) { outline = circle(d: 2.6 mm, center: [5 mm, 63 mm]) }
+  m3_2 = cut(m3_2_plan, depth: 6.7 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

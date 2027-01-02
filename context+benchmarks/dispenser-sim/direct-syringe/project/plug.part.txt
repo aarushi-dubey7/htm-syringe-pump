@@ -1,0 +1,12 @@
+partdown 3
+part "Motor plug" {
+  material "ABS"
+  bought
+  designation "Part of the motor"
+  color "#eeeae0"
+  sketch plug_plan on xy(49 mm) { outline = rect(4.85 mm, 16 mm, center: [56.575 mm, 0]) }
+  plug = extrude(plug_plan, 6 mm)
+  sketch socket_plan on xy(54 mm) { outline = rect(3.6 mm, 14 mm, center: [57.3 mm, 0]) }
+  socket = cut(socket_plan, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

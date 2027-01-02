@@ -1,0 +1,14 @@
+partdown 3
+part "M3 lock nut" {
+  material "1018 steel"
+  bought
+  designation "M3 nylon lock nut"
+  color "#b9c0c5"
+  sketch nut_plan on xy(0) { outline = move(ngon(6, across: 5.5 mm), by: [0, 0]) }
+  nut = extrude(nut_plan, 2.9 mm)
+  sketch collar_plan on xy(2.8 mm) { outline = circle(d: 4.9 mm, center: [0, 0]) }
+  collar = extrude(collar_plan, 1.2 mm)
+  sketch bore_plan on xy(4.1 mm) { outline = circle(d: 3.05 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 4.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

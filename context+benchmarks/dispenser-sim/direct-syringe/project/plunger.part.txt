@@ -1,11 +1,17 @@
 partdown 3
-part "Plunger" {
+part "Syringe plunger" {
   material "Polypropylene" (density: 905 kg/m3)
   bought
   designation "Comes with the syringe"
-  color "#dfe5e8"
-  sketch stem_half on xz { outline = polygon([[0, 42 mm], [4.6 mm, 42 mm], [4.6 mm, 110 mm], [8.5 mm, 110 mm], [8.5 mm, 112 mm], [0, 112 mm]]) }
-  stem = revolve(stem_half, axis: y)
+  color "#f1f4f5"
+  sketch rib_a_plan on xy(42 mm) { outline = rect(10 mm, 1.6 mm, center: [0, 0]) }
+  rib_a = extrude(rib_a_plan, 68.1 mm)
+  sketch rib_b_plan on xy(42 mm) { outline = rect(1.6 mm, 10 mm, center: [0, 0]) }
+  rib_b = extrude(rib_b_plan, 68.1 mm)
+  sketch foot_plan on xy(42 mm) { outline = circle(d: 11 mm, center: [0, 0]) }
+  foot = extrude(foot_plan, 1.5 mm)
+  sketch end_disc_plan on xy(110 mm) { outline = circle(d: 17 mm, center: [0, 0]) }
+  end_disc = extrude(end_disc_plan, 2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
 }

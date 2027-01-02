@@ -10,42 +10,79 @@
   "fixed": true,
   "flexible": [
    "holder",
-   "motor",
-   "coupler",
-   "screw",
-   "jam1",
-   "jam2",
-   "jam3",
-   "jam4",
-   "washer_low",
-   "washer_top",
-   "sleeve",
-   "bearing",
-   "keeper0",
-   "keeper1",
+   "pusher",
    "clip",
-   "rod0",
-   "rod1",
-   "carriage",
-   "nut_top",
-   "nut_low",
-   "spring",
-   "slide0",
-   "slide1",
-   "end_knob",
-   "toe",
-   "clamp_knob",
-   "syringe",
+   "clamp",
+   "knob_clamp",
+   "knob_pusher",
+   "sleeve",
+   "limit_plate",
+   "barrel",
+   "marks",
    "tip",
    "plunger",
    "rubber",
    "henna",
    "henna_tip",
    "henna_end",
+   "motor",
+   "motor_caps",
+   "plug",
+   "coupler",
+   "screw",
+   "nut_top",
+   "nut_low",
+   "lock_1",
+   "lock_2",
+   "lock_3",
+   "lock_4",
+   "washer_low",
+   "washer_top",
+   "spring",
+   "bearing",
+   "rod_1",
+   "slide_1",
+   "rod_2",
+   "slide_2",
+   "limit_spring_1",
+   "limit_spring_2",
+   "switch",
+   "motor_screw_1",
+   "motor_screw_2",
+   "motor_screw_3",
+   "motor_screw_4",
+   "clip_screw_1",
+   "clip_screw_2",
+   "limit_washer_1",
+   "limit_screw_1",
+   "limit_nut_1",
+   "limit_washer_2",
+   "limit_screw_2",
+   "limit_nut_2",
+   "switch_screw_1",
+   "switch_screw_2",
+   "striker",
+   "striker_nut",
+   "rod_washer_1",
+   "rod_screw_1",
+   "rod_washer_2",
+   "rod_screw_2",
+   "slide_washer_1",
+   "slide_screw_1",
+   "slide_washer_2",
+   "slide_screw_2",
+   "clamp_nut",
+   "clamp_screw",
+   "pusher_nut",
+   "pusher_screw",
    "skin"
   ]
  },
  "joints": {
+  "lift_j": {
+   "friction": "5 N",
+   "sound": "plain"
+  },
   "carriage_j": {
    "friction": "8 N",
    "sound": "motor"
@@ -96,9 +133,9 @@
     "at": [
      "14 mm",
      "0 mm",
-     "108 mm"
+     "111 mm"
     ],
-    "span": "330 mm"
+    "span": "340 mm"
    },
    "props": {
     "l1": {
@@ -398,9 +435,9 @@
       "at": [
        "14 mm",
        "0 mm",
-       "108 mm"
+       "111 mm"
       ],
-      "span": "330 mm"
+      "span": "340 mm"
      }
     }
    ],
@@ -452,6 +489,152 @@
    },
    "expect": [
     "joint of carriage_j under 35 mm"
+   ]
+  },
+  {
+   "title": "Blocked tip",
+   "duration": "7 s",
+   "camera": {
+    "from": [
+     "-24 deg",
+     "20 deg"
+    ],
+    "at": [
+     "28 mm",
+     "0 mm",
+     "192 mm"
+    ],
+    "span": "120 mm"
+   },
+   "joints": {
+    "carriage_j": {
+     "friction": "8 N",
+     "sound": "motor",
+     "start": "20 mm"
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.5
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.4 s",
+     "drive": "screw_j",
+     "to": "-720 deg",
+     "hold": "999 s",
+     "button": "Block the tip"
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "drive": "lift_j",
+     "to": "1.5 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "change": "limit_spring_1",
+     "scale": [
+      1,
+      1,
+      0.915
+     ]
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "change": "limit_spring_2",
+     "scale": [
+      1,
+      1,
+      0.915
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "drive": "screw_j",
+     "to": "0 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "drive": "lift_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "change": "limit_spring_1",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "change": "limit_spring_2",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "up": {
+      "joint": "lift_j"
+     }
+    },
+    "loop": {
+     "trip": "up > 0.5 mm"
+    },
+    "outputs": [
+     {
+      "mark": "Two springs",
+      "at": [
+       "12 mm",
+       "-14 mm",
+       "228 mm"
+      ],
+      "text": "hold the orange plate down with about 34 N"
+     },
+     {
+      "mark": "Stop switch",
+      "at": [
+       "33 mm",
+       "-26 mm",
+       "198 mm"
+      ],
+      "text": "lets go when the plate lifts, so the motor stops"
+     },
+     {
+      "mark": "Screw",
+      "at": [
+       "33 mm",
+       "-14 mm",
+       "176 mm"
+      ],
+      "text": "climbs because the pusher cannot move"
+     }
+    ]
+   },
+   "expect": [
+    "joint of lift_j under 0.2 mm"
    ]
   },
   {
@@ -526,7 +709,13 @@
     {
      "t": "3.2 s",
      "for": "0.3 s",
-     "change": "syringe",
+     "change": "barrel",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "marks",
      "opacity": 0
     },
     {
@@ -592,7 +781,13 @@
     {
      "t": "5.8 s",
      "for": "0.4 s",
-     "change": "syringe",
+     "change": "barrel",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "marks",
      "opacity": 1
     },
     {

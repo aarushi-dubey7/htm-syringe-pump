@@ -4,6 +4,13 @@ part "Spring that takes up the play" {
   bought
   designation "Small compression spring, 10 mm outside, about 20 N when squeezed to 3.5 mm"
   color "#9aa2a8"
-  coil = tube(along: helix(d: 8.8 mm, pitch: 1.2 mm, turns: 2, about: place(origin: [33 mm, 0, 111.8 mm], z: [0, 0, 1])), d: 1 mm)
+  sketch coil_1_plan on xz { outline = polygon([[37.9 mm, 111.6 mm], [37.7536 mm, 111.9536 mm], [37.4 mm, 112.1 mm], [37.0464 mm, 111.9536 mm], [36.9 mm, 111.6 mm], [37.0464 mm, 111.2464 mm], [37.4 mm, 111.1 mm], [37.7536 mm, 111.2464 mm]]) }
+  coil_1 = revolve(coil_1_plan, axis: y, at: 33 mm)
+  sketch coil_2_plan on xz { outline = polygon([[37.9 mm, 112.7 mm], [37.7536 mm, 113.0536 mm], [37.4 mm, 113.2 mm], [37.0464 mm, 113.0536 mm], [36.9 mm, 112.7 mm], [37.0464 mm, 112.3464 mm], [37.4 mm, 112.2 mm], [37.7536 mm, 112.3464 mm]]) }
+  coil_2 = revolve(coil_2_plan, axis: y, at: 33 mm)
+  sketch coil_3_plan on xz { outline = polygon([[37.9 mm, 113.8 mm], [37.7536 mm, 114.1536 mm], [37.4 mm, 114.3 mm], [37.0464 mm, 114.1536 mm], [36.9 mm, 113.8 mm], [37.0464 mm, 113.4464 mm], [37.4 mm, 113.3 mm], [37.7536 mm, 113.4464 mm]]) }
+  coil_3 = revolve(coil_3_plan, axis: y, at: 33 mm)
+  sketch core_plan on xz { outline = polygon([[37.3 mm, 111.6 mm], [37.5 mm, 111.6 mm], [37.5 mm, 113.8 mm], [37.3 mm, 113.8 mm]]) }
+  core = revolve(core_plan, axis: y, at: 33 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

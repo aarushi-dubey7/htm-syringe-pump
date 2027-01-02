@@ -1,12 +1,11 @@
 partdown 3
-part "Printed sleeve" {
+part "Printed bearing sleeve" {
   material "PETG"
-  made by print(walls: 4, infill: 40)
-  color "#3f8fcf"
-  sketch c_plan on xy(182.1 mm) { outline = circle(d: 7.95 mm, center: [33 mm, 0]) }
-  c = extrude(c_plan, 6.8 mm)
-  sketch bore_plan on xy(189 mm) { outline = circle(d: 6.15 mm, center: [33 mm, 0]) }
+  made by print(walls: 5, infill: 40)
+  color "#2f7fc4"
+  sketch tube_plan on xy(183.1 mm) { outline = circle(d: 7.95 mm, center: [33 mm, 0]) }
+  tube = extrude(tube_plan, 6.8 mm)
+  sketch bore_plan on xy(190 mm) { outline = circle(d: 6.15 mm, center: [33 mm, 0]) }
   bore = cut(bore_plan, depth: 7 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(c.start, at: [33 mm, 0])
 }

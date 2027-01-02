@@ -1,0 +1,14 @@
+partdown 3
+part "M3 x 10 screw" {
+  material "304 stainless"
+  bought
+  designation "M3 x 10 mm socket head screw"
+  color "#4a4f54"
+  sketch head_plan on xy(0) { outline = circle(d: 5.5 mm, center: [0, 0]) }
+  head = extrude(head_plan, 3 mm)
+  sketch shank_plan on xy(-10 mm) { outline = circle(d: 2.9 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 10.1 mm)
+  sketch key_plan on xy(3.1 mm) { outline = move(ngon(6, across: 2.5 mm), by: [0, 0]) }
+  key = cut(key_plan, depth: 1.75 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

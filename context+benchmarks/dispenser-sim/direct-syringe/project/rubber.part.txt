@@ -3,8 +3,8 @@ part "Rubber end of the plunger" {
   material "Nitrile rubber" (density: 1200 kg/m3)
   bought
   designation "Comes with the syringe"
-  color "#26292c"
-  sketch rubber_half on xz { outline = polygon([[0, 37 mm], [6 mm, 37 mm], [6 mm, 42 mm], [0, 42 mm]]) }
-  rubber = revolve(rubber_half, axis: y)
+  color "#25282b"
+  sketch rubber_plan on xz { outline = polygon([[0, 37 mm], [4.6 mm, 37.9 mm], [6 mm, 38.3 mm], [6 mm, 39.3 mm], [5.5 mm, 39.6 mm], [5.5 mm, 40.4 mm], [6 mm, 40.7 mm], [6 mm, 42 mm], [0, 42 mm]]) }
+  rubber = revolve(rubber_plan, axis: y)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

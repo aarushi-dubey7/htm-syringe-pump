@@ -1,0 +1,14 @@
+partdown 3
+part "Printed flange clamp" {
+  material "PETG"
+  made by print(walls: 5, infill: 40)
+  color "#e0a030"
+  sketch bar_plan on xy(99.5 mm) { outline = rect(15.2 mm, 10 mm, center: [-16.4 mm, 0], corner: 1.5 mm) }
+  bar = extrude(bar_plan, 4.5 mm)
+  sketch heel_plan on xy(97 mm) { outline = rect(2.5 mm, 10 mm, center: [-22.75 mm, 0]) }
+  heel = extrude(heel_plan, 2.6 mm)
+  sketch m3_plan on xy(104.1 mm) { outline = circle(d: 3.4 mm, center: [-18.5 mm, 0]) }
+  m3 = cut(m3_plan, depth: 7.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [-18.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
