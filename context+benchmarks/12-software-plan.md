@@ -51,7 +51,7 @@ Before you can press Draw, the screen colors each line:
 - **Yellow:** 20 to 30°, so the line may be rougher.
 - **Red:** out of reach, or closer to its neighbor than the gap limit. Move it or leave it out.
 
-Expect the most red at fingertips and hand edges, which the simulation found hardest to reach. The screen is a web page on your laptop: [FastAPI](https://fastapi.tiangolo.com/) serves it and [Fabric.js](https://fabricjs.com/) handles the dragging.
+Expect the most red at fingertips and hand edges, which the simulation found hardest to reach. Over both sessions it reached 76 to 81% of the hand within 20° and 85 to 87% within 30°, depending on hand size. The screen is a web page on your laptop: [FastAPI](https://fastapi.tiangolo.com/) serves it and [Fabric.js](https://fabricjs.com/) handles the dragging.
 
 ## Turning a design into motion
 
@@ -60,7 +60,7 @@ Expect the most red at fingertips and hand edges, which the simulation found har
 3. **Cut lines into strokes.** Start a new stroke where the best angle changes or after about 2 seconds of drawing (*start*, about 12 mm at 6 mm/s). Strokes overlap by 0.5 mm (*start*) so joins don’t show.
 4. **Order the strokes.** Draw the far side first and work toward the nozzle’s parking spot, so the machine never leans over wet henna. Finish one cradle angle before the next.
 5. **Work out the motor positions.** The nozzle pivots 62 mm above its tip. Leaning 50° swings the tip 47.5 mm sideways and 22 mm up, so the frame and lift must move to cancel that.
-6. **Add travel moves.** Lift at least 5 mm above the highest skin nearby (*start*), cross, then come down slowly.
+6. **Add travel moves.** Plan a route around the frame, panels and cradle, because a straight line between two strokes can hit them. Use a small set of checked stopping points at full travel height, and go from one to the next. If no clear route exists, skip the stroke and tell you. Between close strokes, lift at least 5 mm above the highest skin nearby (*start*), cross, then come down slowly.
 7. **Run the safety check** on every point, described under safety limits.
 
 The simulation code already picks roll and lean and checks for collisions (`a2.py` and `check.py`), so start from that instead of writing it again.
@@ -153,13 +153,13 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Tip or nozzle holder to pad and cradle | Refuse below 3 mm (*start*) |
 | Cradle roll, palm down | −45° to +15° |
 | Cradle roll, palm up | −15° to +45° |
-| Lift travel (recheck) | −15 to 62 mm |
-| Lift above 60 mm | Forward-back position must be 0 or more |
-| Roll or lean change | Only with the nozzle raised clear of everything |
-| Travel moves (recheck) | Lift at 60 mm or higher, which cleared the empty cradle by at least 15 mm. Clearing a 30 mm thick hand is only an estimate. Every drawing move below that needs its whole path checked for collisions, at its own lean and roll |
+| Lift travel | −15 to 62 mm. A few hand-edge points need about 1 mm lower, so treat them as out of reach |
+| Lean change | Only at lift 55 mm or lower, at a checked spot away from the hand |
+| Cradle roll change | Only with the nozzle raised clear of everything |
+| Travel moves | Lift at 60 mm or higher, along a planned route around obstacles. Every move, at any height, has its whole path checked for collisions at its own lean and roll |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set FluidNC’s own travel limits: head −125 to 120 mm, beam 4 to 190 mm, lift −15 to 62 mm, pump 0 to 44 mm. Park upright at head −100, beam 185, lift 58. The head’s range also depends on the lean, so the gatekeeper must check it: −125 to 109 mm upright, −120 to 27 mm at +50°, and −50 to 120 mm at −50°. The nozzle tip sits 99 mm forward of the beam. Longer rails are planned to extend beam travel to 240 mm so the tip reaches the fingertips and the webcam sees all three main cradle markers (planned, recheck). Keep 190 mm until they are in the 3D model. A first 3D check found no clash at 109, 27 and −50 mm, or at the parking spot. The other ends of those head ranges haven’t been tested, and neither have the paths between positions, so recheck all of these. FluidNC’s limits still apply if the app has a bug, but they can’t prevent every crash. For example, at lift −15 and lean +50° the syringe unit hits a flat cradle, although each number is within its limit. Full-lean drawing near the fingertips can hit it too, so some fingertip sides may be out of reach. Only the gatekeeper’s full path check catches that.
+Also set FluidNC’s own travel limits: head −150 to 150 mm, beam 6 to 240 mm, lift −15 to 62 mm, pump 0 to 44 mm. The head’s range also depends on the lean, so the gatekeeper must check it: −150 to 95 mm upright, −150 to 10 mm at +50°, and −75 to 150 mm at −50°. The nozzle tip sits 99 mm forward of the beam. Park upright at head −100, beam 185, lift 58 (recheck in the larger frame). These numbers come from the 3D model with the 5 mL syringe, and nothing is built yet. The model found no clash at the drawing positions it tried, palm up or palm down, but straight travel moves did hit the frame or panels. FluidNC’s limits still apply if the app has a bug, but they can’t prevent every crash, because each number can be within its limit while the syringe unit still hits something. Only the gatekeeper’s full path check catches that.
 
 ### What happens when something goes wrong
 
@@ -231,9 +231,9 @@ Write `planner` and `gatekeeper` with a preview that draws the planned path on s
 
 The first five fit in the working copy of the 3D model, which isn’t published yet. The touch plate, test card and waste cup share a stand to the right of the hand.
 
-- [ ] **A mount for a small line laser** on the opposite side of the nozzle from the webcam, leaning about 25° from upright, with its line running along the hand through the tip point (planned, recheck). It needs a wide lens, at least 45° each side (sold as 90°). Finger sides may hide the line in places, so expect gaps in the scan.
+- [ ] **A mount for a small line laser** on the opposite side of the nozzle from the webcam, leaning about 25° from upright, with its line running along the hand through the tip point. It needs a wide lens, at least 45° each side (sold as 90°). Finger sides may hide the line in places, so expect gaps in the scan.
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
-- [ ] **Flat spots for four printed markers** on hard parts of the cradle, about 15 mm square, never on foam and never where a hand or thumb rests. At least three must show at every cradle roll, and not in one line. Spread them toward the wrist and fingertip ends on both sides. The two front tabs in the first model get covered, so they need new places. One more marker stays fixed on the base, in view when the machine parks, so a shifted camera can be told from a shifted cradle (30 mm square, planned at x −78, y 86, top at z −20 mm, recheck).
+- [ ] **Flat spots for four printed markers** on hard parts of the cradle, about 15 mm square, never on foam and never where a hand or thumb rests. At least three must show at every cradle roll, and not in one line. Spread them toward the wrist and fingertip ends on both sides. The two front tabs in the first model get covered, so they need new places. One more marker stays fixed on the base, in view when the machine parks, so a shifted camera can be told from a shifted cradle (30 mm square at x −78, y 86, top at z −20 mm).
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
 - [ ] **One of your two 5 V relay modules** wired in series with the restart circuit, powered from the Pico’s USB supply. Losing USB power should drop it. Check on the bench that the Pico’s 3.3 V signal switches it fully off, because some 5 V modules don’t release at 3.3 V.
 - [ ] **Space for the new boards** in the electronics box: the E4 (90 × 67 mm), the Pico and one small TMC2209 driver for the roll motor. Without the rolling cradle, the extra driver isn’t needed.
