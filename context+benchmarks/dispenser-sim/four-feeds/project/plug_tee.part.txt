@@ -7,14 +7,14 @@ part "Turning plug, T bore" {
   // z points at the viewer here: the plug turns about it, and the bore lies in the cut face.
   sketch plug_plan on xz(-12 mm) { outline = circle(d: 16 mm, center: [0, 0]) }
   plug = extrude(plug_plan, 12 mm)
-  sketch key_plan on xz(-16 mm) { outline = circle(d: 4.6 mm, center: [0, 0]) }
-  key = extrude(key_plan, 4.5 mm)
-  sketch lever_plan on xz(0.2 mm) { outline = rect(22.5 mm, 5 mm, center: [16.75 mm, 0], corner: 1.2 mm) }
-  lever = extrude(lever_plan, 3.8 mm)
-  sketch lever_foot_plan on xz(-0.5 mm) { outline = rect(1.8 mm, 4.4 mm, center: [6.5 mm, 0]) }
-  lever_foot = extrude(lever_foot_plan, 1.5 mm)
+  sketch key_plan on xz(-15 mm) { outline = circle(d: 4.8 mm, center: [0, 0]) }
+  key = extrude(key_plan, 3.5 mm)
+  sketch lever_plan on xz(-18.8 mm) { outline = rect(33 mm, 9 mm, center: [11.5 mm, 0], corner: 2 mm) }
+  lever = extrude(lever_plan, 4.2 mm)
+  sketch horn_plan on xz(-16 mm) { outline = circle(d: 4.9 mm) }
+  horn_hole = cut(horn_plan, depth: 3.5 mm)
   flow = cut(along: [[0, 0, 12 mm], [0, 0, -12 mm]], d: 3 mm)
-  side_flow = cut(along: [[0, 0, 0], [7.9 mm, 0, 0]], d: 3 mm)
+  side_flow = cut(along: [[0, 0, 0], [9 mm, 0, 0]], d: 3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame turn = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
 }

@@ -1,0 +1,16 @@
+partdown 3
+part "Link with a universal joint at each end" {
+  material "304 stainless"
+  bought
+  designation "Small double universal joint"
+  color "#e0b93c"
+  // It carries the turning from the centred motor shaft to the rotor, whose middle wobbles in a 3 mm circle.
+  // rough: the cross pins of the two joints are left out.
+  rod = tube(along: [[0, 0, 95 mm], [1.5 mm, 0, 86 mm]], d: 2.4 mm)
+  sketch top_half on xz { outline = path([0, 92.5 mm], arc([0, 97.5 mm], through: [2.5 mm, 95 mm])) }
+  top_ball = revolve(top_half, axis: y)
+  sketch low_half on xz { outline = path([1.5 mm, 83.5 mm], arc([1.5 mm, 88.5 mm], through: [4 mm, 86 mm])) }
+  low_ball = revolve(low_half, axis: y, at: 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rotor_axis = place(origin: [1.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -4,7 +4,7 @@ part "Rubber seal of the plunger" {
   bought
   designation "Comes with the syringe"
   color "#26292c"
-  sketch rubber_half on xz { outline = polygon([[0, 0], [2.35 mm, 0], [2.35 mm, 6 mm], [0, 6 mm]]) }
+  sketch rubber_half on xz { outline = polygon([[0, 0], [2.4 mm, 0], [2.4 mm, 6 mm], [0, 6 mm]]) }
   rubber = revolve(rubber_half, axis: y)
   // The front half is taken away so that the henna inside can be seen.
   section = cut(above: xz)

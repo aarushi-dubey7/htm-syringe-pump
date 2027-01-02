@@ -31,9 +31,11 @@
    "b_tip",
    "b_tube",
    "b_valve",
-   "b_valve_henna",
+   "b_henna_in",
+   "b_henna_out",
    "b_seal",
    "b_pin",
+   "b_henna_neck",
    "b_crank",
    "b_servo",
    "b_feed",
@@ -354,7 +356,13 @@
     {
      "t": "0 s",
      "for": "0.05 s",
-     "change": "b_valve_henna",
+     "change": "b_henna_in",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_out",
      "opacity": 0
     },
     {
@@ -367,6 +375,12 @@
      "t": "0 s",
      "for": "0.05 s",
      "change": "b_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_neck",
      "opacity": 0
     },
     {
@@ -835,6 +849,38 @@
       1,
       1
      ]
+    },
+    {
+     "t": "3.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-236 mm",
+       "0 mm",
+       "58 mm"
+      ],
+      "span": "150 mm"
+     }
+    },
+    {
+     "t": "6.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-226 mm",
+       "0 mm",
+       "134 mm"
+      ],
+      "span": "400 mm"
+     }
     }
    ],
    "electronics": {
@@ -844,7 +890,7 @@
      }
     },
     "loop": {
-     "open": "tap < 45 deg"
+     "open": "tap < 20 deg"
     },
     "outputs": [
      {
@@ -1470,22 +1516,29 @@
      ]
     },
     {
-     "t": "0.4 s",
-     "for": "0.6 s",
+     "t": "0.3 s",
+     "for": "0.35 s",
      "drive": "b_pin_j",
-     "to": "0 mm",
+     "to": "3 mm",
      "hold": "999 s",
      "button": "Draw a line"
     },
     {
-     "t": "0.7 s",
-     "for": "0.3 s",
+     "t": "0.3 s",
+     "for": "0.35 s",
      "change": "b_tip_end",
      "scale": [
       1,
       1,
       1
      ]
+    },
+    {
+     "t": "0.65 s",
+     "for": "0.35 s",
+     "drive": "b_pin_j",
+     "to": "0 mm",
+     "hold": "999 s"
     },
     {
      "t": "1 s",
@@ -1547,20 +1600,59 @@
     },
     {
      "t": "5 s",
-     "for": "0.8 s",
+     "for": "0.5 s",
+     "drive": "b_pin_j",
+     "to": "3 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.6 s",
      "drive": "b_pin_j",
      "to": "3.6 mm",
      "hold": "999 s"
     },
     {
-     "t": "5.5 s",
-     "for": "0.4 s",
+     "t": "5.6 s",
+     "for": "0.6 s",
      "change": "b_tip_end",
      "scale": [
       1,
       1,
       0.03
      ]
+    },
+    {
+     "t": "3.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-104 mm",
+       "0 mm",
+       "56 mm"
+      ],
+      "span": "130 mm"
+     }
+    },
+    {
+     "t": "7 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "-98 mm",
+       "0 mm",
+       "134 mm"
+      ],
+      "span": "400 mm"
+     }
     }
    ],
    "electronics": {
@@ -1570,7 +1662,7 @@
      }
     },
     "loop": {
-     "shut": "pin > 3 mm"
+     "shut": "pin > 2.9 mm"
     },
     "outputs": [
      {
@@ -1991,7 +2083,13 @@
     {
      "t": "0 s",
      "for": "0.05 s",
-     "change": "b_valve_henna",
+     "change": "b_henna_in",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_out",
      "opacity": 0
     },
     {
@@ -2004,6 +2102,12 @@
      "t": "0 s",
      "for": "0.05 s",
      "change": "b_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_neck",
      "opacity": 0
     },
     {
@@ -2347,8 +2451,9 @@
      }
     },
     "loop": {
-     "fill": "top > 45 deg",
-     "open": "low < 45 deg"
+     "fill": "top > 70 deg",
+     "feed": "top < 20 deg",
+     "open": "low < 20 deg"
     },
     "outputs": [
      {
@@ -2387,7 +2492,7 @@
        "111 mm"
       ],
       "text": "joins small to tip",
-      "when": "not(fill)"
+      "when": "feed"
      },
      {
       "mark": "Low tap",
@@ -2735,7 +2840,13 @@
     {
      "t": "0 s",
      "for": "0.05 s",
-     "change": "b_valve_henna",
+     "change": "b_henna_in",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_out",
      "opacity": 0
     },
     {
@@ -2748,6 +2859,12 @@
      "t": "0 s",
      "for": "0.05 s",
      "change": "b_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "b_henna_neck",
      "opacity": 0
     },
     {
@@ -3045,24 +3162,24 @@
      "opacity": 0
     },
     {
-     "t": "0.5 s",
-     "for": "0.2 s",
-     "change": "e_flow",
-     "opacity": 1,
+     "t": "0.6 s",
+     "for": "4 s",
+     "drive": "e_orbit_j",
+     "to": "-684 deg",
+     "hold": "999 s",
      "button": "Draw a line"
     },
     {
-     "t": "0.5 s",
+     "t": "0.6 s",
      "for": "0.2 s",
-     "change": "e_flow_low",
+     "change": "e_flow",
      "opacity": 1
     },
     {
      "t": "0.6 s",
-     "for": "4 s",
-     "drive": "e_orbit_j",
-     "to": "-1530 deg",
-     "hold": "999 s"
+     "for": "0.2 s",
+     "change": "e_flow_low",
+     "opacity": 1
     },
     {
      "t": "0.6 s",
@@ -3129,6 +3246,38 @@
       1,
       1
      ]
+    },
+    {
+     "t": "1.2 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "238 mm",
+       "0 mm",
+       "78 mm"
+      ],
+      "span": "190 mm"
+     }
+    },
+    {
+     "t": "5.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "7 deg"
+      ],
+      "at": [
+       "218 mm",
+       "0 mm",
+       "134 mm"
+      ],
+      "span": "400 mm"
+     }
     }
    ],
    "electronics": {

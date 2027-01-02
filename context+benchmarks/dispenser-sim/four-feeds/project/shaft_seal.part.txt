@@ -4,7 +4,7 @@ part "Shaft seal" {
   bought
   designation "Rubber shaft seal, 5 mm"
   color "#26292c"
-  sketch ring_half on xz { outline = polygon([[2.55 mm, 101.7 mm], [4.55 mm, 101.7 mm], [4.55 mm, 103.8 mm], [2.55 mm, 103.8 mm]]) }
+  sketch ring_half on xz { outline = polygon([[2.5 mm, 101.7 mm], [4.55 mm, 101.7 mm], [4.55 mm, 103.8 mm], [2.5 mm, 103.8 mm]]) }
   ring = revolve(ring_half, axis: y)
   // The front half is taken away so that the henna inside can be seen.
   section = cut(above: xz)
