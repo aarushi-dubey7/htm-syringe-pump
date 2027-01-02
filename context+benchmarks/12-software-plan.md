@@ -154,10 +154,10 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Lift travel (recheck) | −15 to 62 mm |
 | Lift above 60 mm | Forward-back position must be 0 or more |
 | Roll or lean change | Only with the nozzle raised clear of everything |
-| Travel moves (recheck) | Lift at 60 mm or higher. Every drawing move below that needs its whole path checked for collisions, at its own lean and roll |
+| Travel moves (recheck) | Lift at 60 mm or higher, which cleared the empty cradle by at least 15 mm. Clearing a 30 mm thick hand is only an estimate. Every drawing move below that needs its whole path checked for collisions, at its own lean and roll |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set FluidNC’s own travel limits: head −125 to 120 mm, beam −4 to 190 mm, lift −15 to 62 mm, pump 0 to 44 mm. Park upright at head −100, beam 185, lift 58. The head’s range also depends on the lean, so the gatekeeper must check it: −125 to 109 mm upright, −120 to 27 mm at +50°, and −50 to 120 mm at −50°. These are provisional numbers from a 2D estimate with an assumed hand shape, so recheck them after the 3D check. FluidNC’s limits still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set FluidNC’s own travel limits: head −125 to 120 mm, beam 4 to 190 mm, lift −15 to 62 mm, pump 0 to 44 mm. Park upright at head −100, beam 185, lift 58. The head’s range also depends on the lean, so the gatekeeper must check it: −125 to 109 mm upright, −120 to 27 mm at +50°, and −50 to 120 mm at −50°. The nozzle tip sits 99 mm forward of the beam. A first 3D check found no clash at 109, 27 and −50 mm, or at the parking spot. The other ends of those head ranges haven’t been tested, and neither have the paths between positions, so recheck all of these. FluidNC’s limits still apply if the app has a bug, but they can’t prevent every crash. For example, at lift −15 and lean +50° the syringe unit hits a flat cradle, although each number is within its limit. Only the gatekeeper’s full path check catches that.
 
 ### What happens when something goes wrong
 
