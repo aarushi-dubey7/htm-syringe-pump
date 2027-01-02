@@ -1,0 +1,10 @@
+partdown 3
+part "Water line" {
+  material "PTFE" (density: 2200 kg/m3)
+  bought
+  designation "PTFE tube, 2 mm inside, 4 mm outside, about 300 mm (on hand or buy)"
+  // rough: only the part beside the pod is drawn. It runs on around the side of the head plate to the pump. Leave a loose loop long enough for the whole lift.
+  color "#4f9bd9"
+  hose = tube(along: spline([[-16.5 mm, -71.5 mm, 208.7 mm], [-30 mm, -66 mm, 204 mm], [-34 mm, -66 mm, 170 mm], [-34 mm, -62 mm, 150 mm]]), d: 4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

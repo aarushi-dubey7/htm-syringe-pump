@@ -1,0 +1,13 @@
+partdown 3
+part "Lid post" {
+  material "PETG"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "ABS"
+  color "#ece5d6"
+  sketch post_plan on xy(-80 mm) { outline = rect(12.2 mm, 20 mm, center: [-6.1 mm, 0]) }
+  post = extrude(post_plan, 80 mm)
+  panel_screws = hole(post.right, at: [[-6 mm, -64 mm], [6 mm, -64 mm]], d: 2.6 mm, depth: 10 mm)
+  lid_screw = hole(post.top, at: [-6 mm, 0], d: 2.6 mm, depth: 14 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-6 mm, 0, 0], z: [0, 0, 1])
+}

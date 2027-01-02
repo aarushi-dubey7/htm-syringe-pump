@@ -1,0 +1,18 @@
+partdown 3
+part "Phone" {
+  material "Glass" (density: 2300 kg/m3)
+  bought
+  designation "The phone (already owned)"
+  mass 200 g
+  // rough: 76 x 152 x 9 mm assumed. Change these before printing the holder.
+  color "#23272e"
+  sketch phone_plan on xy(342 mm) { outline = rect(76 mm, 152 mm, center: [-20 mm, 20 mm], corner: 9 mm) }
+  phone = extrude(phone_plan, 9 mm)
+  screen_rim = fillet(edges(phone.top, phone.sides), 1.5 mm)
+  color phone.top "#8fc1e3"
+  sketch lens_plan on phone.bottom { outline = circle(d: 11 mm, center: [2 mm, -80 mm]) + circle(d: 11 mm, center: [2 mm, -64 mm]) }
+  lenses = cut(lens_plan, depth: 0.6 mm)
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

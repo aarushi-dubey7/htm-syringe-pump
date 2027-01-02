@@ -1,0 +1,14 @@
+partdown 3
+part "Pressure bottle" {
+  material "PET" (density: 1380 kg/m3)
+  bought
+  designation "Soda bottle preform, 2 litre size, 28 mm neck, with cap (buy 2)"
+  // why: a preform is the thick tube that soda bottles are blown from, so it is made to hold pressure, and it opens with one screw cap.
+  // rough: 30 mm wide and 150 mm long with its cap is typical, not measured. A window is drawn in it only so that the cone shows.
+  color "#cfe3ea"
+  sketch half on xz { wall = polygon([[10.8 mm, 2 mm], [13 mm, 2 mm], [13 mm, 17 mm], [16.5 mm, 17 mm], [16.5 mm, 20 mm], [15 mm, 20 mm], [15 mm, 139 mm], [10 mm, 147 mm], [0, 150 mm], [0, 146.5 mm], [8 mm, 144 mm], [11.9 mm, 138 mm], [11.9 mm, 24 mm], [10.8 mm, 20 mm]]) }
+  shell = revolve(half, axis: y)
+  sketch window_plan on xz(20 mm) { outline = rect(13 mm, 92 mm, center: [0, 88 mm], corner: 3 mm) }
+  window = cut(window_plan, depth: 14 mm)
+  frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

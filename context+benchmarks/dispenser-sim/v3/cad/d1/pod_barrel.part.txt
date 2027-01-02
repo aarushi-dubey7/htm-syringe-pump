@@ -1,0 +1,14 @@
+partdown 3
+part "Henna barrel" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "10 cc dispensing barrel with luer-lock outlet (buy a few, one per fill)"
+  // rough: 91.2 mm long, 18.64 mm outside and 15.6 mm inside are listed for the Jensen JG10A-BLL. Measure yours before printing the clip.
+  color "#dfe8ee"
+  sketch half on xz { wall = polygon([[1 mm, 0], [4.5 mm, 0], [4.5 mm, 8 mm], [9.3 mm, 12 mm], [9.3 mm, 89.2 mm], [12 mm, 89.2 mm], [12 mm, 91.2 mm], [7.8 mm, 91.2 mm], [7.8 mm, 12.5 mm], [1 mm, 7 mm]]) }
+  shell = revolve(half, axis: y)
+  // rough: a window is drawn only so that the henna and piston show. The real barrel is see-through.
+  sketch window_plan on xz(15 mm) { outline = rect(8 mm, 58 mm, center: [0, 46 mm], corner: 2 mm) }
+  window = cut(window_plan, depth: 14 mm)
+  frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Tap servo" {
+  material "ABS" (density: 1100 kg/m3)
+  bought
+  designation "MG92B metal-gear servo, 23 x 12 x 31 mm (buy)"
+  mass 14 g
+  // why: BD lists up to 0.35 N m to turn a stopcock. An MG92B stalls near 0.30 N m at 4.8 V and an MG90S near 0.18, so measure your tap first.
+  // rough: same outline as the small servos, body up to 2 mm longer. Makes differ by up to 1 mm.
+  color "#33507a"
+  // The shaft points up at the origin, and z = 0 is the shaft's end.
+  sketch case_plan on xy(-29.9 mm) { outline = rect(22.8 mm, 12.2 mm, center: [5.5 mm, 0]) }
+  case = extrude(case_plan, 22.7 mm)
+  sketch ear_plan on xy(-14.5 mm) { outline = rect(32.2 mm, 12.2 mm, center: [5.5 mm, 0], corner: 1 mm) }
+  ears = extrude(ear_plan, 2.5 mm)
+  sketch boss_plan on xy(-7.2 mm) { outline = circle(d: 11.8 mm) + circle(d: 5 mm, center: [6.5 mm, 0]) }
+  boss = extrude(boss_plan, 4 mm)
+  sketch shaft_plan on xy(-3.2 mm) { outline = circle(d: 4.8 mm) }
+  shaft = extrude(shaft_plan, 3.2 mm)
+  screw_holes = hole(ears.top, at: [[-8.4 mm, 0], [19.4 mm, 0]], d: 2.2 mm)
+  color shaft "#c8a24b"
+  frame ears_seat = place(origin: [0, 0, -14.5 mm], z: [0, 0, 1])
+  frame shaft_end = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ears_top = place(origin: [0, 0, -12 mm], z: [0, 0, 1])
+}

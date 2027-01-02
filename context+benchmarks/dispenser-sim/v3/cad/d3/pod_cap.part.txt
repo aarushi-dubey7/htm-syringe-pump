@@ -1,0 +1,12 @@
+partdown 3
+part "Bottle cap" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "28 mm bottle cap, drilled twice"
+  color "#3b6ea5"
+  sketch plan on xy { outline = circle(d: 30.5 mm) - circle(d: 8.2 mm, center: [3 mm, 0]) - circle(d: 5.2 mm, center: [-7 mm, 0]) }
+  floor_disc = extrude(plan, 2 mm)
+  sketch skirt_plan on xy(2 mm) { outline = circle(d: 30.5 mm) - circle(d: 26.1 mm) }
+  skirt = extrude(skirt_plan, 14.5 mm)
+  frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

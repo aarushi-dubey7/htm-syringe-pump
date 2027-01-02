@@ -1,0 +1,16 @@
+partdown 3
+part "Tap key" {
+  material "PETG"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ABS"
+  color "#d9822b"
+  // Joins the servo shaft to the tap. The tap's own handle is cut off. z = 0 is the end that faces the servo.
+  sketch plan on xy(0.3 mm) { outline = circle(d: 11 mm) }
+  body = extrude(plan, 7.1 mm)
+  sketch shaft_plan on xy(3.4 mm) { outline = circle(d: 4.9 mm) }
+  shaft_hole = cut(shaft_plan, depth: 3.4 mm)
+  sketch slot_plan on xy(7.4 mm) { outline = rect(4.2 mm, 6.2 mm, corner: 0.5 mm) }
+  tap_slot = cut(slot_plan, depth: 3.1 mm)
+  frame servo_end = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 7.4 mm], z: [0, 0, 1])
+}

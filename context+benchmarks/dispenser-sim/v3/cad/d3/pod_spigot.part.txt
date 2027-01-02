@@ -1,0 +1,13 @@
+partdown 3
+part "Cone nose fitting" {
+  material "PETG"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ABS"
+  // why: the nose tapers from 4 to 8 mm, so the cut end of any henna cone pushes on until it is tight. A small cable tie holds it.
+  // why: it goes in from inside the cap, with an O-ring under its flange and a nut outside, so pressure pushes the flange onto its seal.
+  color "#d9822b"
+  sketch half on xz { body = polygon([[0.9 mm, -9 mm], [1.5 mm, -9 mm], [1.7 mm, -5 mm], [1.7 mm, -4.4 mm], [4 mm, -4.4 mm], [4 mm, 2 mm], [6 mm, 2 mm], [6 mm, 5 mm], [4 mm, 6 mm], [2 mm, 20 mm], [1.2 mm, 20 mm], [0.9 mm, 4 mm]]) }
+  body = revolve(half, axis: y)
+  frame outlet = place(origin: [-3 mm, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, -9 mm], z: [0, 0, 1])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Henna cone" {
+  material "Henna paste" (density: 1150 kg/m3)
+  bought
+  designation "Any henna cone. Drawn: 135.4 mm long, 22.5 x 16 mm at its wide end, measured by Akash"
+  // rough: the pointed end is cut off where it is about 7 mm wide. The flat crimped end is not drawn.
+  param full_length = 135.4 mm in 100..160 mm "Whole cone length"
+  param wide = 22.5 mm in 15..23 mm "Width of the wide end"
+  param deep = 16 mm in 12..23 mm "Depth of the wide end"
+  color "#2f7d4f"
+  let cut_part = full_length * 7 / 22.5
+  sketch nose on xy(12 mm) { outline = circle(d: 7.2 mm) }
+  sketch wide_end on xy(12 mm + full_length - cut_part) { outline = ellipse(deep, wide) }
+  skin = loft([nose, wide_end])
+  sketch room on xy(20.3 mm) { outline = circle(d: 6.4 mm) }
+  nose_room = cut(room, depth: 9 mm)
+  frame outlet = place(origin: [-3 mm, 0, 0], z: [0, 0, 1])
+}

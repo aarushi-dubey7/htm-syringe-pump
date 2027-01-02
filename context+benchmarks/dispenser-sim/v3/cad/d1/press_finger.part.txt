@@ -1,0 +1,14 @@
+partdown 3
+part "Pull-back finger" {
+  material "PETG"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ABS"
+  color "#d9822b"
+  // why: the finger presses the rubber button while drawing and lets go after the tap shuts, so a little henna is drawn back up the tip.
+  sketch plan on xy(43.2 mm) { outline = slot(from: [8 mm, -95.7 mm], to: [-1 mm, -98.5 mm], width: 8.5 mm, end_width: 5 mm) - circle(d: 4.9 mm, center: [8 mm, -95.7 mm]) }
+  finger = extrude(plan, 3.6 mm)
+  sketch boss_plan on xy(46.5 mm) { outline = circle(d: 8.5 mm, center: [8 mm, -95.7 mm]) - circle(d: 4.9 mm, center: [8 mm, -95.7 mm]) }
+  boss = extrude(boss_plan, 6.4 mm)
+  frame press_axis = place(origin: [8 mm, -95.7 mm, 50 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [4 mm, -97 mm, 43.2 mm], z: [0, 0, 1])
+}
