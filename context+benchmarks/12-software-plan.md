@@ -28,6 +28,8 @@ One session covers one side of one hand. The palm is a separate session with its
 
 The phone finds the outline and the webcam measures the height. A photo alone can’t give height well enough, because the nozzle has to stay about 1 mm above curved skin.
 
+The webcam doesn’t look straight down. It sits beside the nozzle and tilts about 33° toward the tip, so the app must use its measured position and angle whenever it aims at a marker or turns a picture into positions. The laser must hit the skin from a clearly different angle than the webcam’s, at least 25° apart (*start*), or the line won’t shift enough to show height.
+
 1. **Find the hand.** [MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker/python) marks 21 points, such as knuckles and fingertips, and says left or right. Use it only for rough placement.
 2. **Set the scale.** Small printed square markers on the cradle rim tell [OpenCV](https://docs.opencv.org/4.x/df/d4a/tutorial_charuco_detection.html) how many pixels make a millimeter.
 3. **Scan the shape.** A low-power laser draws a thin line across the hand while the webcam passes over it. Where the skin is higher, the line shifts in the picture, and that shift gives the height. Expect a few minutes for several passes at a few cradle angles.
@@ -230,7 +232,7 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 
 - [ ] **A mount for a small line laser** on the webcam bracket, 35° from upright, with its line running along the hand.
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
-- [ ] **Flat spots for four printed markers** on hard parts of the cradle, about 15 mm square, never on foam and never where a hand or thumb rests. At least three must show at every cradle roll, and not in one line. Spread them toward the wrist and fingertip ends on both sides. The two front tabs in the first model get covered, so they need new places.
+- [ ] **Flat spots for four printed markers** on hard parts of the cradle, about 15 mm square, never on foam and never where a hand or thumb rests. At least three must show at every cradle roll, and not in one line. Spread them toward the wrist and fingertip ends on both sides. The two front tabs in the first model get covered, so they need new places. One more marker stays fixed on the base, in view when the machine parks, so a shifted camera can be told from a shifted cradle (planned at x −78, y 86, top at z −20 mm, recheck).
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
 - [ ] **One of your two 5 V relay modules** wired in series with the restart circuit, powered from the Pico’s USB supply. Losing USB power should drop it. Check on the bench that the Pico’s 3.3 V signal switches it fully off, because some 5 V modules don’t release at 3.3 V.
 - [ ] **Space for the new boards** in the electronics box: the E4 (90 × 67 mm), the Pico and one small TMC2209 driver for the roll motor. Without the rolling cradle, the extra driver isn’t needed.
