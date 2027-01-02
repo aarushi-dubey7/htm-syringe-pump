@@ -86,10 +86,10 @@ def knob(key,title,x,z0,zh):
 knob('knob_clamp','Printed clamp knob',-18.5,104,108); knob('knob_pusher','Printed pusher knob',0,125,128)
 s=printed('sleeve','Printed bearing sleeve',BLUE); s.add_cylz('tube',SX,0,7.95,183.1,189.9); s.cut_cylz('bore',SX,0,6.15,183,190)
 l=printed('limit_plate','Printed push limiter plate',AMBER)
-def side(m): return tuple((SX+m*d,z) for d,z in ((0,190),(12.4,190),(13.2,189.2),(13.2,181.2),(25,181.2),(25,184.2),(15.9,184.2),(15.9,196),(0,196)))
+def side(m): return tuple((SX+m*d,z) for d,z in ((0,190),(12.8,190),(13.2,189.6),(13.2,181.2),(25,181.2),(25,184.2),(15.9,184.2),(15.9,196),(0,196)))
 l.add_prismy('half_1',side(1),-12.5,12.5,why='Two springs hold this plate down on the bearing. If the tip blocks, the screw lifts it and the switch opens.'); l.add_prismy('half_2',side(-1),-12.5,12.5)
 l.add_box('nose',26,40,-24,-12.4,193,196,0); l.cut_cylz('nut_hole',SX,0,18.6,189.9,196.1); l.cut_box('m2_slot',28.5,37.5,-21.3,-19.1,192.9,196.1,0,why='The small screw slides along this slot until it sits over the button of the switch.')
-for i,x in enumerate(SP): l.cut_cylz(f'm3_{i+1}',x,0,3.6,181.1,184.3)
+for i,x in enumerate(SP): l.cut_box(f'm3_{i+1}',x-2.2,x+2.2,-1.8,1.8,181.1,184.3,1.7)
 # ============ syringe ============
 y=bought('barrel','5 ml syringe barrel','Polypropylene','#e4eef2','5 ml luer lock syringe, 12 mm bore. Measure yours, brands differ. New one for each person',.35,'syringe')
 R=SOD/2

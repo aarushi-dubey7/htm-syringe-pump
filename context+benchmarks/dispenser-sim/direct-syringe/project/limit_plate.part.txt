@@ -4,9 +4,9 @@ part "Printed push limiter plate" {
   made by print(walls: 5, infill: 40)
   color "#e0a030"
   // Two springs hold this plate down on the bearing. If the tip blocks, the screw lifts it and the switch opens.
-  sketch half_1_plan on xz(-12.5 mm) { outline = polygon([[33 mm, 190 mm], [45.4 mm, 190 mm], [46.2 mm, 189.2 mm], [46.2 mm, 181.2 mm], [58 mm, 181.2 mm], [58 mm, 184.2 mm], [48.9 mm, 184.2 mm], [48.9 mm, 196 mm], [33 mm, 196 mm]]) }
+  sketch half_1_plan on xz(-12.5 mm) { outline = polygon([[33 mm, 190 mm], [45.8 mm, 190 mm], [46.2 mm, 189.6 mm], [46.2 mm, 181.2 mm], [58 mm, 181.2 mm], [58 mm, 184.2 mm], [48.9 mm, 184.2 mm], [48.9 mm, 196 mm], [33 mm, 196 mm]]) }
   half_1 = extrude(half_1_plan, 25 mm)
-  sketch half_2_plan on xz(-12.5 mm) { outline = polygon([[33 mm, 190 mm], [20.6 mm, 190 mm], [19.8 mm, 189.2 mm], [19.8 mm, 181.2 mm], [8 mm, 181.2 mm], [8 mm, 184.2 mm], [17.1 mm, 184.2 mm], [17.1 mm, 196 mm], [33 mm, 196 mm]]) }
+  sketch half_2_plan on xz(-12.5 mm) { outline = polygon([[33 mm, 190 mm], [20.2 mm, 190 mm], [19.8 mm, 189.6 mm], [19.8 mm, 181.2 mm], [8 mm, 181.2 mm], [8 mm, 184.2 mm], [17.1 mm, 184.2 mm], [17.1 mm, 196 mm], [33 mm, 196 mm]]) }
   half_2 = extrude(half_2_plan, 25 mm)
   sketch nose_plan on xy(193 mm) { outline = rect(14 mm, 11.6 mm, center: [33 mm, -18.2 mm]) }
   nose = extrude(nose_plan, 3 mm)
@@ -15,9 +15,9 @@ part "Printed push limiter plate" {
   // The small screw slides along this slot until it sits over the button of the switch.
   sketch m2_slot_plan on xy(196.1 mm) { outline = rect(9 mm, 2.2 mm, center: [33 mm, -20.2 mm]) }
   m2_slot = cut(m2_slot_plan, depth: 3.2 mm)
-  sketch m3_1_plan on xy(184.3 mm) { outline = circle(d: 3.6 mm, center: [12.8 mm, 0]) }
+  sketch m3_1_plan on xy(184.3 mm) { outline = rect(4.4 mm, 3.6 mm, center: [12.8 mm, 0], corner: 1.7 mm) }
   m3_1 = cut(m3_1_plan, depth: 3.2 mm)
-  sketch m3_2_plan on xy(184.3 mm) { outline = circle(d: 3.6 mm, center: [53.2 mm, 0]) }
+  sketch m3_2_plan on xy(184.3 mm) { outline = rect(4.4 mm, 3.6 mm, center: [53.2 mm, 0], corner: 1.7 mm) }
   m3_2 = cut(m3_2_plan, depth: 3.2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame f_striker = place(origin: [33 mm, -20.2 mm, 199.7 mm], z: [0, 0, 1], x: [1, 0, 0])

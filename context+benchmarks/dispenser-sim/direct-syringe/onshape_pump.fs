@@ -388,14 +388,14 @@ export const make_limit_plate = defineFeature(function(context is Context, id is
         const p = sizes(context);
         build(context, id + "part", ["Printed push limiter plate", "PETG", 970, [0.8784, 0.6275, 0.1882], 1, "Print in PETG, 5 walls, 40% infill"], 0, [
             // Two springs hold this plate down on the bearing. If the tip blocks, the screw lifts it and the switch opens.
-            ["+", "half_1", prismy([[33, 190], [45.4, 190], [46.2, 189.2], [46.2, 181.2], [58, 181.2], [58, 184.2], [48.9, 184.2], [48.9, 196], [33, 196]], -12.5, 12.5)],
-            ["+", "half_2", prismy([[33, 190], [20.6, 190], [19.8, 189.2], [19.8, 181.2], [8, 181.2], [8, 184.2], [17.1, 184.2], [17.1, 196], [33, 196]], -12.5, 12.5)],
+            ["+", "half_1", prismy([[33, 190], [45.8, 190], [46.2, 189.6], [46.2, 181.2], [58, 181.2], [58, 184.2], [48.9, 184.2], [48.9, 196], [33, 196]], -12.5, 12.5)],
+            ["+", "half_2", prismy([[33, 190], [20.2, 190], [19.8, 189.6], [19.8, 181.2], [8, 181.2], [8, 184.2], [17.1, 184.2], [17.1, 196], [33, 196]], -12.5, 12.5)],
             ["+", "nose", box(26, 40, -24, -12.4, 193, 196, 0)],
             ["-", "nut_hole", cylz(33, 0, 18.6, 189.9, 196.1)],
             // The small screw slides along this slot until it sits over the button of the switch.
             ["-", "m2_slot", box(28.5, 37.5, -21.3, -19.1, 192.9, 196.1, 0)],
-            ["-", "m3_1", cylz(12.8, 0, 3.6, 181.1, 184.3)],
-            ["-", "m3_2", cylz(53.2, 0, 3.6, 181.1, 184.3)]
+            ["-", "m3_1", box(10.6, 15, -1.8, 1.8, 181.1, 184.3, 1.7)],
+            ["-", "m3_2", box(51, 55.4, -1.8, 1.8, 181.1, 184.3, 1.7)]
         ], {});
     });
 
