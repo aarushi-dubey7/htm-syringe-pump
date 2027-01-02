@@ -484,8 +484,9 @@ export const make_motor_group = defineFeature(function(context is Context, id is
             ["+", "spindle", cylz(33, 0, p.shaft, 54.9, 64.1)]
         ], {});
         build(context, id + "plug", ["Motor plug", "ABS", 1050, [0.9333, 0.9176, 0.8784], 1, "Part of the motor"], 0, [
-            ["+", "plug", box(54.15, 59, -8, 8, 49, 55, 0)],
-            ["-", "socket", box(55.5, 59.1, -7, 7, 50, 54, 0)]
+            // Turn the motor so its plug faces the back. The laser arm wraps round the front and right side.
+            ["+", "plug", box(25, 41, 21.1, 26, 49, 55, 0)],
+            ["-", "socket", box(26, 40, 22.5, 26.1, 50, 54, 0)]
         ], {});
         build(context, id + "coupler", ["Shaft coupler, 5 to 6 mm", "6061-T6", 2700, [0.7882, 0.8078, 0.8235], 1, "5 mm to 6 mm flexible clamping coupler, 19 mm wide, 25 mm long"], 0, [
             ["+", "body", cylz(33, 0, 19, 78.5, 103.5)],

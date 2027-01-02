@@ -115,7 +115,7 @@ for i,(x,y0) in enumerate(MS): m.cut_cylz(f'm3_{i+1}',x,y0,2.6,66.5,71.1); m.cut
 m.cut_cylz('low_recess',SX,0,10,47.9,49.5)
 m.cut_box('link',SX-22,SX+22,-22,22,55,64,0); m.add_cylz('spindle',SX,0,SHAFT,55-.1,64+.1)
 parts['motor'].cut_cylz('way',SX,0,SHAFT+.2,54.9,64.1)
-m=bought('plug','Motor plug','ABS','#eeeae0','Part of the motor'); m.add_box('plug',SX+21.15,SX+26,-8,8,49,55,0); m.cut_box('socket',SX+22.5,SX+26.1,-7,7,50,54,0)
+m=bought('plug','Motor plug','ABS','#eeeae0','Part of the motor'); m.add_box('plug',SX-8,SX+8,21.1,26,49,55,0,why='Turn the motor so its plug faces the back. The laser arm wraps round the front and right side.'); m.cut_box('socket',SX-7,SX+7,22.5,26.1,50,54,0)
 m=bought('coupler','Shaft coupler, 5 to 6 mm','6061-T6',ALU,'5 mm to 6 mm flexible clamping coupler, 19 mm wide, 25 mm long')
 m.add_cylz('body',SX,0,19,78.5,103.5); m.cut_cylz('low',SX,0,SHAFT+.05,78.4,91.3); m.cut_cylz('up',SX,0,6.05,91.2,103.6)
 for i,z in enumerate((87.2,89,90.8,92.6,94.4)): m.cut_box(f'slit_{i+1}',*((SX-10,SX+5) if i%2 else (SX-5,SX+10)),-10,10,z,z+.6,0)
