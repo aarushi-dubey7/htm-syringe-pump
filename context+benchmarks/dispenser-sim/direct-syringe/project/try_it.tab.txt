@@ -1,0 +1,1083 @@
+{
+ "title": "Try it",
+ "about": "Illustrated, not simulated: movements are exaggerated. The real pull-back is well under 1 mm.",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "illustrated",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "holder",
+   "pusher",
+   "clip",
+   "clamp",
+   "knob_clamp",
+   "knob_pusher",
+   "sleeve",
+   "limit_plate",
+   "barrel",
+   "marks",
+   "tip",
+   "plunger",
+   "rubber",
+   "henna",
+   "henna_tip",
+   "henna_end",
+   "motor",
+   "motor_caps",
+   "plug",
+   "coupler_low",
+   "coupler_up",
+   "star",
+   "screw",
+   "nut_top",
+   "nut_low",
+   "lock_1",
+   "lock_2",
+   "lock_3",
+   "lock_4",
+   "washer_low",
+   "washer_top",
+   "spring",
+   "bearing",
+   "rod_1",
+   "slide_1",
+   "rod_2",
+   "slide_2",
+   "limit_spring_1",
+   "limit_spring_2",
+   "switch",
+   "motor_washer_1",
+   "motor_screw_1",
+   "motor_washer_2",
+   "motor_screw_2",
+   "motor_washer_3",
+   "motor_screw_3",
+   "motor_washer_4",
+   "motor_screw_4",
+   "clip_screw_1",
+   "clip_screw_2",
+   "limit_washer_1",
+   "limit_screw_1",
+   "limit_nut_1",
+   "limit_washer_2",
+   "limit_screw_2",
+   "limit_nut_2",
+   "switch_washer_1",
+   "switch_screw_1",
+   "switch_washer_2",
+   "switch_screw_2",
+   "striker",
+   "striker_nut_1",
+   "striker_nut_2",
+   "rod_washer_1",
+   "rod_screw_1",
+   "rod_washer_2",
+   "rod_screw_2",
+   "slide_washer_1",
+   "slide_screw_1",
+   "slide_washer_2",
+   "slide_screw_2",
+   "clamp_nut",
+   "clamp_screw",
+   "pusher_nut",
+   "pusher_screw",
+   "skin"
+  ]
+ },
+ "joints": {
+  "lift_j": {
+   "friction": "5 N",
+   "sound": "plain"
+  },
+  "carriage_j": {
+   "friction": "8 N",
+   "sound": "motor"
+  },
+  "screw_j": {
+   "friction": "0.3 N·m",
+   "sound": "plain"
+  },
+  "end_knob_j": {
+   "friction": "6 N",
+   "sound": "plain"
+  },
+  "clamp_knob_j": {
+   "friction": "6 N",
+   "sound": "plain"
+  },
+  "toe_j": {
+   "friction": "0.05 N·m",
+   "sound": "plain"
+  },
+  "syringe_j": {
+   "friction": "6 N",
+   "sound": "plain"
+  },
+  "plunger_j": {
+   "friction": "6 N",
+   "sound": "plain"
+  },
+  "tip_j": {
+   "friction": "6 N",
+   "sound": "plain"
+  },
+  "skin_j": {
+   "friction": "15 N",
+   "start": "22 mm",
+   "sound": "plain"
+  }
+ },
+ "scenes": [
+  {
+   "title": "Draw and stop",
+   "duration": "11 s",
+   "camera": {
+    "from": [
+     "16 deg",
+     "9 deg"
+    ],
+    "at": [
+     "14 mm",
+     "0 mm",
+     "111 mm"
+    ],
+    "span": "340 mm"
+   },
+   "props": {
+    "l1": {
+     "on": "skin",
+     "at": [
+      "-22 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "10.0 mm",
+         0,
+         0
+        ],
+        [
+         "20 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "l2": {
+     "on": "skin",
+     "at": [
+      "4 mm",
+      0,
+      "0.35 mm"
+     ],
+     "scale": [
+      0.01,
+      1,
+      1
+     ],
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "8.0 mm",
+         0,
+         0
+        ],
+        [
+         "16 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#5f3713",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "3 s",
+     "drive": "carriage_j",
+     "to": "36 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.4 s",
+     "for": "3 s",
+     "drive": "screw_j",
+     "to": "-1440 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.4 s",
+     "for": "3 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.9
+     ]
+    },
+    {
+     "t": "0.4 s",
+     "for": "3 s",
+     "drive": "skin_j",
+     "to": "2 mm",
+     "hold": "999 s",
+     "button": "Draw a line"
+    },
+    {
+     "t": "0.4 s",
+     "for": "3 s",
+     "change": "l1",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.4 s",
+     "drive": "carriage_j",
+     "to": "37.2 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.4 s",
+     "drive": "screw_j",
+     "to": "-1008 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.4 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.93
+     ]
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.4 s",
+     "change": "henna_end",
+     "scale": [
+      1,
+      1,
+      0.35
+     ]
+    },
+    {
+     "t": "2.2 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "16 deg",
+       "9 deg"
+      ],
+      "at": [
+       "4 mm",
+       "0 mm",
+       "50 mm"
+      ],
+      "span": "130 mm"
+     }
+    },
+    {
+     "t": "4.2 s",
+     "for": "1.4 s",
+     "drive": "skin_j",
+     "to": "-4 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "drive": "carriage_j",
+     "to": "36 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "drive": "screw_j",
+     "to": "-1440 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.9
+     ]
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "henna_end",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "6.2 s",
+     "for": "2.6 s",
+     "drive": "carriage_j",
+     "to": "33 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.2 s",
+     "for": "2.6 s",
+     "drive": "screw_j",
+     "to": "-2520 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.2 s",
+     "for": "2.6 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.825
+     ]
+    },
+    {
+     "t": "6.2 s",
+     "for": "2.6 s",
+     "drive": "skin_j",
+     "to": "-20 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.2 s",
+     "for": "2.6 s",
+     "change": "l2",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "8.9 s",
+     "for": "0.4 s",
+     "drive": "carriage_j",
+     "to": "34.2 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "8.9 s",
+     "for": "0.4 s",
+     "drive": "screw_j",
+     "to": "-2088 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "8.9 s",
+     "for": "0.4 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.855
+     ]
+    },
+    {
+     "t": "8.9 s",
+     "for": "0.4 s",
+     "change": "henna_end",
+     "scale": [
+      1,
+      1,
+      0.35
+     ]
+    },
+    {
+     "t": "9.3 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "16 deg",
+       "9 deg"
+      ],
+      "at": [
+       "14 mm",
+       "0 mm",
+       "111 mm"
+      ],
+      "span": "340 mm"
+     }
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "push": {
+      "joint": "carriage_j"
+     }
+    },
+    "loop": {},
+    "outputs": [
+     {
+      "mark": "Motor",
+      "at": [
+       "33 mm",
+       "-26 mm",
+       "74 mm"
+      ],
+      "text": "turns the screw"
+     },
+     {
+      "mark": "Blue pusher",
+      "at": [
+       "20 mm",
+       "-14 mm",
+       "172 mm"
+      ],
+      "text": "moves down to draw, and up a little to stop"
+     },
+     {
+      "mark": "Syringe",
+      "at": [
+       "-10 mm",
+       "-14 mm",
+       "96 mm"
+      ],
+      "text": "5 ml of henna, right above the tip"
+     },
+     {
+      "mark": "Tip",
+      "at": [
+       "-4 mm",
+       "-14 mm",
+       "28 mm"
+      ],
+      "text": "pulling back lifts the henna off the skin"
+     }
+    ]
+   },
+   "expect": [
+    "joint of carriage_j under 35 mm"
+   ]
+  },
+  {
+   "title": "Blocked tip",
+   "duration": "7 s",
+   "camera": {
+    "from": [
+     "-24 deg",
+     "20 deg"
+    ],
+    "at": [
+     "28 mm",
+     "0 mm",
+     "192 mm"
+    ],
+    "span": "120 mm"
+   },
+   "joints": {
+    "carriage_j": {
+     "friction": "8 N",
+     "sound": "motor",
+     "start": "20 mm"
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.5
+     ]
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.4 s",
+     "drive": "screw_j",
+     "to": "-720 deg",
+     "hold": "999 s",
+     "button": "Block the tip"
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "drive": "lift_j",
+     "to": "1.5 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "change": "limit_spring_1",
+     "scale": [
+      1,
+      1,
+      0.915
+     ]
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "change": "limit_spring_2",
+     "scale": [
+      1,
+      1,
+      0.915
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "drive": "screw_j",
+     "to": "0 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "drive": "lift_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "change": "limit_spring_1",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "change": "limit_spring_2",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "up": {
+      "joint": "lift_j"
+     }
+    },
+    "loop": {
+     "trip": "up > 0.5 mm"
+    },
+    "outputs": [
+     {
+      "mark": "Two springs",
+      "at": [
+       "12 mm",
+       "-14 mm",
+       "228 mm"
+      ],
+      "text": "hold the orange plate down with about 34 N"
+     },
+     {
+      "mark": "Stop switch",
+      "at": [
+       "33 mm",
+       "-26 mm",
+       "198 mm"
+      ],
+      "text": "lets go when the plate lifts about 0.2 mm, so the motor stops"
+     },
+     {
+      "mark": "Screw",
+      "at": [
+       "33 mm",
+       "-14 mm",
+       "176 mm"
+      ],
+      "text": "climbs because the pusher cannot move"
+     }
+    ]
+   },
+   "expect": [
+    "joint of lift_j under 0.2 mm"
+   ]
+  },
+  {
+   "title": "Refill",
+   "duration": "11 s",
+   "camera": {
+    "from": [
+     "-32 deg",
+     "16 deg"
+    ],
+    "at": [
+     "6 mm",
+     "0 mm",
+     "114 mm"
+    ],
+    "span": "330 mm"
+   },
+   "joints": {
+    "carriage_j": {
+     "friction": "8 N",
+     "sound": "motor",
+     "start": "2 mm"
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.05
+     ]
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "drive": "clamp_knob_j",
+     "to": "1 mm",
+     "hold": "999 s",
+     "button": "Swap the syringe"
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "drive": "end_knob_j",
+     "to": "1 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "0.6 s",
+     "drive": "toe_j",
+     "to": "90 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "1.8 s",
+     "for": "1.2 s",
+     "drive": "syringe_j",
+     "to": "85 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1.8 s",
+     "for": "1.2 s",
+     "drive": "plunger_j",
+     "to": "85 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "barrel",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "marks",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "plunger",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "rubber",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "tip",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "henna",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "henna_tip",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.3 s",
+     "change": "henna_end",
+     "opacity": 0
+    },
+    {
+     "t": "3.7 s",
+     "for": "1.8 s",
+     "drive": "carriage_j",
+     "to": "40 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "3.7 s",
+     "for": "1.8 s",
+     "drive": "screw_j",
+     "to": "6840 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.5 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "barrel",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "marks",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "plunger",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "rubber",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "tip",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "henna",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "henna_tip",
+     "opacity": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.4 s",
+     "change": "henna_end",
+     "opacity": 1
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.3 s",
+     "drive": "syringe_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.3 s",
+     "drive": "plunger_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "8.1 s",
+     "for": "0.6 s",
+     "drive": "toe_j",
+     "to": "0 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.5 s",
+     "drive": "clamp_knob_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.5 s",
+     "drive": "end_knob_j",
+     "to": "0 mm",
+     "hold": "999 s"
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "toe": {
+      "joint": "toe_j"
+     },
+     "car": {
+      "joint": "carriage_j"
+     }
+    },
+    "loop": {
+     "loose": "toe > 45 deg",
+     "empty": "car < 20 mm"
+    },
+    "outputs": [
+     {
+      "mark": "Two knobs",
+      "at": [
+       "-20 mm",
+       "-10 mm",
+       "136 mm"
+      ],
+      "text": "loosen them by hand"
+     },
+     {
+      "mark": "Syringe",
+      "at": [
+       "-12 mm",
+       "-20 mm",
+       "78 mm"
+      ],
+      "text": "slide the empty one out, then a full one in"
+     },
+     {
+      "mark": "Motor",
+      "at": [
+       "33 mm",
+       "-26 mm",
+       "74 mm"
+      ],
+      "text": "raises the pusher by itself"
+     }
+    ]
+   },
+   "expect": [
+    "joint of syringe_j under 1 mm",
+    "joint of carriage_j over 39 mm"
+   ]
+  },
+  {
+   "title": "Wash",
+   "duration": "8 s",
+   "camera": {
+    "from": [
+     "-32 deg",
+     "14 deg"
+    ],
+    "at": [
+     "6 mm",
+     "0 mm",
+     "92 mm"
+    ],
+    "span": "400 mm"
+   },
+   "joints": {
+    "carriage_j": {
+     "friction": "8 N",
+     "sound": "motor",
+     "start": "2 mm"
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "henna",
+     "scale": [
+      1,
+      1,
+      0.05
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "skin",
+     "opacity": 0
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "drive": "clamp_knob_j",
+     "to": "1 mm",
+     "hold": "999 s",
+     "button": "Take it apart"
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "drive": "end_knob_j",
+     "to": "1 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1 s",
+     "for": "0.6 s",
+     "drive": "toe_j",
+     "to": "90 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "1.8 s",
+     "for": "1.2 s",
+     "drive": "syringe_j",
+     "to": "85 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1.8 s",
+     "for": "1.2 s",
+     "drive": "plunger_j",
+     "to": "85 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "3.3 s",
+     "for": "1 s",
+     "drive": "tip_j",
+     "to": "14 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "4.4 s",
+     "for": "1.8 s",
+     "drive": "carriage_j",
+     "to": "44 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "4.4 s",
+     "for": "1.8 s",
+     "drive": "screw_j",
+     "to": "7560 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "6 s",
+     "for": "0.5 s",
+     "change": "henna",
+     "opacity": 0
+    },
+    {
+     "t": "6 s",
+     "for": "0.5 s",
+     "change": "henna_tip",
+     "opacity": 0
+    },
+    {
+     "t": "6 s",
+     "for": "0.5 s",
+     "change": "henna_end",
+     "opacity": 0
+    }
+   ],
+   "electronics": {
+    "outputs": [
+     {
+      "mark": "Plunger",
+      "at": [
+       "-14 mm",
+       "-85 mm",
+       "156 mm"
+      ],
+      "text": "pull it all the way out by hand and wash it"
+     },
+     {
+      "mark": "Syringe",
+      "at": [
+       "-14 mm",
+       "-95 mm",
+       "86 mm"
+      ],
+      "text": "rinse between refills, new one for each person"
+     },
+     {
+      "mark": "Tip",
+      "at": [
+       "-8 mm",
+       "-90 mm",
+       "20 mm"
+      ],
+      "text": "new one for each person"
+     },
+     {
+      "mark": "Holder",
+      "at": [
+       "50 mm",
+       "-14 mm",
+       "146 mm"
+      ],
+      "text": "never touches henna, just wipe it"
+     }
+    ]
+   },
+   "expect": [
+    "joint of syringe_j over 80 mm",
+    "joint of tip_j over 13 mm"
+   ]
+  }
+ ]
+}

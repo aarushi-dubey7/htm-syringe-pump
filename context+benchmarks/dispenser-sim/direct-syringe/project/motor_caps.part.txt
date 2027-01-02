@@ -1,0 +1,40 @@
+partdown 3
+part "Motor end caps and shaft" {
+  material "6061-T6"
+  bought
+  designation "Part of the motor"
+  color "#c9ced2"
+  sketch top_cap_plan on xy(64 mm) { outline = rect(42.3 mm, 42.3 mm, center: [33 mm, 0], corner: 4 mm) }
+  top_cap = extrude(top_cap_plan, 7 mm)
+  sketch low_cap_plan on xy(48 mm) { outline = rect(42.3 mm, 42.3 mm, center: [33 mm, 0], corner: 4 mm) }
+  low_cap = extrude(low_cap_plan, 7 mm)
+  sketch pilot_plan on xy(70.9 mm) { outline = circle(d: 22 mm, center: [33 mm, 0]) }
+  pilot = extrude(pilot_plan, 2.1 mm)
+  sketch shaft_plan on xy(48.5 mm) { outline = circle(d: 5 mm, center: [33 mm, 0]) }
+  shaft = extrude(shaft_plan, 42.5 mm)
+  sketch flat_plan on xy(91.1 mm) { outline = rect(1 mm, 6 mm, center: [35.5 mm, 0]) }
+  flat = cut(flat_plan, depth: 17.1 mm)
+  sketch m3_1_plan on xy(71.1 mm) { outline = circle(d: 2.6 mm, center: [17.5 mm, -15.5 mm]) }
+  m3_1 = cut(m3_1_plan, depth: 3.1 mm)
+  sketch bolt_1_plan on xy(50 mm) { outline = circle(d: 5.4 mm, center: [17.5 mm, -15.5 mm]) }
+  bolt_1 = cut(bolt_1_plan, depth: 2.1 mm)
+  sketch m3_2_plan on xy(71.1 mm) { outline = circle(d: 2.6 mm, center: [17.5 mm, 15.5 mm]) }
+  m3_2 = cut(m3_2_plan, depth: 3.1 mm)
+  sketch bolt_2_plan on xy(50 mm) { outline = circle(d: 5.4 mm, center: [17.5 mm, 15.5 mm]) }
+  bolt_2 = cut(bolt_2_plan, depth: 2.1 mm)
+  sketch m3_3_plan on xy(71.1 mm) { outline = circle(d: 2.6 mm, center: [48.5 mm, -15.5 mm]) }
+  m3_3 = cut(m3_3_plan, depth: 3.1 mm)
+  sketch bolt_3_plan on xy(50 mm) { outline = circle(d: 5.4 mm, center: [48.5 mm, -15.5 mm]) }
+  bolt_3 = cut(bolt_3_plan, depth: 2.1 mm)
+  sketch m3_4_plan on xy(71.1 mm) { outline = circle(d: 2.6 mm, center: [48.5 mm, 15.5 mm]) }
+  m3_4 = cut(m3_4_plan, depth: 3.1 mm)
+  sketch bolt_4_plan on xy(50 mm) { outline = circle(d: 5.4 mm, center: [48.5 mm, 15.5 mm]) }
+  bolt_4 = cut(bolt_4_plan, depth: 2.1 mm)
+  sketch low_recess_plan on xy(49.5 mm) { outline = circle(d: 10 mm, center: [33 mm, 0]) }
+  low_recess = cut(low_recess_plan, depth: 1.6 mm)
+  sketch link_plan on xy(64 mm) { outline = rect(44 mm, 44 mm, center: [33 mm, 0]) }
+  link = cut(link_plan, depth: 9 mm)
+  sketch spindle_plan on xy(54.9 mm) { outline = circle(d: 5 mm, center: [33 mm, 0]) }
+  spindle = extrude(spindle_plan, 9.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

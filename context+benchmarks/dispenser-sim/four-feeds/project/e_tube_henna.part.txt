@@ -1,0 +1,12 @@
+partdown 3
+part "Henna in the feed tube" {
+  material "Henna paste" (density: 1150 kg/m3)
+  made by "filled by hand"
+  color "#7a4a1e"
+  pipe = tube(along: [[-58 mm, 0, 119.9 mm], [-58 mm, 0, 90 mm], [-23.1 mm, 0, 90 mm]], d: 4 mm, bend: 24 mm)
+  nose = tube(along: [[-58 mm, 0, 119 mm], [-58 mm, 0, 134 mm]], d: 2.56 mm)
+  end = tube(along: [[-24 mm, 0, 90 mm], [-8.1 mm, 0, 90 mm]], d: 2.96 mm)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

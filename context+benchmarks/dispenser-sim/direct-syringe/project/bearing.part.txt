@@ -1,0 +1,17 @@
+partdown 3
+part "608 bearing" {
+  material "1018 steel"
+  bought
+  designation "608 bearing, 8 x 22 x 7 mm"
+  color "#b9c0c5"
+  sketch body_plan on xy(183 mm) { outline = circle(d: 22 mm, center: [33 mm, 0]) }
+  body = extrude(body_plan, 7 mm)
+  sketch bore_plan on xy(190.1 mm) { outline = circle(d: 8.05 mm, center: [33 mm, 0]) }
+  bore = cut(bore_plan, depth: 7.2 mm)
+  sketch shield_low_plan on xz { outline = polygon([[39.1 mm, 182.9 mm], [42.3 mm, 182.9 mm], [42.3 mm, 183.6 mm], [39.1 mm, 183.6 mm]]) }
+  shield_low = cut(shield_low_plan, axis: y, at: 33 mm)
+  sketch shield_top_plan on xz { outline = polygon([[39.1 mm, 189.4 mm], [42.3 mm, 189.4 mm], [42.3 mm, 190.1 mm], [39.1 mm, 190.1 mm]]) }
+  shield_top = cut(shield_top_plan, axis: y, at: 33 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spin = place(origin: [33 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

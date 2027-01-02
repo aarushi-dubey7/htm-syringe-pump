@@ -1,0 +1,13 @@
+partdown 3
+part "Clip-on cap" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#8b939a"
+  sketch cap_plan on xy(0) { outline = circle(d: 30 mm, center: [0, 0]) }
+  cap = extrude(cap_plan, 4 mm)
+  sketch rod_hole_plan on xy(5 mm) { outline = circle(d: 4.6 mm, center: [0, 0]) }
+  rod_hole = cut(rod_hole_plan, depth: 6 mm)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

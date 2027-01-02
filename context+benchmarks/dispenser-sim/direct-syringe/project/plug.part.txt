@@ -1,0 +1,13 @@
+partdown 3
+part "Motor plug" {
+  material "ABS"
+  bought
+  designation "Part of the motor"
+  color "#eeeae0"
+  // Turn the motor so its plug faces the back. The laser arm wraps round the front and right side.
+  sketch plug_plan on xy(49 mm) { outline = rect(16 mm, 4.9 mm, center: [33 mm, 23.55 mm]) }
+  plug = extrude(plug_plan, 6 mm)
+  sketch socket_plan on xy(54 mm) { outline = rect(14 mm, 3.6 mm, center: [33 mm, 24.3 mm]) }
+  socket = cut(socket_plan, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

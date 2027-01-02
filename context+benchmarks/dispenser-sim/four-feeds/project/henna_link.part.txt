@@ -1,0 +1,11 @@
+partdown 3
+part "Henna between the taps" {
+  material "Henna paste" (density: 1150 kg/m3)
+  made by "filled by hand"
+  color "#7a4a1e"
+  sketch henna_half on xz { outline = polygon([[0, 57.2 mm], [1.48 mm, 57.2 mm], [1.48 mm, 70 mm], [2 mm, 70 mm], [2 mm, 74 mm], [1.48 mm, 74 mm], [1.48 mm, 86.8 mm], [0, 86.8 mm]]) }
+  henna = revolve(henna_half, axis: y)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

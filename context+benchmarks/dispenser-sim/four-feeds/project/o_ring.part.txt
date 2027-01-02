@@ -1,0 +1,12 @@
+partdown 3
+part "Rubber seal" {
+  material "Nitrile rubber" (density: 1200 kg/m3)
+  bought
+  designation "O-ring, 3 mm inside, 2 mm thick"
+  color "#26292c"
+  sketch ring_half on xz { outline = circle(d: 1.9 mm, center: [0, 2.45 mm]) }
+  ring = revolve(ring_half, axis: x)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

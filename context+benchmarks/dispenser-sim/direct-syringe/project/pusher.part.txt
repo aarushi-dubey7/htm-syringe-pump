@@ -1,0 +1,52 @@
+partdown 3
+part "Printed pusher" {
+  material "PETG"
+  made by print(walls: 5, infill: 40)
+  color "#2f7fc4"
+  sketch arm_plan on xy(106 mm) { outline = rect(61.5 mm, 22 mm, center: [19.25 mm, 0], corner: 3 mm) }
+  arm = extrude(arm_plan, 17 mm)
+  // Long bores for the two sliding bearings keep the pusher from tilting.
+  sketch arm_back_plan on xy(84 mm) { outline = rect(34 mm, 25.7 mm, center: [33 mm, 12.85 mm], corner: 3 mm) }
+  arm_back = extrude(arm_back_plan, 39 mm)
+  sketch arm_back_trim_plan on xy(106 mm) { outline = rect(34.2 mm, 10.8 mm, center: [33 mm, 5.3 mm]) }
+  arm_back_trim = cut(arm_back_trim_plan, depth: 22.1 mm)
+  sketch bearing_1_plan on xy(123.1 mm) { outline = circle(d: 12.1 mm, center: [24 mm, 18 mm]) }
+  bearing_1 = cut(bearing_1_plan, depth: 35.1 mm)
+  sketch rod_way_1_plan on xy(88.1 mm) { outline = circle(d: 8 mm, center: [24 mm, 18 mm]) }
+  rod_way_1 = cut(rod_way_1_plan, depth: 4.2 mm)
+  sketch bearing_2_plan on xy(123.1 mm) { outline = circle(d: 12.1 mm, center: [42 mm, 18 mm]) }
+  bearing_2 = cut(bearing_2_plan, depth: 35.1 mm)
+  sketch rod_way_2_plan on xy(88.1 mm) { outline = circle(d: 8 mm, center: [42 mm, 18 mm]) }
+  rod_way_2 = cut(rod_way_2_plan, depth: 4.2 mm)
+  // The round end of the plunger slides into this slot from the front.
+  sketch disc_slot_plan on xy(113 mm) { outline = circle(d: 18 mm, center: [0, 0]) }
+  disc_slot = cut(disc_slot_plan, depth: 3 mm)
+  sketch disc_way_plan on xy(113 mm) { outline = rect(18 mm, 12 mm, center: [0, -6 mm]) }
+  disc_way = cut(disc_way_plan, depth: 3 mm)
+  sketch stem_slot_plan on xy(110.1 mm) { outline = circle(d: 11.6 mm, center: [0, 0]) }
+  stem_slot = cut(stem_slot_plan, depth: 4.2 mm)
+  sketch stem_way_plan on xy(110.1 mm) { outline = rect(11.6 mm, 12 mm, center: [0, -6 mm]) }
+  stem_way = cut(stem_way_plan, depth: 4.2 mm)
+  sketch knob_m3_plan on xy(123.1 mm) { outline = circle(d: 3.4 mm, center: [0, 0]) }
+  knob_m3 = cut(knob_m3_plan, depth: 11.1 mm)
+  sketch knob_m3_nut_plan on xy(115.7 mm) { outline = move(ngon(6, across: 5.8 mm), by: [0, 0]) }
+  knob_m3_nut = cut(knob_m3_nut_plan, depth: 3.7 mm)
+  sketch screw_way_plan on xy(123.1 mm) { outline = circle(d: 6.8 mm, center: [33 mm, 0]) }
+  screw_way = cut(screw_way_plan, depth: 17.2 mm)
+  // The top nut pushes the plunger down. The spring and lower nut take up the play, so pulling back starts at once.
+  sketch top_m6_nut_plan on xy(123.1 mm) { outline = move(ngon(6, across: 10.2 mm), by: [33 mm, 0]) }
+  top_m6_nut = cut(top_m6_nut_plan, depth: 5.3 mm)
+  sketch low_m6_nut_plan on xy(114.8 mm) { outline = move(ngon(6, across: 10.3 mm), by: [33 mm, 0]) }
+  low_m6_nut = cut(low_m6_nut_plan, depth: 8.9 mm)
+  sketch bearing_stop_m2_1_plan on xy(123.1 mm) { outline = circle(d: 1.7 mm, center: [31.5 mm, 20.6 mm]) }
+  bearing_stop_m2_1 = cut(bearing_stop_m2_1_plan, depth: 5.6 mm)
+  sketch bearing_stop_m2_2_plan on xy(123.1 mm) { outline = circle(d: 1.7 mm, center: [34.5 mm, 15.4 mm]) }
+  bearing_stop_m2_2 = cut(bearing_stop_m2_2_plan, depth: 5.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame fwd = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_slide_washer_1 = place(origin: [31.5 mm, 20.6 mm, 123 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_screw_1 = place(origin: [31.5 mm, 20.6 mm, 123.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_washer_2 = place(origin: [34.5 mm, 15.4 mm, 123 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_slide_screw_2 = place(origin: [34.5 mm, 15.4 mm, 123.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_pusher_nut = place(origin: [0, 0, 113.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

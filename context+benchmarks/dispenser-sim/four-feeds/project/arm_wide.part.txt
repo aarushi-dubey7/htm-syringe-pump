@@ -1,0 +1,20 @@
+partdown 3
+part "Pushing arm with nut" {
+  material "6061-T6"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  color "#8b939a"
+  sketch bar_plan on xz(-6 mm) { outline = rect(63 mm, 8 mm, center: [22.5 mm, 4 mm], corner: 2 mm) }
+  bar = extrude(bar_plan, 12 mm)
+  sketch guide_plan on xz(-20 mm) { outline = rect(14 mm, 8 mm, center: [45 mm, 4 mm], corner: 1 mm) }
+  guide = extrude(guide_plan, 20 mm)
+  sketch collar_plan on xy(-6 mm) { outline = circle(d: 12 mm, center: [45 mm, 0]) }
+  collar = extrude(collar_plan, 7 mm)
+  sketch screw_hole_plan on xy(9 mm) { outline = circle(d: 6.3 mm, center: [45 mm, 0]) }
+  screw_hole = cut(screw_hole_plan, depth: 16 mm)
+  sketch guide_hole_plan on xy(9 mm) { outline = circle(d: 5.3 mm, center: [45 mm, 13 mm]) }
+  guide_hole = cut(guide_hole_plan, depth: 16 mm)
+  color collar "#c8a24b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, -81 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

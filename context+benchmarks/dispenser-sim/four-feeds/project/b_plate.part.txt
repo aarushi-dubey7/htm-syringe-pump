@@ -1,0 +1,61 @@
+partdown 3
+part "Head plate B" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#e6dfd1"
+  sketch plan on xz(-28 mm) { outline = rect(108 mm, 213 mm, center: [18 mm, 201.5 mm], corner: 5 mm) + rect(63 mm, 71 mm, center: [16.5 mm, 69.5 mm], corner: 4 mm) }
+  back = extrude(plan, 6 mm)
+  sketch shelf_plan on xz(-23 mm) { outline = rect(42 mm, 4 mm, center: [45 mm, 152 mm]) }
+  shelf = extrude(shelf_plan, 44 mm)
+  sketch shelf_hole_plan on xy(154.01 mm) { outline = circle(d: 16 mm, center: [45 mm, 0]) }
+  shelf_hole = cut(shelf_hole_plan, depth: 4.02 mm)
+  sketch shelf_rod_plan on xy(154.01 mm) { outline = circle(d: 5.05 mm, center: [45 mm, 13 mm]) }
+  shelf_rod = cut(shelf_rod_plan, depth: 3.01 mm)
+  sketch top_plan on xz(-23 mm) { outline = rect(16 mm, 8 mm, center: [45 mm, 262 mm], corner: 1.5 mm) }
+  top = extrude(top_plan, 30 mm)
+  sketch top_screw_plan on xy(266.01 mm) { outline = circle(d: 6.3 mm, center: [45 mm, 0]) }
+  top_screw = cut(top_screw_plan, depth: 8.02 mm)
+  sketch top_rod_plan on xy(264 mm) { outline = circle(d: 5.05 mm, center: [45 mm, 13 mm]) }
+  top_rod = cut(top_rod_plan, depth: 6.01 mm)
+  sketch saddle0_plan on xz(-23 mm) { outline = rect(23 mm, 8 mm, center: [0, 112 mm]) }
+  saddle0 = extrude(saddle0_plan, 20.5 mm)
+  sketch saddle0_bore_plan on xy(116.01 mm) { outline = circle(d: 17.1 mm, center: [0, 0]) }
+  saddle0_bore = cut(saddle0_bore_plan, depth: 8.02 mm)
+  sketch saddle1_plan on xz(-23 mm) { outline = rect(23 mm, 8 mm, center: [0, 170 mm]) }
+  saddle1 = extrude(saddle1_plan, 20.5 mm)
+  sketch saddle1_bore_plan on xy(174.01 mm) { outline = circle(d: 17.1 mm, center: [0, 0]) }
+  saddle1_bore = cut(saddle1_bore_plan, depth: 8.02 mm)
+  sketch valve_back_plan on xz(-23 mm) { outline = rect(34 mm, 22 mm, center: [3 mm, 49 mm]) }
+  valve_back = extrude(valve_back_plan, 9 mm)
+  sketch servo_hole_plan on xz(-22 mm) { outline = rect(12.8 mm, 23.4 mm, center: [36.8 mm, 54.5 mm]) }
+  servo_hole = cut(servo_hole_plan, depth: 6 mm)
+  sketch letter_plan on xz(-22 mm) { letter = text("B", height: 14 mm, font: bold, at: [-31 mm, 288 mm]) }
+  letter = extrude(letter_plan, 1 mm)
+  sketch name_plan on xz(-22 mm) { one = text("Syringe +", height: 6 mm, font: bold, at: [-14 mm, 296.5 mm])
+      two = text("pull-back valve", height: 6 mm, font: bold, at: [-14 mm, 287 mm]) }
+  names = extrude(name_plan, 1 mm)
+  color letter "#26292c"
+  color names "#26292c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_skin = place(origin: [0, 0, -0.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame f_tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tube = place(origin: [0, 0, 62.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_valve = place(origin: [0, 0, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_henna_in = place(origin: [0, 0, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_henna_out = place(origin: [0, 0, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_seal = place(origin: [14.5 mm, 0, 49 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_pin = place(origin: [0, 0, 49 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame f_crank = place(origin: [36.8 mm, 0, 49 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_servo = place(origin: [36.8 mm, 16 mm, 49 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame f_feed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tip_end = place(origin: [0, 0, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tip_henna = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_syringe = place(origin: [0, 0, 105 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_henna = place(origin: [0, 0, 105 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_arm = place(origin: [0, 0, 186 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_motor = place(origin: [45 mm, 0, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_coupler = place(origin: [45 mm, 0, 157 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_screw = place(origin: [45 mm, 0, 165 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_rod = place(origin: [45 mm, 13 mm, 151 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

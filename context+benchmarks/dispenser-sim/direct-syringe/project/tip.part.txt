@@ -1,0 +1,11 @@
+partdown 3
+part "Tapered tip" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "Tapered plastic dispensing tip, 0.5 mm opening, 32 mm, luer lock. New one for each person"
+  color "#d0603a"
+  sketch tip_plan on xz { outline = polygon([[0.25 mm, 0], [0.7 mm, 0], [3.4 mm, 26 mm], [4.6 mm, 27 mm], [4.6 mm, 33 mm], [2.15 mm, 33 mm], [2.05 mm, 25.8 mm]]) }
+  tip = revolve(tip_plan, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,38 @@
+partdown 3
+part "Printed clamp knob" {
+  material "PETG"
+  made by print(walls: 5, infill: 40)
+  color "#25282b"
+  sketch grip_plan on xy(104 mm) { outline = circle(d: 13 mm, center: [-18.5 mm, 0]) }
+  grip = extrude(grip_plan, 7 mm)
+  sketch groove_1_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-11.5 mm, 0]) }
+  groove_1 = cut(groove_1_plan, depth: 7.2 mm)
+  sketch groove_2_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-12.4378 mm, 3.5 mm]) }
+  groove_2 = cut(groove_2_plan, depth: 7.2 mm)
+  sketch groove_3_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-15 mm, 6.0622 mm]) }
+  groove_3 = cut(groove_3_plan, depth: 7.2 mm)
+  sketch groove_4_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-18.5 mm, 7 mm]) }
+  groove_4 = cut(groove_4_plan, depth: 7.2 mm)
+  sketch groove_5_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-22 mm, 6.0622 mm]) }
+  groove_5 = cut(groove_5_plan, depth: 7.2 mm)
+  sketch groove_6_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-24.5622 mm, 3.5 mm]) }
+  groove_6 = cut(groove_6_plan, depth: 7.2 mm)
+  sketch groove_7_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-25.5 mm, 0]) }
+  groove_7 = cut(groove_7_plan, depth: 7.2 mm)
+  sketch groove_8_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-24.5622 mm, -3.5 mm]) }
+  groove_8 = cut(groove_8_plan, depth: 7.2 mm)
+  sketch groove_9_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-22 mm, -6.0622 mm]) }
+  groove_9 = cut(groove_9_plan, depth: 7.2 mm)
+  sketch groove_10_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-18.5 mm, -7 mm]) }
+  groove_10 = cut(groove_10_plan, depth: 7.2 mm)
+  sketch groove_11_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-15 mm, -6.0622 mm]) }
+  groove_11 = cut(groove_11_plan, depth: 7.2 mm)
+  sketch groove_12_plan on xy(111.1 mm) { outline = circle(d: 2.4 mm, center: [-12.4378 mm, -3.5 mm]) }
+  groove_12 = cut(groove_12_plan, depth: 7.2 mm)
+  sketch m3_plan on xy(111.1 mm) { outline = circle(d: 3.2 mm, center: [-18.5 mm, 0]) }
+  m3 = cut(m3_plan, depth: 7.2 mm)
+  sketch m3_head_plan on xy(111.1 mm) { outline = circle(d: 5.9 mm, center: [-18.5 mm, 0]) }
+  m3_head = cut(m3_head_plan, depth: 3.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_clamp_screw = place(origin: [-18.5 mm, 0, 108 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
