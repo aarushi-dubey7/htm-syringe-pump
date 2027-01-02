@@ -1,22 +1,22 @@
 # Henna machine software plan
 
-_Checkpoint: Jan 1, 2027. A plan only: no code has been written and nothing has been built._
+_Checkpoint: Jan 2, 2027. A plan only: no code has been written and nothing has been built._
 
 _Status: draft, awaiting review. Not reviewed yet._
 
-The machine draws one short stroke at a time. It looks at the hand, draws for a second or two, lifts, checks the line and looks again. That suits simple designs with gaps of about 1 mm or more. Bridal detail needs a faster control system, chosen after a test on a real hand.
+The machine draws one short stroke at a time. It looks at the hand, draws for a second or two, lifts, checks the line and looks again. That suits simple designs with gaps of about 1 mm or more. Bridal detail probably needs the machine to follow the hand while it draws, decided after a test on a real hand.
 
 Nothing here has been built. Numbers marked *start* are first guesses to tune on the machine.
 
 ## How the parts connect
 
-![Your laptop decides, a small Linux computer times, two boards move](images/software-parts.png)
+![Your laptop decides, two small boards move the machine](images/software-parts.png)
 
 Three choices shape everything else:
 
-- **A separate Linux computer runs Klipper.** Klipper is free 3D printer software that needs [a Linux computer](https://www.klipper3d.org/FAQ.html), and its makers [advise against virtual machines](https://klipper.discourse.group/t/running-klipper-in-a-virtual-machine-vm/6325). A MacBook can run the app but not Klipper. Use an old laptop with Linux, or a Raspberry Pi. A Pi Zero 2 W was [$15 in August 2026](https://magazinmehatronika.com/en/the-2026-raspberry-pi-pricing-and-buying-guide/), and I’d allow about $40 with its card, power supply and USB hub. The Picos you own can’t do this job.
-- **Only one stroke is ever waiting.** The app sends a stroke through Moonraker, Klipper’s web connection, which [answers when the commands finish](https://moonraker.readthedocs.io/en/latest/external_api/printer/). If the app crashes, the current stroke ends with the tap shut and the nozzle raised, and nothing follows.
-- **The cradle and nozzle lean move only between strokes, with the nozzle raised.** During a stroke, only the frame, lift, pump and tap move. This is much easier to write, test and keep safe.
+- **Two small boards, no Linux computer.** The recommended motor board is a [FYSETC E4](https://fysetc.github.io/E4), which has four motor drivers built in. It runs FluidNC, free motion software set up with one settings file. A Pico you own runs everything else. Both plug into your laptop by USB. The choice isn’t confirmed and nothing has been bought.
+- **Only one stroke is ever waiting.** The app sends the next stroke only after the last one has finished and been checked.
+- **The cradle and nozzle lean move only between strokes, with the nozzle raised.** During a stroke, only the frame, lift and pump move. The tap turns while the nozzle pauses at each end. This is much easier to write, test and keep safe.
 
 ## One session, start to finish
 
@@ -77,11 +77,13 @@ Henna keeps flowing after the pump stops, so the tap has to act early. The softw
 **For each stroke**
 
 1. Come down to 1 mm above the skin.
-2. Open the tap and start the pump slightly before moving.
+2. Pause, open the tap and start the pump slightly before moving.
 3. Draw at 6 mm/s (*start*), with the pump matched to the speed.
-4. Shut the tap slightly before the end, then lift.
+4. Ease the pump off before the end, pause to shut the tap, then lift.
 
-**In Klipper**, set up the pump as the extruder, so henna flow follows nozzle speed automatically. Klipper [insists on a heater and temperature sensor](https://www.klipper3d.org/Config_Reference.html) for an extruder. Leave the printer’s sensor plugged in, unplug the heater itself, and set the minimum extrusion temperature to 0. With a 14.5 mm syringe and an M6 screw, one tiny motor step pushes about 0.05 µL, or one step per 0.26 mm of a 0.5 mm line. That is fine enough.
+**In FluidNC**, set up the pump as a fourth axis. The app puts a pump distance in every move, so henna flow stays matched to the nozzle. It must also work out each move’s speed so the nozzle, not the pump, sets the pace. With a 14.5 mm syringe and an M6 screw, one tiny motor step pushes about 0.05 µL, or one step per 0.26 mm of a 0.5 mm line. That is fine enough.
+
+The Pico turns the tap, so the tap isn’t locked in step with the motors. That is why the nozzle pauses. A pause could leave a blob at line ends, so test this first, on paper. If the blobs won’t go away, a six-driver board such as the [Jackpot3](https://docs.v1e.com/electronics/jackpot3/) should be able to turn the tap in step.
 
 After a pause, draw a 10 mm test line on the card before returning to the hand. How long henna can sit in the tip before it dries is unknown, so measure it on paper.
 
@@ -103,7 +105,7 @@ It can add henna but never remove it. Wiping a mistake is a job for a person, wi
 
 ### Why bridal detail needs more than this
 
-Klipper plans about [1 second ahead](https://klipper.discourse.group/t/how-to-make-joystick-jogging-smoother-and-lower-latency/25898), so it can’t follow a moving hand in the middle of a stroke. The earlier simulation of live tracking assumed corrections within about 0.1 seconds. Live tracking is therefore a different controller, not an add-on.
+To follow a moving hand in the middle of a stroke, each correction has to arrive quickly. FluidNC lets the app keep only a few short moves waiting, so a total delay of about 0.45 seconds looks possible, camera included. That is an estimate nobody has tested on this machine. Klipper, the 3D printer software considered earlier, plans about [1 second ahead](https://klipper.discourse.group/t/how-to-make-joystick-jogging-smoother-and-lower-latency/25898) and needs a Linux computer.
 
 Lines 0.6 mm wide with 0.6 mm gaps need the spread between neighboring lines to stay under 0.20 mm. I reused the earlier simulation’s hand-movement model to compare:
 
@@ -111,9 +113,12 @@ Lines 0.6 mm wide with 0.6 mm gaps need the spread between neighboring lines to 
 | --- | --- | --- |
 | Look once a minute | 0.33 mm | 0.74 mm |
 | Look before every 2-second stroke | 0.19 to 0.28 mm | 0.40 to 0.45 mm |
-| Live tracking | 0.16 mm | 0.19 mm |
+| Live tracking, corrections about 0.45 seconds late | 0.16 mm | 0.19 mm |
+| Live tracking, corrections about 1.4 seconds late | 0.19 mm | 0.37 mm |
 
-Looking before every stroke helps, but only just reaches bridal detail, and only with a still hand and a very steady camera measurement. All of this rests on a guess about how much a resting hand moves, so measure that first. If live tracking is needed, the fallback is the single ESP32 controller already sketched for this machine. It needs new motor drivers and custom code.
+Looking before every stroke helps, but only just reaches bridal detail, and only with a still hand and a very steady camera measurement. Live tracking passes for a restless hand only if the total delay stays under about 0.5 seconds. All of this rests on a guess about how much a resting hand moves, so measure that first. Live tracking would be new app code on the same boards, not a new controller.
+
+Correction, Jan 2: an earlier version of this plan said the live tracking simulation assumed corrections within about 0.1 seconds. It assumed pictures about 0.45 seconds old on average.
 
 ## Calibration, in order
 
@@ -152,18 +157,18 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Full lean and full roll the same way | Forbidden with the lift under 50 mm, because the tap servo or laser can hit the cradle |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm, pump 0 to 56 mm in the current model. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set FluidNC’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm, pump 0 to 56 mm in the current model. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
 
 ### What happens when something goes wrong
 
 | Fault | How it is noticed | What the machine does |
 | --- | --- | --- |
 | Hand moved more than 3 mm | Phone or webcam | Finishes the stroke (2 seconds at most), lifts, rescans |
-| Tip touched something | Lift switch | Emergency stop at once |
+| Tip touched something | Lift switch on the Pico, opened outside a planned touch-down | Pico drops the relay itself, without waiting for the laptop. Green button, then home again |
 | Camera stops sending pictures | Picture is over 0.5 seconds old | No new stroke starts |
-| App crashes or laptop sleeps | No next stroke arrives | Current stroke ends with the tap shut and nozzle raised |
-| Linux computer freezes or its USB cable falls out | Pico stops hearing from it | Relay cuts motor power within a few seconds |
-| One board disconnects | Klipper | Klipper shuts down and the relay cuts power |
+| App crashes, laptop sleeps or the Pico’s cable falls out | Pico hears nothing for 1 second (*start*) | Pico shuts the tap, then cuts motor power. The nozzle stays where it stopped, so it may leave a blob |
+| Pico freezes | Its own watchdog timer restarts it, and the app stops hearing from it | The relay drops out and cuts motor power |
+| E4 disconnects or restarts | App stops hearing from it | App tells the Pico to cut motor power. Home again before drawing |
 | Motor slips | Recheck at the home switch between sections, over 0.2 mm off | Stops and asks for a new home |
 | Henna runs out or clogs | Two missing lines, or pump at its end | Shuts the tap, parks, asks for a refill |
 | Pump pushes too hard | Pump spring slips at 30 N (about 180 kPa) and opens a switch on the Pico | The spring limits the force. The pump stops within one stroke, then the nozzle lifts, parks and asks you to clear the clog or check the tap |
@@ -171,13 +176,14 @@ Also set Klipper’s own travel limits: head −125 to 125 mm, beam −14 to 190
 
 The tap servo can’t report its position, and a stiff tap may be close to its limit. So test the tap over the waste cup before every session: shut it, build up pressure for 3 seconds (*start*) and look for drips, then open it and check that henna flows. Don’t draw on a hand if either check fails.
 
-Four things to know:
+Six things to know:
 
 - **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight, about 270 g, and not the motor’s force.
-
-* **Emergency stop has its own command.** Use Moonraker’s `emergency_stop`. A stop sent as ordinary G-code [waits in line](https://moonraker.readthedocs.io/en/latest/external_api/printer/) behind other commands.
-* **The Pico’s cutoff must be proven.** Klipper’s `maximum_mcu_duration` setting should drop the relay when contact is lost, but it has [confusing limits](https://klipper.discourse.group/t/output-pin-maximum-mcu-duration-param/1307). Pull the cable and time it. The pin setting must match the wiring: put `!` before the pin name if the Pico drives a low-triggered relay module directly, and leave it out if a transistor sits between them. The wrong one reverses the relay, so repeat the bench tests after any change.
-* **After any power cut, the tap may be stuck open.** The pump has stopped, but leftover pressure can drip. Lift the lid, slide the hand out, and always home again before drawing.
+- **Planned touch-downs get a short window.** The laptop asks the Pico to allow one slow touch-down, and the Pico ends that window by itself after a time limit. Inside it, the relay still drops if the switch stays open longer than 0.5 seconds (*start*). Outside it, any opening longer than 5 to 10 milliseconds (*start*) drops the relay, so vibration doesn’t trip it.
+- **After a touch trips the relay, start again.** The lift shouldn’t drive down without power, and the nozzle can be raised by hand. The tap stays where it was, so it may drip. Take the hand out, press green, home again, and set the pump’s starting point again because its position is no longer known.
+- **A software stop has its own command.** FluidNC acts on its hold and reset characters as soon as they arrive, while ordinary commands wait in line. The stop button is still the real stop.
+- **The Pico’s cutoff must be proven.** Close the app, pull each USB cable and time how long the motors take to lose power. Time the touch switch the same way. The Pico’s “relay on” signal must match the wiring, because a low-triggered relay module works the opposite way from a transistor. Repeat the bench tests after any change.
+- **After any power cut, the tap may be stuck open.** The pump has stopped, but leftover pressure can drip. Lift the lid, slide the hand out, and always home again before drawing.
 
 Before any real hand goes in, test every fault above with an empty cradle, then a dummy hand, and have someone qualified check the machine.
 
@@ -188,14 +194,14 @@ Each stage ends with a test, and the next one waits until it passes. The dates a
 | Stage | What you build | It passes when | Target |
 | --- | --- | --- | --- |
 | 0. No parts needed | Draw a five-petal flower in Inkscape. Film your resting hand from above for 3 minutes beside a ruler. | You know how far a resting hand drifts | Jan 8 |
-| 1. Boards talk | Klipper on the Linux computer, both boards connected, one loose motor turning | The stop button kills the motor, and it stays off until green | Jan 24 |
+| 1. Boards talk | FluidNC on the E4, the watchdog on the Pico, both plugged into the laptop, one loose motor turning | The stop button kills the motor, and it stays off until green | Jan 24 |
 | 2. Pen on paper | Frame moves and homes. A pen draws the flower. | Two drawings of the flower match within 0.5 mm | Feb 14 |
-| 3. Henna on paper | Pump, tap, priming and test card | 1 mm lines with 1 mm gaps don’t merge, and line ends land within 0.8 mm | Mar 7 |
+| 3. Henna on paper | Pump, tap, priming and test card. Test the pause at line ends first. | 1 mm lines with 1 mm gaps don’t merge, and line ends land within 0.8 mm | Mar 7 |
 | 4. Curved dummy hand | Cradle roll, lean, scanning and the gatekeeper, on a 3D-printed hand | The nozzle follows the curve without ever touching | Apr 4 |
 | 5. The full app | Pick, place, draw and check, still on the dummy | Someone else can run it from the screen alone | Apr 18 |
 | 6. Break it on purpose | Every fault in the table, plus a qualified check | Each fault ends the way the table says | Apr 25 |
 | 7. Real hand | The simple flower, 1 mm gaps, a second person at the stop button | A clean flower with no touch | May 2 |
-| 8. Bridal detail | Choose and build live tracking, if the stage 0 film shows it’s needed | 0.6 mm lines and gaps stay separate | After May 15 unless stages run early |
+| 8. Bridal detail | Build live tracking, if the stage 0 film shows it’s needed | 0.6 mm lines and gaps stay separate | After May 15 unless stages run early |
 
 ### Parts of the app
 
@@ -206,7 +212,7 @@ Build these as separate Python files so each can be tested alone.
 | `designs` | Read an SVG into lines with widths | 2 |
 | `planner` | Strokes, order, roll, lean, motor positions | 2 (flat), 4 (curved) |
 | `gatekeeper` | Refuse unsafe moves | 2 |
-| `machine` | Talk to Moonraker, one stroke at a time | 2 |
+| `machine` | Talk to the E4 and the Pico, one stroke at a time. The Pico also needs its own small program for the watchdog, relay, switches, servos, laser and roll motor. | 2 |
 | `henna` | Priming, test card, timing for each cone | 3 |
 | `cameras` | Pictures, lens correction, markers | 3 |
 | `scan` | Hand shape from the laser line | 4 |
@@ -220,35 +226,35 @@ Write `planner` and `gatekeeper` with a preview that draws the planned path on s
 
 ### Changes this plan asks of the machine
 
-All six fit in the working copy of the 3D model, which isn’t published yet. The touch plate, test card and waste cup share a stand to the right of the hand. The main electronics box has room to swap the LK4 board for a single ESP32 controller later.
+The first five fit in the working copy of the 3D model, which isn’t published yet. The touch plate, test card and waste cup share a stand to the right of the hand.
 
 - [ ] **A mount for a small line laser** on the webcam bracket, 35° from upright, with its line running along the hand.
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
 - [ ] **Flat spots for four printed markers** on the cradle rim, about 15 mm square, visible to the cameras as the cradle rolls.
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
 - [ ] **One of your two 5 V relay modules** wired in series with the restart circuit, powered from the Pico’s USB supply. Losing USB power should drop it. Check on the bench that the Pico’s 3.3 V signal switches it fully off, because some 5 V modules don’t release at 3.3 V.
-- [ ] **Space and power** for the Linux computer, if it’s a Raspberry Pi.
+- [ ] **Space for the new boards** in the electronics box: the E4 (90 × 67 mm), the Pico and one small TMC2209 driver for the roll motor. Without the rolling cradle, the extra driver isn’t needed.
 
-### The LK4 board label
+### Which board runs what
 
-The board’s label decides how Klipper is loaded. Look for the words printed on the board itself.
+| Board | Motors and outputs | Switches |
+| --- | --- | --- |
+| FYSETC E4, 12 to 24 V | Two frame motors, lift motor, pump motor | Beam home, head home, lift home |
+| Pico, by USB | Roll motor (through a TMC2209), lean servo, tap servo, laser, relay | Tip touch, roll zero, pump slip |
 
-| Label | What it means |
-| --- | --- |
-| LGT\_KIT\_V1 | [Reported on an LK4 Pro](https://klipper.discourse.group/t/longer-lk4-pro-2019-issues-in-setting-up-biqu-microprobe-v2/24880) running Klipper |
-| LGT\_KIT\_V2\_X | Klipper’s 2022 LK4 X [settings file](https://the-tk.com/cgit/kutter/plain/config/printer-longer-lk4x-2022.cfg) is a starting point |
-| L3DP04B01 | Found in the [related LK1](https://klipper.discourse.group/t/longer-lk1-alfawise-20-klipper-setup-configuration-issues/17720), where Klipper was made to work. The printer’s touch screen went dark. |
-| Anything else | Work out the pins first, or buy a common replacement board |
-
-The label also decides how many switches the board can take. Extra switches can go to the Pico. Klipper then [allows up to 0.25 mm of overshoot](https://www.klipper3d.org/Multi_MCU_Homing.html) when homing at 10 mm/s, so home slowly.
+- **All four E4 motor drivers and all three of its switch inputs are used.** Anything added later goes on the Pico.
+- **The pump has no home switch.** Set its starting point by hand at each refill.
+- **Touch down slowly when measuring tip height.** The touch signal goes from the Pico to the laptop to the E4, which adds a small delay.
+- **Give the servos their own 5 V supply**, with its ground joined to both boards.
+- **Cost:** I found the E4 at [$43.90](https://www.esp32s.com/product/3d-printer-motherboard-e4-v1-0-esp32-motherboard-control-board-integrated-tmc2209-driver-with-wifi/) and [$48.68](https://www.newegg.com/p/2S7-09SZ-005R9) before delivery, and the extra driver is about $6. The Jackpot3 is about $77 with six drivers. If delivery brings the E4 close to that, buy the Jackpot3.
 
 ### Still unknown
 
-- Which phone is used, which decides how its pictures reach the laptop.
-- Whether an old laptop could run Linux.
+- Whether a phone or the Logitech webcam takes the whole-hand photo. One webcam could do both by taking several pictures and joining them.
+- Whether the E4 and Pico are the final choice.
 - Whether the Logitech can focus close enough to see a 0.5 mm line. It has to be opened and refocused by hand.
 - Which dispenser is final.
-- The budget, which now also includes the laser, a switch and possibly a Raspberry Pi.
+- The budget, which now also includes the laser, a switch and the motor board.
 
 ## Sources
 

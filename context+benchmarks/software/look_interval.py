@@ -15,3 +15,7 @@ for st,gap in ((60,0),(10,1),(5,1),(3,1),(2,.5),(1,.5)):
         for rms in (.3,1.):
             o.append('%.2f'%np.sqrt(B*B+2*(.6*rms)**2/3*kk))
     print(st,gap,'fresh error each look: normal %s restless %s | shared error: normal %s restless %s'%tuple(o))
+# live tracking: each correction arrives L seconds late. The retest's own live results (0.160 still, 0.192 restless) used pictures about 0.45 s old
+late=lambda L: np.mean(2*(1-np.cos(2*np.pi*L/T)))
+for L in (.3,.45,.6,.8,1.,1.4):
+    print('live, %.2f s late: still %.3f restless %.3f'%((L,)+tuple(np.sqrt(b*b+2*(.6*rms)**2/3*(late(L)-late(.45))) for b,rms in ((.160,.3),(.192,1.)))))
