@@ -1,0 +1,12 @@
+partdown 3
+part "Shaft seal" {
+  material "Nitrile rubber" (density: 1200 kg/m3)
+  bought
+  designation "Rubber shaft seal, 5 mm"
+  color "#26292c"
+  sketch ring_half on xz { outline = polygon([[2.55 mm, 101.7 mm], [4.55 mm, 101.7 mm], [4.55 mm, 103.8 mm], [2.55 mm, 103.8 mm]]) }
+  ring = revolve(ring_half, axis: y)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

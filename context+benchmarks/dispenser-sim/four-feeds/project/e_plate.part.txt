@@ -1,0 +1,44 @@
+partdown 3
+part "Head plate E" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#e6dfd1"
+  sketch plan on xz(-28 mm) { outline = rect(114 mm, 228 mm, center: [-27 mm, 194 mm], corner: 5 mm) + rect(30 mm, 56 mm, center: [0, 62 mm], corner: 4 mm) }
+  back = extrude(plan, 6 mm)
+  sketch saddle0_plan on xz(-23 mm) { outline = rect(23 mm, 8 mm, center: [-58 mm, 141 mm]) }
+  saddle0 = extrude(saddle0_plan, 20.5 mm)
+  sketch saddle0_bore_plan on xy(145.01 mm) { outline = circle(d: 17.1 mm, center: [-58 mm, 0]) }
+  saddle0_bore = cut(saddle0_bore_plan, depth: 8.02 mm)
+  sketch saddle1_plan on xz(-23 mm) { outline = rect(23 mm, 8 mm, center: [-58 mm, 199 mm]) }
+  saddle1 = extrude(saddle1_plan, 20.5 mm)
+  sketch saddle1_bore_plan on xy(203.01 mm) { outline = circle(d: 17.1 mm, center: [-58 mm, 0]) }
+  saddle1_bore = cut(saddle1_bore_plan, depth: 8.02 mm)
+  sketch shelf_plan on xz(-23 mm) { outline = rect(42 mm, 4 mm, center: [0, 118 mm]) }
+  shelf = extrude(shelf_plan, 44 mm)
+  sketch shelf_hole_plan on xy(120.01 mm) { outline = circle(d: 16 mm, center: [0, 0]) }
+  shelf_hole = cut(shelf_hole_plan, depth: 4.02 mm)
+  sketch letter_plan on xz(-22 mm) { letter = text("E", height: 14 mm, font: bold, at: [-79 mm, 288 mm]) }
+  letter = extrude(letter_plan, 1 mm)
+  sketch name_plan on xz(-22 mm) { one = text("Twisting-rotor", height: 6 mm, font: bold, at: [-62 mm, 296.5 mm])
+      two = text("pump", height: 6 mm, font: bold, at: [-62 mm, 287 mm]) }
+  names = extrude(name_plan, 1 mm)
+  color letter "#26292c"
+  color names "#26292c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_skin = place(origin: [0, 0, -0.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame f_tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_tip_henna = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_pump = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_orbit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_cup = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_shaft_seal = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_motor = place(origin: [0, 0, 120 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame f_feed_tube = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_feed_henna = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_syringe = place(origin: [-58 mm, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_henna = place(origin: [-58 mm, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_plunger = place(origin: [-58 mm, 0, 134 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_spring = place(origin: [-58 mm, 0, 209 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_cap = place(origin: [-58 mm, 0, 209.05 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

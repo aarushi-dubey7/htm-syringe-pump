@@ -1,0 +1,13 @@
+partdown 3
+part "Drive shaft with cup" {
+  material "304 stainless"
+  made by turn
+  color "#8b939a"
+  sketch cup_plan on xy(90.5 mm) { outline = circle(d: 11.4 mm, center: [0, 0]) }
+  cup = extrude(cup_plan, 8.5 mm)
+  sketch cup_bore_plan on xy(97 mm) { outline = circle(d: 9.2 mm, center: [0, 0]) }
+  cup_bore = cut(cup_bore_plan, depth: 7 mm)
+  sketch shaft_plan on xy(98.5 mm) { outline = circle(d: 5 mm, center: [0, 0]) }
+  shaft = extrude(shaft_plan, 13.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

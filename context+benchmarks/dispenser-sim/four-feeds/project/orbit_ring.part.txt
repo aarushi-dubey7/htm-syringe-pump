@@ -1,0 +1,12 @@
+partdown 3
+part "Ring that lets the rotor wobble" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#e8c24a"
+  sketch ring_plan on xy(92 mm) { outline = circle(d: 6 mm, center: [1.5 mm, 0]) }
+  ring = extrude(ring_plan, 3 mm)
+  sketch hole__plan on xy(96 mm) { outline = circle(d: 3.5 mm, center: [1.5 mm, 0]) }
+  hole_ = cut(hole__plan, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rotor_axis = place(origin: [1.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

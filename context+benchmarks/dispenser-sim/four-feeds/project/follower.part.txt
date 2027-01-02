@@ -1,0 +1,12 @@
+partdown 3
+part "Spring-pushed plunger" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "Comes with the 10 ml syringe, stem cut down"
+  color "#8b939a"
+  sketch rod_plan on xy(6 mm) { outline = circle(d: 4 mm, center: [0, 0]) }
+  rod = extrude(rod_plan, 78 mm)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

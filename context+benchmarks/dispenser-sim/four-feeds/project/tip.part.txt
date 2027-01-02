@@ -1,0 +1,12 @@
+partdown 3
+part "Tapered tip" {
+  material "Polypropylene" (density: 905 kg/m3)
+  bought
+  designation "Tapered plastic dispensing tip, 0.5 mm opening, 32 mm, luer lock"
+  color "#c0532f"
+  sketch tip_half on xz { outline = polygon([[0.25 mm, 0], [0.9 mm, 0], [4 mm, 27 mm], [4.8 mm, 27 mm], [4.8 mm, 33 mm], [2.15 mm, 33 mm], [2.15 mm, 26 mm]]) }
+  tip = revolve(tip_half, axis: y)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

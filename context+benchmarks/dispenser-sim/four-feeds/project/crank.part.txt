@@ -1,0 +1,12 @@
+partdown 3
+part "Servo crank" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#3b4045"
+  sketch disc_plan on xz(-16 mm) { outline = circle(d: 16 mm, center: [0, 0]) }
+  disc = extrude(disc_plan, 8 mm)
+  sketch stud_plan on xz(-9 mm) { outline = circle(d: 4 mm, center: [-1.8 mm, 2.4 mm]) }
+  stud = extrude(stud_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

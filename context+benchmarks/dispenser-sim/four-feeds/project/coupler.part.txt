@@ -1,0 +1,14 @@
+partdown 3
+part "Shaft coupler" {
+  material "6061-T6"
+  bought
+  designation "5 mm to 6 mm shaft coupler"
+  color "#aab2b8"
+  sketch body_plan on xy(0) { outline = circle(d: 13 mm, center: [0, 0]) }
+  body = extrude(body_plan, 16 mm)
+  sketch lower_plan on xy(8 mm) { outline = circle(d: 5.1 mm, center: [0, 0]) }
+  lower = cut(lower_plan, depth: 8 mm)
+  sketch upper_plan on xy(16 mm) { outline = circle(d: 6.1 mm, center: [0, 0]) }
+  upper = cut(upper_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

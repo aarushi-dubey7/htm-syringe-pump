@@ -1,0 +1,17 @@
+partdown 3
+part "Small servo" {
+  material "ABS"
+  bought
+  designation "MG90S servo"
+  color "#33507a"
+  sketch case_plan on xy(-29.9 mm) { outline = rect(22.8 mm, 12.2 mm, center: [5.5 mm, 0]) }
+  case = extrude(case_plan, 22.7 mm)
+  sketch ear_plan on xy(-14.5 mm) { outline = rect(32.2 mm, 12.2 mm, center: [5.5 mm, 0], corner: 1 mm) }
+  ears = extrude(ear_plan, 2.5 mm)
+  sketch boss_plan on xy(-7.2 mm) { outline = circle(d: 11.8 mm) }
+  boss = extrude(boss_plan, 4 mm)
+  sketch shaft_plan on xy(-3.2 mm) { outline = circle(d: 4.8 mm) }
+  shaft = extrude(shaft_plan, 3.2 mm)
+  color shaft "#c8a24b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

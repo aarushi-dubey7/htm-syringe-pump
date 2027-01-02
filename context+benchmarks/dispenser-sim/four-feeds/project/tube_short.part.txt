@@ -1,0 +1,12 @@
+partdown 3
+part "Soft tube" {
+  material "Silicone rubber" (density: 1150 kg/m3)
+  bought
+  designation "Silicone tube, 4 mm inside, 8 mm outside"
+  color "#cfa67c"
+  sketch tube_half on xz { outline = polygon([[2.02 mm, 0], [4 mm, 0], [4 mm, 19.6 mm], [2.02 mm, 19.6 mm]]) }
+  tube = revolve(tube_half, axis: y)
+  // The front half is taken away so that the henna inside can be seen.
+  section = cut(above: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
