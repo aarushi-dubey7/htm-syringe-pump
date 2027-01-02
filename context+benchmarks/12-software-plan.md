@@ -230,7 +230,7 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 
 - [ ] **A mount for a small line laser** on the webcam bracket, 35° from upright, with its line running along the hand.
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
-- [ ] **Flat spots for four printed markers** on the cradle rim, about 15 mm square, visible to the cameras as the cradle rolls.
+- [ ] **Flat spots for four printed markers** on hard parts of the cradle, about 15 mm square, never on foam and never where a hand or thumb rests. At least three must show at every cradle roll, and not in one line. Spread them toward the wrist and fingertip ends on both sides. The two front tabs in the first model get covered, so they need new places.
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
 - [ ] **One of your two 5 V relay modules** wired in series with the restart circuit, powered from the Pico’s USB supply. Losing USB power should drop it. Check on the bench that the Pico’s 3.3 V signal switches it fully off, because some 5 V modules don’t release at 3.3 V.
 - [ ] **Space for the new boards** in the electronics box: the E4 (90 × 67 mm), the Pico and one small TMC2209 driver for the roll motor. Without the rolling cradle, the extra driver isn’t needed.
