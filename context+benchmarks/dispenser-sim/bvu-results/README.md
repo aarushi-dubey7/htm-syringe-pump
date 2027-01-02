@@ -13,3 +13,16 @@ Rerun: `KS=upright OUT=/tmp/a.jsonl python3 bowden_vs_upright.py 1000 normal`, t
 - With all new effects off, both programs agree within 3% of the wanted flow.
 - Not counted: rubber friction on the plunger (adds to the push force), clogs, air in the tube, and the weight of the head.
 - Nothing is measured on real henna. The ranges in `fill()` are assumptions, so the confidence ranges only cover the number of fillings.
+
+## Codex check (gpt-6.3-astra, 2027-01-02)
+
+Formulas, units and the sucked-back henna were right. It pointed out that the result leans on things nobody has measured:
+
+- **How exactly the plunger comes back after a pull-back.** The first runs let it return perfectly. With a random error of 0.005, 0.01,
+  0.02 and 0.04 mm (`back005` to `back04`, 100 fillings each, `plunger-return.txt`) the upright pump's flawed lines go from 22% to
+  25, 33, 52 and 76%. The Bowden pump never pulls back, so it is not affected. Break-even with the turning tap is a little over 0.02 mm.
+- **The valve.** The pin drawn in `four-feeds` pulls back about 4.2 uL; only 0.07 to 2.2 uL was tried, so that exact pin is untested.
+- **The flaw rule.** On the combined error score the ideal valve beats the upright pump (1.14 against 1.44); on flawed lines it loses
+  (27% against 20%). The turning tap and the pin lose to the upright pump on both.
+- **The tube** acts 6 to 8% short, because the valve replaces its last half piece. In Codex's small test, fixing it moved the tap from 44% to 40%.
+- Lumps are averaged out along the tube. If the whole tube thickened at once, the Bowden numbers would be worse.

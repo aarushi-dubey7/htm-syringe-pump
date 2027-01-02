@@ -1,0 +1,44 @@
+
+== back005 100 fillings, 1100 lines
+line_error    upright  1.88 (1.30..2.78), 95%: 9.42
+start         upright  0.13 (0.11..0.23), 95%: 1.37
+end           upright  0.12 (0.10..0.13), 95%: 0.49
+tail          upright  0.03 (0.02..0.04), 95%: 0.20
+start_blob    upright  0.60 (0.50..0.71), 95%: 1.56
+worst_tail    upright  0.16 (0.14..0.21), 95%: 0.83
+bad_ends_pct  upright  24.55 (19.64..30.09), 95%: 64.09
+width         upright  0.16 (0.13..0.18), 95%: 0.30
+force         upright  2.58 (2.31..3.13), 95%: 6.71
+
+== back01 100 fillings, 1100 lines
+line_error    upright  3.78 (2.16..4.95), 95%: 12.76
+start         upright  0.19 (0.12..0.30), 95%: 1.43
+end           upright  0.13 (0.11..0.16), 95%: 0.72
+tail          upright  0.02 (0.01..0.04), 95%: 0.15
+start_blob    upright  0.79 (0.67..0.93), 95%: 1.98
+worst_tail    upright  0.16 (0.13..0.19), 95%: 0.63
+bad_ends_pct  upright  33.27 (27.82..38.37), 95%: 81.82
+width         upright  0.19 (0.16..0.22), 95%: 0.33
+force         upright  2.78 (2.51..3.46), 95%: 6.95
+
+== back02 100 fillings, 1100 lines
+line_error    upright  7.40 (6.40..9.40), 95%: 31.38
+start         upright  0.34 (0.22..0.66), 95%: 4.14
+end           upright  0.15 (0.12..0.20), 95%: 0.90
+tail          upright  0.02 (0.01..0.03), 95%: 0.17
+start_blob    upright  1.14 (0.98..1.36), 95%: 2.40
+worst_tail    upright  0.13 (0.10..0.17), 95%: 0.55
+bad_ends_pct  upright  51.91 (46.36..57.37), 95%: 100.00
+width         upright  0.26 (0.24..0.29), 95%: 0.48
+force         upright  3.16 (2.75..3.71), 95%: 7.22
+
+== back04 100 fillings, 1100 lines
+line_error    upright  22.35 (19.25..26.21), 95%: 50.00
+start         upright  1.58 (0.97..2.27), 95%: 10.28
+end           upright  0.50 (0.27..0.76), 95%: 8.60
+tail          upright  0.00 (0.00..0.01), 95%: 2.12
+start_blob    upright  1.97 (1.61..2.21), 95%: 2.40
+worst_tail    upright  0.09 (0.03..0.14), 95%: 16.26
+bad_ends_pct  upright  76.18 (71.36..81.55), 95%: 100.00
+width         upright  0.39 (0.36..0.41), 95%: 0.64
+force         upright  3.60 (3.21..3.92), 95%: 7.95

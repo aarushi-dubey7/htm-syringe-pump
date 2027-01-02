@@ -15,12 +15,12 @@ def hb(dp,R,L,ty,K,n):
     a=w-ty; q=np.pi*R*R*R*n*a*(a/K)**(1/n)/(w*w*w)*(a*a/(3*n+1)+2*ty*a/(2*n+1)+ty*ty/(n+1))
     return q if dp>0 else -q
 @njit(error_model='numpy')
-def sim(valve,N,L,R,Ct,Cn,Cs,Va,ty,K,n,Rv,Lv,pull,ub,sw,z,slew,gmin,loss,a,b,on,off,dv,wob,mult,slow,rest,dt,T,pre,Pi):
+def sim(valve,N,L,R,Ct,Cn,Cs,Va,ty,K,n,Rv,Lv,pull,ub,sw,z,slew,gmin,loss,back,a,b,on,off,dv,wob,mult,slow,rest,dt,T,pre,Pi):
     """a,b = wanted start and end of each line; on,off = when the pump and valve really act; loss = uL lost per reversal"""
     # lumps pass the tip quickly but average out along a tube that takes minutes to empty: 'slow' scales them there.
     # rest = how much still henna stiffens (0.4 = +40%); it sets in about 30 s and flow breaks it down.
     # void = henna pulled back up the tip: it has to be refilled before anything lands on the skin again.
-    void=0.; qo=0.; lt=0.; lq=.6; gt=4/(np.pi*R**3); P=Pi.copy(); F=np.zeros(N+2); m=int(T/dt); ev=int(round(.01/dt)); out=np.zeros(m//ev+1); pk=0.; op=1.; slack=0.; E=len(a); e=0; Lc=L/N; Cc=Ct/N
+    uo=1.; void=0.; qo=0.; lt=0.; lq=.6; gt=4/(np.pi*R**3); P=Pi.copy(); F=np.zeros(N+2); m=int(T/dt); ev=int(round(.01/dt)); out=np.zeros(m//ev+1); pk=0.; op=1.; slack=0.; E=len(a); e=0; Lc=L/N; Cc=Ct/N
     for i in range(m):
         t=i*dt; mm=mult[min(int(t/.1),len(mult)-1)]; mu=mm*(1+rest*lt); ms=(1+(mm-1)*slow)*(1+rest*lq); u=0.; want=0.
         if t<pre: u=Q0; want=1.
@@ -33,6 +33,8 @@ def sim(valve,N,L,R,Ct,Cn,Cs,Va,ty,K,n,Rv,Lv,pull,ub,sw,z,slew,gmin,loss,a,b,on,
                 elif e>0 and off[e-1]<=t<off[e-1]+.25: u=-dv/.25
         d=0.
         if valve: o0=op; d=max(-dt/slew,min(dt/slew,want-op)); op+=d; seat=max(0.,(op-z)/(1-z))
+        if u>0 and uo<=0 and e>0 and t>=pre: slack=max(0.,slack+back[e])      # the plunger does not come back to exactly the same spot
+        uo=u
         if u<0:
             g=min(-u*dt,max(0.,loss[e]-slack)); slack+=g; u+=g/dt
         elif u>0 and slack>0:
@@ -86,11 +88,12 @@ def go(d,p,t,S,T,seed,later=0,dt=None,N=None):
     Ct=Vt*(3/500e3+p['micro']*P0/(P0+60)**2)+.01+(.06 if d['L']<50 else 0); Cn=.02+12*p['micro']/P0+(.0056 if d['valve'] else 0)
     E=len(S); loss=p['lash']*AP*np.clip(r.normal(1,p['vary'],E),.1,3); j=r.normal(0,p['jit'],(2,E))
     if p.get('stick'): loss=r.uniform(.05,p['stick'],E)*AP
+    x=r.normal(0,1,E+1)*p.get('back',0.); back=np.diff(x)*AP      # bounded: errors do not add up from line to line
     on=S[:,0]-t[0]+j[0]; off=np.maximum(S[:,1]-t[1]+j[1],on+.1)
     sl=min(1.,4*Q0/Vt); ty*=th; K*=th; rs=p.get('rest',0.); mult=mult/th      # the pressure has followed the slow thickening
     pt=need(.25,5.,ty,K,n); pv=need(.8,8.,ty,K,n) if d['valve'] else 0.; pl=need(R,d['L'],ty*(1+.6*rs),K*(1+.6*rs),n)
     Pi=np.array([pt+pv+pl]+[pt+pv+pl*(N-i-.5)/N for i in range(N)]+[pt])
-    return sim(d['valve'],N,d['L'],R,Ct,Cn,p['Cs'],p['Vair']*(p['air2'] if later else 1),ty,K,n,.8,8.,*((0.,0.,.05*p['pv'],0.) if d.get('vt','tap')=='tap' else (t[2],5*t[2]*(d['vt']=='pin'),0.,1/6)),p['slew']*(1.5 if d.get('vt')=='tap' else 1),p['gmin'],loss,S[:,0].copy(),S[:,1].copy(),on,off,t[2],p['wob']*Vt*.15,mult,sl,rs,dt,T,6.,Pi)
+    return sim(d['valve'],N,d['L'],R,Ct,Cn,p['Cs'],p['Vair']*(p['air2'] if later else 1),ty,K,n,.8,8.,*((0.,0.,.05*p['pv'],0.) if d.get('vt','tap')=='tap' else (t[2],5*t[2]*(d['vt']=='pin'),0.,1/6)),p['slew']*(1.5 if d.get('vt')=='tap' else 1),p['gmin'],loss,back,S[:,0].copy(),S[:,1].copy(),on,off,t[2],p['wob']*Vt*.15,mult,sl,rs,dt,T,6.,Pi)
 def judge(q,S,lead,skip=0):
     """per line: start error mm (+ late), end error mm (+ long), henna left after the end (mm of line), air sucked in uL; and width error"""
     t=np.arange(len(q))*.01; o=[]; W=[]
@@ -121,7 +124,7 @@ def setup(d,p):
             if x[0]>=0: tryit(tuple(x))
     return best[1]
 def mid(): p=fill(0); p.update(ty=.12,K=.045,n=.4,Vair=30.,Cs=.7,lash=.1,micro=.012,pv=1.,wob=.001,lump=.05); return p
-SC=dict(normal={},no_strip=dict(strip=0),bubble=dict(Vair=400.),thick=dict(ty=.28,K=.11),sticky=dict(stick=.5),slow_valve=dict(slew=.25),leaky_valve=dict(gmin=.02),setting=dict(rest=.4),smooth=dict(lump=.02),lumpy=dict(lump=.2))
+SC=dict(normal={},no_strip=dict(strip=0),bubble=dict(Vair=400.),thick=dict(ty=.28,K=.11),sticky=dict(stick=.5),slow_valve=dict(slew=.25),leaky_valve=dict(gmin=.02),setting=dict(rest=.4),smooth=dict(lump=.02),lumpy=dict(lump=.2),back005=dict(back=.005),back01=dict(back=.01),back02=dict(back=.02),back04=dict(back=.04))   # backNN: how exactly the plunger returns, mm (1 sigma)
 _fix={}
 def job(a):
     sc,k,i=a; d=DES[k]; p=fill(1000+i); p.update(SC[sc])
