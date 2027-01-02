@@ -56,7 +56,7 @@ Expect the most red at fingertips and hand edges, which the simulation found har
 ## Turning a design into motion
 
 1. **Clean the lines.** [vpype](https://vpype.readthedocs.io/en/latest/reference.html), a free tool for pen plotters, joins lines that touch and removes needless points.
-2. **Choose a cradle roll and a lean for each part.** The nozzle leans to exactly three positions: 50° left, upright and 50° right. The app picks the pair that points the nozzle most squarely at the skin and reuses it for as many lines as it can, because every roll can shift the hand.
+2. **Choose a cradle roll and a lean for each part.** The nozzle leans to exactly three positions: 50° left, upright and 50° right. The app picks the pair that points the nozzle most squarely at the skin and reuses it for as many lines as it can, because every roll can shift the hand. Changing the lean is slow: the cradle must level and the nozzle must go to its lean spot, so do everything at one lean before the next.
 3. **Cut lines into strokes.** Start a new stroke where the best angle changes or after about 2 seconds of drawing (*start*, about 12 mm at 6 mm/s). Strokes overlap by 0.5 mm (*start*) so joins don’t show.
 4. **Order the strokes.** Draw the far side first and work toward the nozzle’s parking spot, so the machine never leans over wet henna. Finish one cradle angle before the next.
 5. **Work out the motor positions.** The nozzle pivots 62 mm above its tip. Leaning 50° swings the tip 47.5 mm sideways and 22 mm up, so the frame and lift must move to cancel that.
@@ -154,12 +154,14 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Cradle roll, palm down | −45° to +15° |
 | Cradle roll, palm up | −15° to +45° |
 | Lift travel | −15 to 62 mm. A few hand-edge points need about 1 mm lower, so treat them as out of reach |
-| Lean change | Only at lift 55 mm or lower, at a checked spot away from the hand |
+| Lean change | Only at one spot: head −75, beam 185, lift 55, with the cradle level. Arrive upright, drop to 55, lean fully, then rise. Never at the parking spot or with the cradle rolled |
 | Cradle roll change | Only with the nozzle raised clear of everything |
 | Travel moves | Lift at 60 mm or higher, along a planned route around obstacles. Every move, at any height, has its whole path checked for collisions at its own lean and roll |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set FluidNC’s own travel limits: head −150 to 150 mm, beam 6 to 240 mm, lift −15 to 62 mm, pump 0 to 44 mm. The head’s range also depends on the lean, so the gatekeeper must check it: −150 to 95 mm upright, −150 to 10 mm at +50°, and −75 to 150 mm at −50°. The nozzle tip sits 99 mm forward of the beam. Park upright at head −100, beam 185, lift 58 (recheck in the larger frame). These numbers come from the 3D model with the 5 mL syringe, and nothing is built yet. The model found no clash at the drawing positions it tried, palm up or palm down, but straight travel moves did hit the frame or panels. FluidNC’s limits still apply if the app has a bug, but they can’t prevent every crash, because each number can be within its limit while the syringe unit still hits something. Only the gatekeeper’s full path check catches that.
+Also set FluidNC’s own travel limits: head −150 to 150 mm, beam 6 to 240 mm, lift −15 to 62 mm, pump 0 to 44 mm. The head’s range also depends on the lean, so the gatekeeper must check it: −150 to 135 mm upright, −150 to 10 mm at +50°, and −75 to 150 mm at −50°. The nozzle tip sits 99 mm forward of the beam. Park upright at head −100, beam 185, lift 58. These numbers come from the 3D model with the 5 mL syringe, and nothing is built yet. The model found no clash at the drawing positions it tried, palm up or palm down, but straight travel moves did hit the frame or panels. FluidNC’s limits still apply if the app has a bug, but they can’t prevent every crash, because each number can be within its limit while the syringe unit still hits something. Only the gatekeeper’s full path check catches that.
+
+The stand beside the hand holds three places the nozzle visits upright: the touch spot (head 105, beam 107), the test card (head 105, beam 71) and the waste cup (head 105, beam 134). Its top is at 12 mm, so keep the tip above that everywhere except inside the cup. Measure the real cup’s rim and depth before lowering the nozzle into it.
 
 ### What happens when something goes wrong
 
