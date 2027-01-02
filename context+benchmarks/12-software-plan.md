@@ -171,7 +171,7 @@ Also set FluidNC’s own travel limits: head −125 to 120 mm, beam −4 to 190 
 | E4 disconnects or restarts | App stops hearing from it | App tells the Pico to cut motor power. Home again before drawing |
 | Motor slips | Recheck at the home switch between sections, over 0.2 mm off | Stops and asks for a new home |
 | Henna runs out or clogs | Two missing lines, or pump at its end | Pulls the plunger back, parks, asks for a refill |
-| Pump pushes too hard | Two missing lines. A pressure switch to the Pico would catch it sooner, but the syringe design doesn’t have one yet | The pump motor’s current is set low so it stalls before it can push dangerously hard. The machine pulls back, lifts, parks and asks you to clear the clog |
+| Pump pushes too hard | Overload switch on the syringe unit opens at about 40 N of plunger force (provisional). A broken wire reads the same way | The app stops the motion, pulls the plunger back, lifts and parks, then asks you to clear the clog. If the switch is still open after 1 second (*start*), the Pico cuts motor power. The pump motor’s current is also set low as a backup |
 | Pull-back is wrong | Too little: tails or drips. Too much: gaps at line starts | Parks and draws the test strip again, then asks you if it still fails |
 
 Before every session, test the pump over the waste cup: push a little henna out, pull back, and watch the tip for 3 seconds (*start*). Don’t draw on a hand if it drips.
@@ -240,7 +240,7 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 | Board | Motors and outputs | Switches |
 | --- | --- | --- |
 | FYSETC E4, 12 to 24 V | Two frame motors, lift motor, pump motor | Beam home, head home, lift home |
-| Pico, by USB | Roll motor (through a TMC2209), lean servo, laser, relay | Tip touch, roll zero, and a pump pressure switch if one is added |
+| Pico, by USB | Roll motor (through a TMC2209), lean servo, laser, relay | Tip touch, roll zero, pump overload (wired COM and NO, held closed in normal use) |
 
 - **All four E4 motor drivers and all three of its switch inputs are used.** Anything added later goes on the Pico.
 - **The pump has no home switch.** Set its starting point by hand at each refill.
@@ -253,7 +253,7 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 - Whether a phone or the Logitech webcam takes the whole-hand photo. One webcam could do both by taking several pictures and joining them.
 - Whether the E4 and Pico are the final choice. Using your own ESP32 with plug-in drivers is cheaper but needs much more wiring.
 - Whether the Logitech can focus close enough to see a 0.5 mm line. It has to be opened and refocused by hand.
-- Whether the 5 mL syringe unit needs a pressure switch, and its final size and weight.
+- The 5 mL syringe unit’s final size, weight and overload force, which are still being checked.
 - The budget, which now also includes the laser, a switch and the motor board.
 
 ## Sources
