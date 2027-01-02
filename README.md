@@ -2,7 +2,7 @@
 
 HTM (Henna Tattoo Machine) is a tabletop machine that draws natural henna on a person's hand. The user places a design on a picture of their hand, and the machine draws it while a camera checks the lines.
 
-**Status, Jan 1, 2027:** the machine is chosen, a CoreXY frame with a rolling hand cradle, and the detailed 3D design is drawn. The parts list came out over budget, so the next step is picking a cost option. The henna dispenser has been simulated. Three options are shortlisted, and none is chosen yet. Nothing has been built. All results so far are simulated.
+**Status, Jan 1, 2027:** the machine is chosen, a CoreXY frame with a rolling hand cradle. The mechanical design is finished on the computer (CAD pack version 3). For the henna dispenser, a barrel with a turning tap is recommended, but not confirmed. Cost is not decided: the full machine is over the $200 cap, and the suggested first step is a $122 henna test. Nothing has been built. All results so far are simulated.
 
 ![Detailed 3D model of the chosen machine](context%2Bbenchmarks/images/detailed-design.png)
 
@@ -16,6 +16,9 @@ A frame moves the nozzle over the hand. A cradle rolls the hand and the nozzle l
 - [How the design and process changed](context%2Bbenchmarks/10-design-evolution.md): from gantry, to robot arm, to this
 - [Syringe pump](context%2Bbenchmarks/08-current-design.md): sketch, photos and parts
 - [Open questions and next steps](context%2Bbenchmarks/07-open-questions-and-next-steps.md)
+- [Software plan](context%2Bbenchmarks/12-software-plan.md): a draft, awaiting review
+- [Henna dispenser, round 3](context%2Bbenchmarks/dispenser-sim/v3/DESIGNS.md): the recommended design and its results
+- [CAD pack](context%2Bbenchmarks/cad-pack/README.md): version 3 drawings and part models
 - [How to rerun the simulations](context%2Bbenchmarks/11-how-to-run-the-simulations.md): dispenser and machine studies, with setup and checks
 - [Project phases](phases/README.md): what the project looked like at each stage
 - [Purpose and file index](context%2Bbenchmarks/purpose.md): all project notes

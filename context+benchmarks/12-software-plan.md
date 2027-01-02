@@ -2,6 +2,8 @@
 
 _Checkpoint: Jan 1, 2027. A plan only: no code has been written and nothing has been built._
 
+_Status: draft, awaiting review. Not reviewed yet._
+
 The machine draws one short stroke at a time. It looks at the hand, draws for a second or two, lifts, checks the line and looks again. That suits simple designs with gaps of about 1 mm or more. Bridal detail needs a faster control system, chosen after a test on a real hand.
 
 Nothing here has been built. Numbers marked *start* are first guesses to tune on the machine.
@@ -67,7 +69,7 @@ Henna keeps flowing after the pump stops, so the tap has to act early. The softw
 
 **For each new cone**
 
-1. Prime over the waste cup. The dispenser simulation puts this at about 5 minutes and 0.34 mL.
+1. Prime over the waste cup. The round 3 dispenser simulation puts the median at about 90 seconds and the 95th percentile at about 200 seconds, using about 0.36 mL at the 95th percentile. These are for the turning tap with middle-guess henna.
 2. Draw a test card of short lines with different start and stop timings, from 0 to 0.4 seconds early.
 3. The webcam picks the timing with the cleanest ends and measures the line width.
 4. Save those numbers for this cone. If no timing works, the cone is too thick, lumpy or full of air.

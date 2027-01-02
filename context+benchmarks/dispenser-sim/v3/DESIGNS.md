@@ -15,7 +15,7 @@ Shared by all three: the existing NEMA 17 syringe pump behind the beam is filled
 - A listed plastic stopcock is rated 29 psi (200 kPa). The pump's slip spring must let go at about 30 N (180 kPa), not the 45 to 50 N first drawn, and a switch should cut the pump when it slips. 200 psi stopcocks exist.
 - The head parks on the left so that drips do not land on the electronics.
 - Design 3's cap fittings seal from inside with O-rings. Pressure test them with water, behind a cover and with eye protection, before any use near a person.
-- Known limit: with the nozzle leaned 50 degrees and the cradle rolled 50 degrees the same way, the tap servo can touch the cradle when the lift is under about 20 mm. That pose does not draw on skin, so software has to forbid it.
+- Known limit: with the nozzle leaned 50 degrees and the cradle rolled 50 degrees the same way, the tap servo can touch the cradle when the lift is under about 20 mm. That pose does not draw on skin, so software has to forbid it. A later check on the whole machine model raised this limit to 50 mm.
 
 ## Results (30 random runs per case, 0.6 mm lines at 6 mm/s, pump cut off at 180 kPa)
 

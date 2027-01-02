@@ -2,7 +2,7 @@ partdown 3
 part "Henna cone" {
   material "Henna paste" (density: 1150 kg/m3)
   bought
-  designation "Any henna cone. Drawn: 135.4 mm long, 22.5 x 16 mm at its wide end, measured by Akash"
+  designation "Any henna cone. Drawn: 135.4 mm long, 22.5 x 16 mm at its wide end, measured"
   // rough: the pointed end is cut off where it is about 7 mm wide. The flat crimped end is not drawn.
   param full_length = 135.4 mm in 100..160 mm "Whole cone length"
   param wide = 22.5 mm in 15..23 mm "Width of the wide end"

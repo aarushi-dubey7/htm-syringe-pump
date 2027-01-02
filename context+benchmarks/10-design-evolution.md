@@ -61,6 +61,8 @@ The design came back to a gantry-style frame, but not to the first idea. The fir
 - **Compared:** 14 variants in round 1 and 13 in round 2, all simulated. An outside check found the first accuracy numbers were too good, and they were corrected.
 - **Result:** three options are shortlisted, and none is chosen yet: a syringe on the lift with a turning medical tap (suggested to build first), the same with a pull-back valve, and a whole cone squeezed by water.
 - **Decided:** the dispenser may ride on the lift if its weight is counted. No bench test for now.
+- **Round 3 (later on Jan 1):** finished, and replaces rounds 1 and 2. Recommended to build first: a 10 cc barrel with a turning tap. Not confirmed. In simulation the three designs nearly tie, and this one has the fewest parts. Henna stiffness is still an unmeasured guess. A $122 henna test is suggested, not decided.
+- **Also on Jan 1:** the head weighs about 1.55 kg, not 0.9 kg, and a rerun barely changed line precision (simulated). The CAD pack version 3 was finished. The full machine now costs about $437 to $475, and the safety limits tightened. See [09](09-corexy-cradle-design.md#jan-1-2027-update).
 - **Details:** [dispenser simulation](dispenser-sim/README.md) and [day 4 log](../Build%20Logs/Day-work/day4.md)
 
 ## What stayed the same
