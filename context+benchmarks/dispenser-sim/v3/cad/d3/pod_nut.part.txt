@@ -1,0 +1,11 @@
+partdown 3
+part "Cone fitting nut" {
+  material "1018 steel"
+  bought
+  designation "M8 thin nut, with an 8 mm O-ring for inside the cap (buy)"
+  color "#a4a9af"
+  // Flats face the water fitting beside it, so the two clear each other.
+  sketch plan on xy(-4 mm) { outline = polygon([[6.5 mm, -3.75 mm], [6.5 mm, 3.75 mm], [0, 7.5 mm], [-6.5 mm, 3.75 mm], [-6.5 mm, -3.75 mm], [0, -7.5 mm]]) - circle(d: 8 mm) }
+  nut = extrude(plan, 4 mm)
+  frame outlet = place(origin: [-3 mm, 0, 0], z: [0, 0, 1])
+}

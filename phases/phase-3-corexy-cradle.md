@@ -6,6 +6,8 @@ _Dec 30, 2026 to now. **Current phase.** All results are simulated and nothing h
 
 A new machine, chosen on Dec 31 after comparing six types. A frame moves the nozzle over the hand, a cradle rolls the hand, and the nozzle leans to reach the curved sides.
 
+On Jan 1, the mechanical design was finished on the computer (CAD pack version 3). Nothing is built.
+
 ![The six machine types that were compared; the chosen one is top left](../context+benchmarks/images/six-machine-mockups.jpg)
 
 ## What was worked out
@@ -14,10 +16,11 @@ A new machine, chosen on Dec 31 after comparing six types. A frame moves the noz
 - Front hand and back hand are separate sessions, aimed at bridal henna.
 - The detailed 3D model and a first wiring draft are done.
 - About $170 in total was approved, but the parts list came out at about $246 to $324.
+- On Jan 1, the full machine came out at about $437 to $475, over the $200 cap. Dispenser round 3 is finished. It recommends a barrel with a turning tap, not confirmed. The head weighs about 1.55 kg, and a rerun barely changed line precision (simulated).
 
 ## Next
 
-Pick a cost option before buying anything. On Jan 1, three henna dispenser options were simulated and shortlisted, but none is chosen yet.
+Pick a cost option before buying anything. Suggested: buy in stages, starting with a $122 henna test, not decided. The software plan is a draft awaiting review.
 
 ## Notes from this phase
 
@@ -27,3 +30,5 @@ Pick a cost option before buying anything. On Jan 1, three henna dispenser optio
 - [Build log, day 3](<../Build Logs/Day-work/day3.md>)
 - [Build log, day 4](<../Build Logs/Day-work/day4.md>)
 - [Dispenser simulation](../context+benchmarks/dispenser-sim/README.md) and [machine simulations](../context+benchmarks/machine-sim/RUN.md), with [how to rerun them](../context+benchmarks/11-how-to-run-the-simulations.md)
+- [Dispenser round 3](../context+benchmarks/dispenser-sim/v3/README.md) and [CAD pack](../context+benchmarks/cad-pack/README.md)
+- [Software plan](../context+benchmarks/12-software-plan.md), a draft awaiting review

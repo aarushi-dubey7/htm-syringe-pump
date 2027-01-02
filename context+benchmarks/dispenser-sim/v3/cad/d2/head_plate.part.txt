@@ -1,0 +1,89 @@
+partdown 3
+part "Head plate" {
+  material "PETG"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ABS"
+  // why: printed solid. With less infill it bent more than its limit.
+  param thick = 6 mm in 5..6 mm "Plate thickness"
+  // why: thicker does not fit, because the beam is 2 mm behind it.
+  color "#ece5d6"
+  sketch plate_plan on xz(18 mm) { outline = rect(88 mm, 166 mm, center: [0, 179 mm], corner: 4 mm) + rect(24 mm, 40 mm, center: [0, 89 mm], corner: 3 mm) }
+  plate = extrude(plate_plan, thick, down: true)
+
+  // Deep ribs. They keep the plate from bending when the head speeds up or slows down.
+  sketch left_rib_plan on xy(98 mm) { outline = rect(4 mm, 31 mm, center: [-42 mm, -32.5 mm]) }
+  left_rib = extrude(left_rib_plan, 162 mm)
+  sketch right_rib_plan on xy(98 mm) { outline = rect(4 mm, 31 mm, center: [42 mm, -32.5 mm]) }
+  right_rib = extrude(right_rib_plan, 162 mm)
+
+  // Room for the head switch, on the back.
+  sketch switch_tab_plan on xy(258 mm) { outline = rect(20 mm, 6 mm, center: [-34 mm, -15 mm]) }
+  switch_tab = extrude(switch_tab_plan, 11 mm)
+
+  // Shelf for the lift motor, with two cheeks.
+  sketch motor_shelf_plan on xy(224 mm) { outline = rect(50 mm, 43.5 mm, center: [0, -38.75 mm]) }
+  motor_shelf = extrude(motor_shelf_plan, 4 mm)
+  sketch left_cheek_plan on yz(-25 mm) { outline = polygon([[-60.5 mm, 227.5 mm], [-17 mm, 227.5 mm], [-17 mm, 260 mm], [-24 mm, 260 mm]]) }
+  left_cheek = extrude(left_cheek_plan, 3.5 mm)
+  sketch right_cheek_plan on yz(21.5 mm) { outline = polygon([[-60.5 mm, 227.5 mm], [-17 mm, 227.5 mm], [-17 mm, 260 mm], [-24 mm, 260 mm]]) }
+  right_cheek = extrude(right_cheek_plan, 3.5 mm)
+
+  // Arm over the beam with the clamp for the four belt ends.
+  sketch clamp_arm_plan on xy(255 mm) { outline = rect(32 mm, 38.5 mm, center: [0, 6.25 mm]) }
+  clamp_arm = extrude(clamp_arm_plan, 7 mm)
+  sketch clamp_plan on xy(235 mm) { outline = rect(32 mm, 18.3 mm, center: [0, 16.35 mm]) }
+  clamp = extrude(clamp_plan, 21 mm)
+  sketch arm_brace_plan on yz(-16 mm) { outline = polygon([[-13 mm, 247 mm], [-13 mm, 256 mm], [-4 mm, 256 mm]]) }
+  arm_brace = extrude(arm_brace_plan, 3.5 mm)
+  sketch arm_brace_2_plan on yz(12.5 mm) { outline = polygon([[-13 mm, 247 mm], [-13 mm, 256 mm], [-4 mm, 256 mm]]) }
+  arm_brace_2 = extrude(arm_brace_2_plan, 3.5 mm)
+
+  // Belts slide in from below. Screws from the back press on them.
+  sketch front_belt_slot_plan on xy(254.5 mm) { outline = rect(34 mm, 1.8 mm, center: [0, 9.25 mm]) }
+  front_belt_slot = cut(front_belt_slot_plan, depth: 19.5 mm)
+  sketch back_belt_slot_plan on xy(254.5 mm) { outline = rect(34 mm, 1.8 mm, center: [0, 22.75 mm]) }
+  back_belt_slot = cut(back_belt_slot_plan, depth: 19.5 mm)
+  belt_screws = hole(clamp.back, at: [[8 mm, 241 mm], [-8 mm, 241 mm], [8 mm, 250 mm], [-8 mm, 250 mm]], d: 2.8 mm, depth: 17 mm)
+  sketch motor_hole_plan on xy(228 mm) { outline = circle(d: 23 mm, center: [0, -39 mm]) }
+  motor_hole = cut(motor_hole_plan, depth: 4 mm)
+  motor_screws = hole(motor_shelf.bottom, at: [[-15.5 mm, 54.5 mm], [15.5 mm, 54.5 mm], [-15.5 mm, 23.5 mm], [15.5 mm, 23.5 mm]], d: 3.3 mm, countersink_d: 6.4 mm)
+
+  // Hook hole for the light spring that carries most of the lift.
+  sketch spring_hole_plan on xy(228 mm) { outline = circle(d: 3 mm, center: [-20.3 mm, -58 mm]) }
+  spring_hole = cut(spring_hole_plan, depth: 4 mm)
+
+  // Fixed wheels on top of the beam, and eccentric ones under it.
+  upper_axles = hole(plate.back, at: [[-34 mm, 233.4 mm], [34 mm, 233.4 mm]], d: 5.2 mm)
+  lower_axles = hole(plate.back, at: [[-34 mm, 192.6 mm], [34 mm, 192.6 mm]], d: 7.1 mm)
+
+  // Rail screws, with nuts let into the back.
+  rail_screws = hole(plate.front, at: [[0, 84 mm], [0, 109 mm], [0, 134 mm], [0, 159 mm], [0, 184 mm], [0, 209 mm]], d: 3.3 mm)
+  sketch nut_plan on plate.back { outline = repeat(ngon(6, across: 5.7 mm), at: row(from: [0, 84 mm], to: [0, 209 mm], count: 6)) }
+  nut_traps = cut(nut_plan, depth: 2.6 mm)
+
+  // The syringe pump hangs on these four screws, behind the beam.
+  pump_screws = hole(plate.front, at: [[-27 mm, 140 mm], [27 mm, 140 mm], [-27 mm, 166 mm], [27 mm, 166 mm]], d: 5.4 mm)
+
+  // Head switch at the back, lift switch inside the right rib.
+  sketch head_switch_screws_plan on xz(18 mm) { outline = circle(d: 2.1 mm, center: [-37.2 mm, 252.25 mm]) + circle(d: 2.1 mm, center: [-37.2 mm, 261.75 mm]) }
+  head_switch_screws = cut(head_switch_screws_plan, depth: 6 mm)
+  sketch lift_switch_screws_plan on yz(44 mm) { outline = circle(d: 2.1 mm, center: [-40.75 mm, 232.9 mm]) + circle(d: 2.1 mm, center: [-31.25 mm, 232.9 mm]) }
+  lift_switch_screws = cut(lift_switch_screws_plan, depth: 4 mm)
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame head_switch_seat = place(origin: [-37.2 mm, -12 mm, 257 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame lift_switch_seat = place(origin: [40 mm, -36 mm, 232.9 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame head_way = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame lift_way = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rail_seat = place(origin: [0, -18 mm, 146.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame rail_heads = axis(rail_screws, at: plate.front)
+  frame upper_wheels = axis(upper_axles, at: plate.back)
+  frame lower_wheels = axis(lower_axles, at: plate.back)
+  frame upper_nuts = axis(upper_axles, at: plate.front)
+  frame lower_nuts = axis(lower_axles, at: plate.front)
+  frame pump_heads = axis(pump_screws, at: plate.front)
+  frame motor_face = place(origin: [0, -39 mm, 228 mm], z: [0, 0, -1])
+  frame motor_heads = axis(motor_screws, at: motor_shelf.bottom)
+  frame print_bed = place(origin: [0, -12 mm, 179 mm], z: [0, 1, 0])
+}

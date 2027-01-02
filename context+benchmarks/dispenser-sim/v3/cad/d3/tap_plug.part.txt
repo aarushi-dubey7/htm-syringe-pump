@@ -1,0 +1,11 @@
+partdown 3
+part "Tap plug stub" {
+  material "Polycarbonate"
+  bought
+  designation ""
+  // The plug of the tap with its handle cut off, leaving a flat-sided stub.
+  color "#5b8fd6"
+  sketch plan on xy(4.4 mm) { outline = rect(4 mm, 6 mm, corner: 0.5 mm) }
+  stub = extrude(plan, 3 mm)
+  frame servo_end = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

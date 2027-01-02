@@ -9,13 +9,27 @@ _Last updated: Jan 1, 2027. Add a row or section here when a new simulation is a
 | Set | What it answers | Code | Results |
 |---|---|---|---|
 | Dispenser round 1 | How 14 syringe, air, roller, auger, peristaltic and water-pushed ideas compare. Superseded | [dispenser-sim/sim.py](dispenser-sim/sim.py) | No results file is in the repo. Rerun to get numbers |
-| Dispenser round 2 | How 13 syringe-valve, cone, rotor and buzzing-tip ideas compare. Superseded by round 3, which is being finished | [dispenser-sim/sim2.py](dispenser-sim/sim2.py) | No results file is in the repo. Rerun to get numbers |
+| Dispenser round 2 | How 13 syringe-valve, cone, rotor and buzzing-tip ideas compare. Superseded by round 3 | [dispenser-sim/sim2.py](dispenser-sim/sim2.py) | Saved round 2 output in [v3/results](dispenser-sim/v3/results/). No round 1 output is saved |
+| Dispenser round 3 | How three dispenser designs fitted to the CoreXY + cradle compare, with thick and thin henna and priming time. Replaces rounds 1 and 2 | [dispenser-sim/v3](dispenser-sim/v3/README.md), `sim3.py` | [DESIGNS.md](dispenser-sim/v3/DESIGNS.md) and [v3/results](dispenser-sim/v3/results/). Simulated, not measured |
+| Hand-following interval | How often the camera must look at the hand to keep neighbouring lines close enough | [software/look_interval.py](software/look_interval.py) | The hand-following table in [12](12-software-plan.md) |
 | Machine comparison | Six machine types, and how worn or tightened wheels change the winner | [machine-sim/simulation/accuracy](machine-sim/simulation/accuracy), [fair](machine-sim/simulation/fair), [reach](machine-sim/simulation/reach) | [09](09-corexy-cradle-design.md), [10](10-design-evolution.md), and each folder's `report.md` |
 | CoreXY + cradle tests | Repeatability, fixes, precision, coverage, collisions and electronics timing for the chosen machine | [machine-sim/simulation/adeep](machine-sim/simulation/adeep), [afix](machine-sim/simulation/afix), [bridal](machine-sim/simulation/bridal) | [09](09-corexy-cradle-design.md) and each folder's `report.md` |
 
 ## Quick start for the dispenser simulation
 
-The full steps, settings and output columns are in [dispenser-sim/README.md](dispenser-sim/README.md). In short:
+Round 3 is the main dispenser simulation. Its steps, output columns and limits are in [dispenser-sim/v3/README.md](dispenser-sim/v3/README.md). In short:
+
+```
+cd context+benchmarks/dispenser-sim/v3
+python3 -m venv venv
+venv/bin/pip install numpy numba scipy
+venv/bin/python validate.py
+venv/bin/python sim3.py 4 - 2
+```
+
+`validate.py` should match `results/val.txt` exactly. The `sim3.py` line should match the expected values in the v3 README. Round 3 was checked on Jan 1, 2027.
+
+Rounds 1 and 2 are older. Their steps are in [dispenser-sim/README.md](dispenser-sim/README.md). In short:
 
 ```
 cd context+benchmarks/dispenser-sim
@@ -25,6 +39,15 @@ venv/bin/python sim2.py 20 'R1' 'A8' 'B8'
 ```
 
 Lines can arrive in any order. Match each line by its name, then compare its normal list with the expected output in the dispenser README.
+
+For the hand-following table in the software plan:
+
+```
+cd context+benchmarks/software
+python3 look_interval.py
+```
+
+This needs only numpy, takes about 2 seconds, and uses seed 3.
 
 ## Machine simulations
 
@@ -114,4 +137,4 @@ Add one row for each run. Keep the row even if the result is bad.
 - **Paste values are assumptions.** Yield stress, consistency, flow index, air, tube stiffness and the other ranges in the dispenser code are chosen, not measured. See the settings table in the [dispenser README](dispenser-sim/README.md#settings).
 - **Nothing has been measured on real henna yet.** No number here comes from a real line, a real tube or a real hand.
 - **Machine numbers depend on guesses.** The CoreXY results in [09](09-corexy-cradle-design.md) use guessed values for wheel wobble, hand movement and henna delay. `machine-sim/simulation/params.json` gives each fault value with its source, or the word "assumed".
-- **Dispenser rounds 1 and 2 are superseded.** They used guessed paste values over a narrower range. Round 3 is being finished.
+- **Dispenser rounds 1 and 2 are superseded.** They used guessed paste values over a narrower range. Round 3, in [v3/](dispenser-sim/v3/README.md), replaces them. Henna stiffness is the least known input and matters most.

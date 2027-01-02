@@ -1,0 +1,13 @@
+partdown 3
+part "Floating piston" {
+  material "Polyethylene" (density: 940 kg/m3)
+  bought
+  designation "Wiper piston for the 10 cc barrel (buy with the barrels)"
+  // rough: a plain cup stands in for the real wiper shape.
+  color "#f4f4f0"
+  sketch plan on xy(50 mm) { outline = circle(d: 15.5 mm) }
+  cup = extrude(plan, 10 mm)
+  sketch hollow_plan on xy(60 mm) { outline = circle(d: 12 mm) }
+  hollow = cut(hollow_plan, depth: 7 mm)
+  frame outlet = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

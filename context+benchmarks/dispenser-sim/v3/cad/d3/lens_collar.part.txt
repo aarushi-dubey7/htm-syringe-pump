@@ -1,0 +1,14 @@
+partdown 3
+part "Lens collar" {
+  material "PETG"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "ABS"
+  // why: it shuts out room light between the phone and the lid, so the lens does not see reflections. Print it in black.
+  color "#23272e"
+  sketch plan on xy(329 mm) { outline = slot(from: [2 mm, 62 mm], to: [2 mm, 82 mm], width: 36 mm) - slot(from: [2 mm, 62 mm], to: [2 mm, 82 mm], width: 32 mm) }
+  collar = extrude(plan, 12.5 mm)
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [2 mm, 72 mm, 329 mm], z: [0, 0, -1])
+}

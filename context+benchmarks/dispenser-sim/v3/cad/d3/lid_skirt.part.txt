@@ -1,0 +1,11 @@
+partdown 3
+part "Lid skirt" {
+  material "Plywood" (density: 680 kg/m3)
+  made by saw then drill
+  // why: the lid sits 50 mm higher to clear the cone bottle. These four strips close the gap, so a finger cannot reach the belts.
+  // rough: drawn as one ring. Cut four strips, 50 mm tall, from the same 6 mm sheet as the panels, and screw them to the lid posts.
+  color "#d8c3a0"
+  sketch plan on xy(270 mm) { outline = rect(442.4 mm, 447 mm, center: [0, 74.5 mm]) - rect(430.4 mm, 435 mm, center: [0, 74.5 mm]) }
+  skirt = extrude(plan, 50 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

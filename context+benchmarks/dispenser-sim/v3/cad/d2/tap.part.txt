@@ -1,0 +1,18 @@
+partdown 3
+part "One-way tap" {
+  material "Polycarbonate"
+  bought
+  designation "1-way luer-lock stopcock, rated 200 psi if possible (buy a pack)"
+  // rough: outside sizes are typical ones, not measured. Measure yours before printing the holder.
+  color "#dfe8ee"
+  sketch ring_plan on xy(26 mm) { outline = circle(d: 10 mm) - circle(d: 2 mm) }
+  ring = extrude(ring_plan, 8 mm)
+  sketch neck_plan on xy(34 mm) { outline = circle(d: 7 mm) - circle(d: 2 mm) }
+  neck = extrude(neck_plan, 22 mm)
+  sketch house_plan on yz(-6 mm) { outline = circle(d: 11 mm, center: [0, 45 mm]) }
+  house = extrude(house_plan, 12 mm)
+  color house.sides "#5b8fd6"
+  frame opening = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame plug = place(origin: [-9 mm, 0, 45 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame top = place(origin: [0, 0, 30 mm], z: [0, 0, 1])
+}

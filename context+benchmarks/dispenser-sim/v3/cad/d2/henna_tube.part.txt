@@ -1,0 +1,10 @@
+partdown 3
+part "Henna tube" {
+  material "Silicone" (density: 1100 kg/m3)
+  bought
+  designation "Soft silicone tube, 2 mm inside, 4 mm outside, about 60 mm (buy)"
+  // rough: drawn for an upright nozzle. It bows forward so that it can flex when the nozzle leans.
+  color "#8a5a35"
+  hose = tube(along: spline([[0, -72 mm, 72.5 mm], [0, -72 mm, 77 mm], [8 mm, -78 mm, 82 mm], [10 mm, -90 mm, 84 mm], [0, -97 mm, 85 mm], [-9 mm, -90 mm, 85.5 mm], [-7 mm, -79 mm, 87.0 mm], [0 mm, -76 mm, 93.5 mm]]), d: 4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

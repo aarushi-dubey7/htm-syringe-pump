@@ -1,0 +1,106 @@
+partdown 3
+part "Lift body" {
+  material "PETG"
+  made by print(walls: 6, infill: 60)
+  or made by print(walls: 6, infill: 60), material "ABS"
+  param pin_height = 62 mm in 60..64 mm "Lean pivot above the tip"
+  // why: the tested motion depends on 62 mm.
+  color "#6f7d4f"
+
+  // Block on the rail block. The screw runs through it.
+  sketch rear_block_plan on xy(52 mm) { outline = rect(27 mm, 14.5 mm, center: [0, -38.25 mm]) }
+  rear_block = extrude(rear_block_plan, 55 mm)
+  sketch front_block_plan on xy(52 mm) { outline = rect(27 mm, 7 mm, center: [0, -48.5 mm]) }
+  front_block = extrude(front_block_plan, 55.5 mm)
+  sketch front_wall_plan on xy(107 mm) { outline = rect(27 mm, 5.4 mm, center: [0, -49.3 mm]) }
+  front_wall = extrude(front_wall_plan, 11 mm)
+
+  // Cheeks beside the shaft coupler, for the rail block screws.
+  sketch left_cheek_plan on xy(99 mm) { outline = rect(8.4 mm, 14 mm, center: [-11.8 mm, -38 mm]) }
+  left_cheek = extrude(left_cheek_plan, 42.5 mm)
+  sketch right_cheek_plan on xy(99 mm) { outline = rect(8.4 mm, 14 mm, center: [11.8 mm, -38 mm]) }
+  right_cheek = extrude(right_cheek_plan, 42.5 mm)
+
+  // Holds the ball plunger that keeps the nozzle in its notch.
+  sketch plunger_boss_plan on xy(108.2 mm) { outline = rect(10 mm, 10.3 mm, center: [0, -56.65 mm]) }
+  plunger_boss = extrude(plunger_boss_plan, 9.8 mm)
+
+  // Two tabs for the lean servo.
+  sketch servo_tab_low_plan on xy(55 mm) { outline = rect(14.4 mm, 8.2 mm, center: [20.2 mm, -35.6 mm]) }
+  servo_tab_low = extrude(servo_tab_low_plan, 6.4 mm)
+  sketch servo_tab_high_plan on xy(85.4 mm) { outline = rect(14.4 mm, 8.2 mm, center: [20.2 mm, -35.6 mm]) }
+  servo_tab_high = extrude(servo_tab_high_plan, 6.6 mm)
+  sketch pivot_plan on xz(52 mm) { outline = circle(d: 15 mm, center: [0, pin_height]) }
+  pivot_boss = extrude(pivot_plan, 10 mm)
+
+  // Flag that presses the lift switch at the top.
+  sketch switch_flag_plan on xy(127 mm) { outline = rect(24 mm, 6 mm, center: [26 mm, -37 mm]) }
+  switch_flag = extrude(switch_flag_plan, 6 mm)
+
+  // Clip for the henna pod. The two arms pass outside the rail block screws, so those stay reachable.
+  // why: printed in one piece with the lift, so the pod cannot rock against the nozzle.
+  // why: the clip starts at 128 mm so that a hex key still reaches the two upper rail block screws at 123.85 mm.
+  sketch pod_clip_plan on xy(128 mm) { outline = rect(4 mm, 51.30 mm, center: [-15.3 mm, -56.65 mm]) + rect(4 mm, 51.30 mm, center: [15.3 mm, -56.65 mm]) + rect(34.6 mm, 6 mm, center: [0, -66 mm]) + circle(d: 38.8 mm, center: [0, -82.3 mm]) - circle(d: 30.3 mm, center: [0, -82.3 mm]) - polygon([[-12.5 mm, -90.55 mm], [12.5 mm, -90.55 mm], [15.5 mm, -107.3 mm], [-15.5 mm, -107.3 mm]]) }
+  pod_clip = extrude(pod_clip_plan, 13.5 mm)
+
+  // Pocket for the neck ring of the bottle, so the pod cannot slide down onto the nozzle.
+  sketch pod_web_plan on xy(113 mm) { outline = (circle(d: 39 mm, center: [0, -82.3 mm]) & rect(50 mm, 21 mm, center: [0, -72.3 mm])) - circle(d: 33.6 mm, center: [0, -82.3 mm]) }
+  pod_web = extrude(pod_web_plan, 6.8 mm)
+  sketch pod_post_plan on xy(113 mm) { outline = rect(4 mm, 16 mm, center: [-15.3 mm, -68 mm]) + rect(4 mm, 16 mm, center: [15.3 mm, -68 mm]) - circle(d: 33.6 mm, center: [0, -82.3 mm]) }
+  pod_posts = extrude(pod_post_plan, 15.5 mm)
+  sketch pod_ledge_plan on xy(113 mm) { outline = (circle(d: 39 mm, center: [0, -82.3 mm]) & rect(50 mm, 21 mm, center: [0, -72.3 mm])) - circle(d: 31 mm, center: [0, -82.3 mm]) }
+  pod_ledge = extrude(pod_ledge_plan, 2.7 mm)
+
+  // Tab for a light spring up to the motor shelf. It is meant to carry most of the weight of the lift, so the tip presses lightly if it touches skin.
+  sketch spring_tab_plan on xy(129 mm) { outline = rect(10 mm, 9 mm, center: [-21 mm, -36 mm], corner: 2 mm) - circle(d: 3 mm, center: [-22.5 mm, -36 mm]) }
+  spring_tab = extrude(spring_tab_plan, 4 mm)
+
+  // The screw passes right through.
+  sketch screw_bore_plan on xy(107 mm) { outline = circle(d: 7.4 mm, center: [0, -39 mm]) }
+  screw_bore = cut(screw_bore_plan, depth: 55 mm)
+
+  // why: the long nut only pushes up on the roof of this pocket. If something stops the nozzle, the nut drops away and only the weight of the slide rests on it.
+  sketch nut_pocket_plan on xy(103 mm) { outline = rect(10.3 mm, 14.1 mm, center: [0, -38.05 mm]) }
+  nut_pocket = cut(nut_pocket_plan, depth: 30 mm)
+
+  // Two small bearings, 12.6 mm apart, with a solid rib between them. Tightening the pivot screw pulls both against the rib and takes out the play.
+  sketch front_seat_plan on xz(62 mm) { outline = circle(d: 11.1 mm, center: [0, 62 mm]) }
+  front_seat = cut(front_seat_plan, depth: 4 mm)
+  sketch rib_hole_plan on xz(58 mm) { outline = circle(d: 8 mm, center: [0, 62 mm]) }
+  rib_hole = cut(rib_hole_plan, depth: 8.6 mm)
+  sketch rear_seat_plan on xz(49.4 mm) { outline = circle(d: 11.1 mm, center: [0, 62 mm]) }
+  rear_seat = cut(rear_seat_plan, depth: 18.4 mm)
+
+  // Steel pin that the nozzle stops against at each side.
+  sketch stop_pin_hole_plan on xz(52 mm) { outline = circle(d: 5.05 mm, center: [0, 97 mm]) }
+  stop_pin_hole = cut(stop_pin_hole_plan, depth: 7 mm)
+  sketch plunger_hole_plan on xy(118 mm) { outline = circle(d: 5 mm, center: [0, -58.5 mm]) }
+  plunger_hole = cut(plunger_hole_plan, depth: 9.8 mm)
+
+  // Rail block screws.
+  sketch head_access_plan on xz(52 mm) { outline = circle(d: 6.4 mm, center: [-10 mm, 108.85 mm]) + circle(d: 6.4 mm, center: [10 mm, 108.85 mm]) + circle(d: 6.4 mm, center: [-10 mm, 123.85 mm]) + circle(d: 6.4 mm, center: [10 mm, 123.85 mm]) }
+  head_access = cut(head_access_plan, depth: 8 mm)
+  sketch block_screws_plan on xz(44 mm) { outline = circle(d: 3.4 mm, center: [-10 mm, 108.85 mm]) + circle(d: 3.4 mm, center: [10 mm, 108.85 mm]) + circle(d: 3.4 mm, center: [-10 mm, 123.85 mm]) + circle(d: 3.4 mm, center: [10 mm, 123.85 mm]) }
+  block_screws = cut(block_screws_plan, depth: 13 mm)
+  servo_screws_low = hole(servo_tab_low.front, at: [20.3 mm, 59.5 mm], d: 1.8 mm)
+  servo_screws_high = hole(servo_tab_high.front, at: [20.3 mm, 87.3 mm], d: 1.8 mm)
+
+  // The part is drawn where it sits in the machine.
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame lean_axis = place(origin: [0, -52 mm, pin_height], z: [0, 1, 0], x: [1, 0, 0])
+  frame horn_axis = place(origin: [20.3 mm, -53.4 mm, 78.9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame servo_seat = place(origin: [20.3 mm, -39.7 mm, 78.9 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame rail_block_seat = place(origin: [0, -31 mm, 116.35 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_seat = place(origin: [0, -39 mm, 103 mm], z: [0, 0, 1])
+  frame pivot_nut = place(origin: [0, -45.4 mm, pin_height], z: [0, 1, 0], x: [1, 0, 0])
+  frame front_bearing_seat = place(origin: [0, -58 mm, pin_height], z: [0, -1, 0], x: [1, 0, 0])
+  frame rear_bearing_seat = place(origin: [0, -49.4 mm, pin_height], z: [0, 1, 0], x: [1, 0, 0])
+  frame stop_pin = place(origin: [0, -61 mm, 97 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame plunger_nose = place(origin: [0, -58.5 mm, 105.1 mm], z: [0, 0, 1])
+  frame block_heads_a = place(origin: [-10 mm, -44 mm, 108.85 mm], z: [0, -1, 0])
+  frame block_heads_b = place(origin: [10 mm, -44 mm, 108.85 mm], z: [0, -1, 0])
+  frame block_heads_c = place(origin: [-10 mm, -44 mm, 123.85 mm], z: [0, -1, 0])
+  frame block_heads_d = place(origin: [10 mm, -44 mm, 123.85 mm], z: [0, -1, 0])
+  frame pod_outlet = place(origin: [0, -82.3 mm, 99 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -31 mm, 80 mm], z: [0, 1, 0])
+}
