@@ -1,0 +1,42 @@
+
+== normal 1000 fillings, 44000 lines
+line_error    upright  1.44 (1.32..1.61), 95%: 8.61
+              ideal    1.14 (1.10..1.17), 95%: 2.01
+              pin      1.91 (1.87..1.94), 95%: 3.27
+              tap      1.79 (1.75..1.85), 95%: 3.98 | upright beats ideal in 39.80 (36.90..42.80) % | upright beats pin in 60.00 (57.00..63.10) % | upright beats tap in 56.60 (53.60..59.80) %
+start         upright  0.12 (0.11..0.13), 95%: 1.24
+              ideal    0.11 (0.11..0.11), 95%: 0.20
+              pin      0.10 (0.10..0.11), 95%: 0.29
+              tap      0.11 (0.10..0.11), 95%: 0.35
+end           upright  0.11 (0.10..0.11), 95%: 0.42
+              ideal    0.05 (0.04..0.05), 95%: 0.10
+              pin      0.09 (0.09..0.10), 95%: 0.31
+              tap      0.15 (0.14..0.16), 95%: 1.18
+tail          upright  0.04 (0.03..0.04), 95%: 0.23
+              ideal    0.00 (0.00..0.00), 95%: 0.03
+              pin      0.56 (0.52..0.59), 95%: 1.51
+              tap      0.95 (0.90..0.99), 95%: 2.21
+start_blob    upright  0.48 (0.46..0.50), 95%: 1.36
+              ideal    0.90 (0.86..0.93), 95%: 1.85
+              pin      1.72 (1.67..1.76), 95%: 2.81
+              tap      0.73 (0.70..0.76), 95%: 1.55
+worst_tail    upright  0.17 (0.16..0.18), 95%: 1.80
+              ideal    0.03 (0.03..0.03), 95%: 0.17
+              pin      1.02 (0.95..1.10), 95%: 3.18
+              tap      1.47 (1.41..1.58), 95%: 4.02
+bad_ends_pct  upright  19.97 (18.36..21.65), 95%: 81.82
+              ideal    26.51 (25.41..27.72), 95%: 63.64
+              pin      69.41 (68.04..70.70), 95%: 100.00
+              tap      57.95 (55.78..60.11), 95%: 100.00 | upright beats ideal in 59.60 (56.50..62.40) % | upright beats pin in 89.00 (87.10..90.90) % | upright beats tap in 75.60 (72.80..78.40) %
+width         upright  0.14 (0.13..0.15), 95%: 0.29
+              ideal    0.12 (0.12..0.13), 95%: 0.22
+              pin      0.13 (0.12..0.13), 95%: 0.22
+              tap      0.12 (0.11..0.12), 95%: 0.21
+force         upright  2.74 (2.57..2.84), 95%: 5.86
+              ideal    10.79 (10.44..11.22), 95%: 23.56
+              pin      10.78 (10.44..11.26), 95%: 23.56
+              tap      10.79 (10.40..11.20), 95%: 23.56
+ideal    flawed %: strict 44.4, normal 26.5, loose 9.3 | batches [25.6, 25.3, 28.2, 26.9] | why: start 0.1 end 0.4 tail 0.0 blob 26.3 gap 0.1 | fillings with over 30% bad lines: 36.0% | force 50/95/max 11 24 74 N
+pin      flawed %: strict 92.0, normal 69.4, loose 30.5 | batches [67.1, 71.2, 71.4, 68.0] | why: start 0.0 end 0.9 tail 23.4 blob 58.2 gap 0.0 | fillings with over 30% bad lines: 94.3% | force 50/95/max 11 24 74 N
+tap      flawed %: strict 93.4, normal 57.9, loose 26.6 | batches [56.7, 59.3, 60.6, 55.2] | why: start 1.2 end 8.6 tail 46.5 blob 19.6 gap 0.2 | fillings with over 30% bad lines: 69.2% | force 50/95/max 11 24 74 N
+upright  flawed %: strict 36.3, normal 20.0, loose 11.7 | batches [22.7, 17.6, 20.7, 18.9] | why: start 13.4 end 2.9 tail 1.2 blob 5.8 gap 5.7 | fillings with over 30% bad lines: 23.9% | force 50/95/max 3 6 15 N
