@@ -173,12 +173,12 @@ Also set FluidNC’s own travel limits: head −125 to 120 mm, beam 4 to 190 mm,
 | E4 disconnects or restarts | App stops hearing from it | App tells the Pico to cut motor power. Home again before drawing |
 | Motor slips | Recheck at the home switch between sections, over 0.2 mm off | Stops and asks for a new home |
 | Henna runs out or clogs | Two missing lines, or pump at its end | Pulls the plunger back, parks, asks for a refill |
-| Pump pushes too hard | Overload switch on the syringe unit opens at 37 to 39 N of plunger force (calculated, test it). A broken wire reads the same way | The app stops the motion, pulls the plunger back, lifts and parks, then asks you to clear the clog. Until you confirm, the pump may only pull back, never push. After a trip, the first 0.3 mm of pulling back only resets the switch and doesn’t move the plunger. If the switch is still open after 1 second (*start*), the Pico cuts motor power. The pump motor’s current is also set low as a backup |
+| Pump pushes too hard | Overload switch on the syringe unit opens at about 34 to 36 N of plunger force (calculated, test it). A broken wire reads the same way | The app stops the motion, pulls the plunger back, lifts and parks, then asks you to clear the clog. Until you confirm, the pump may only pull back, never push. After a trip, the first 0.3 mm of pulling back only resets the switch and doesn’t move the plunger. If the switch is still open after 1 second (*start*), the Pico cuts motor power. The pump motor’s current is also set low as a backup |
 | Pull-back is wrong | Too little: tails or drips. Too much: gaps at line starts | Parks and draws the test strip again, then asks you if it still fails |
 
 Before every session, test the pump over the waste cup: push a little henna out, pull back, and watch the tip for 3 seconds (*start*). Don’t draw on a hand if it drips.
 
-Six things to know:
+Seven things to know:
 
 - **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight and not the motor’s force. A spring carries most of that weight, leaving about 1.6 N on the tip. If the spring fails it could reach about 7 N, so the touch stop still matters. Both are estimates.
 - **Planned touch-downs get a short window.** The laptop asks the Pico to allow one slow touch-down, and the Pico ends that window by itself after a time limit. Inside it, the relay still drops if the switch stays open longer than 0.5 seconds (*start*). Outside it, any opening longer than 5 to 10 milliseconds (*start*) drops the relay, so vibration doesn’t trip it.
@@ -186,6 +186,7 @@ Six things to know:
 - **A software stop has its own command.** FluidNC acts on its hold and reset characters as soon as they arrive, while ordinary commands wait in line. The stop button is still the real stop.
 - **The Pico’s cutoff must be proven.** Close the app, pull each USB cable and time how long the motors take to lose power. Time the touch switch the same way. The Pico’s “relay on” signal must match the wiring, because a low-triggered relay module works the opposite way from a transistor. Repeat the bench tests after any change.
 - **After any power cut, the tip may drip.** The pump has stopped, but leftover pressure can drip. Lift the lid, slide the hand out, and always home again before drawing.
+- **Set the pump’s overload switch by measured force.** Normal pushing is expected to take 21 to 30 N, which is close to the 34 to 36 N trip point. On the bench, adjust the springs while pushing on a scale (1 N is about 100 g), and trip it ten times to see how much it varies. Then measure real henna flowing. If normal pushing comes within about 4 N of the trip point (*start*), thin the henna or slow down, and don’t just tighten the springs. Last, set the motor current so the motor stalls a little above the highest measured trip force.
 
 Before any real hand goes in, test every fault above with an empty cradle, then a dummy hand, and have someone qualified check the machine.
 
