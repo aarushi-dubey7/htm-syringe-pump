@@ -133,7 +133,7 @@ Each step relies on the ones before it. Steps 1 to 6 are done once, then again i
 | 3 | Camera lens | Photograph a printed [ChArUco board](https://docs.opencv.org/4.x/df/d4a/tutorial_charuco_detection.html) from about 20 angles in OpenCV | Average error under 0.5 pixel |
 | 4 | Camera to machine | Move the webcam over one marker at many positions | Within 0.15 mm |
 | 5 | Cradle axis | Fix a marker board to the cradle, roll it, find the center it turns around | Within 0.2 mm |
-| 6 | Laser line | Scan a flat plate and a printed step of known height | Within 0.2 mm |
+| 6 | Laser line | Scan a flat plate and a printed step of known height. First check that the webcam sees the whole line clearly, above all at the end toward the fingertips, where it is dimmest | Within 0.2 mm |
 | 7 | Nozzle tip, every new tip | Touch a plate for height, then draw a small cross at each lean and let the webcam find it | Within 0.15 mm |
 | 8 | Henna, every new cone | Prime and draw the test card | Clean ends, right width |
 
@@ -230,7 +230,7 @@ Write `planner` and `gatekeeper` with a preview that draws the planned path on s
 
 The first five fit in the working copy of the 3D model, which isn’t published yet. The touch plate, test card and waste cup share a stand to the right of the hand.
 
-- [ ] **A mount for a small line laser** on the opposite side of the nozzle from the webcam, leaning about 25° from upright, with its line running along the hand through the tip point (planned, recheck). Finger sides may hide the line in places, so expect gaps in the scan.
+- [ ] **A mount for a small line laser** on the opposite side of the nozzle from the webcam, leaning about 25° from upright, with its line running along the hand through the tip point (planned, recheck). It needs a wide lens, at least 45° each side (sold as 90°). Finger sides may hide the line in places, so expect gaps in the scan.
 - [ ] **A switch between the lift nut and the lift body** that trips when the tip is pushed up, and a flat touch plate at the parking spot.
 - [ ] **Flat spots for four printed markers** on hard parts of the cradle, about 15 mm square, never on foam and never where a hand or thumb rests. At least three must show at every cradle roll, and not in one line. Spread them toward the wrist and fingertip ends on both sides. The two front tabs in the first model get covered, so they need new places. One more marker stays fixed on the base, in view when the machine parks, so a shifted camera can be told from a shifted cradle (30 mm square, planned at x −78, y 86, top at z −20 mm, recheck).
 - [ ] **A test card holder and waste cup** the nozzle can reach without crossing the hand.
