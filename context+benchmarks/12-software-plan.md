@@ -151,13 +151,13 @@ One piece of code, the gatekeeper, checks every point of every move. Nothing els
 | Tip or nozzle holder to pad and cradle | Refuse below 3 mm (*start*) |
 | Cradle roll, palm down | −45° to +15° |
 | Cradle roll, palm up | −15° to +45° |
-| Lift travel, old dispenser (recheck) | −15 to 62 mm |
+| Lift travel (recheck) | −15 to 62 mm |
 | Lift above 60 mm | Forward-back position must be 0 or more |
 | Roll or lean change | Only with the nozzle raised clear of everything |
-| Full lean and full roll the same way | Forbidden with the lift under 50 mm, because the old dispenser or laser can hit the cradle (recheck) |
+| Travel moves (recheck) | Lift at 60 mm or higher. Every drawing move below that needs its whole path checked for collisions, at its own lean and roll |
 | Speed near skin | 6 mm/s drawing, 2 mm/s coming down (*start*) |
 
-Also set FluidNC’s own travel limits: head −125 to 125 mm, beam −14 to 190 mm, lift −15 to 62 mm, pump 0 to 44 mm. The pump number is for the 5 mL syringe. The others come from the earlier dispenser, so recheck them once the syringe unit is in the 3D model: it is taller and heavier. Park at head −100, beam 185, lift 58. They still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
+Also set FluidNC’s own travel limits: head −125 to 120 mm, beam −4 to 190 mm, lift −15 to 62 mm, pump 0 to 44 mm. Park upright at head −100, beam 185, lift 58. The head’s range also depends on the lean, so the gatekeeper must check it: −125 to 109 mm upright, −120 to 27 mm at +50°, and −50 to 120 mm at −50°. These are provisional numbers from a 2D estimate with an assumed hand shape, so recheck them after the 3D check. FluidNC’s limits still apply if the app has a bug, but they can’t protect the pad alone, because its height changes as the cradle rolls.
 
 ### What happens when something goes wrong
 
@@ -178,7 +178,7 @@ Before every session, test the pump over the waste cup: push a little henna out,
 
 Six things to know:
 
-- **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight and not the motor’s force. The syringe unit alone is about 440 g, heavier than the earlier dispenser, so a spring that carries most of the weight matters more now.
+- **A touch is sensed by software, so it isn’t instant.** The lift screw only pushes up, so in the designed machine a tip on skin carries the lift’s own weight and not the motor’s force. A spring carries most of that weight, leaving about 1.6 N on the tip. If the spring fails it could reach about 7 N, so the touch stop still matters. Both are estimates.
 - **Planned touch-downs get a short window.** The laptop asks the Pico to allow one slow touch-down, and the Pico ends that window by itself after a time limit. Inside it, the relay still drops if the switch stays open longer than 0.5 seconds (*start*). Outside it, any opening longer than 5 to 10 milliseconds (*start*) drops the relay, so vibration doesn’t trip it.
 - **After a touch trips the relay, start again.** The lift shouldn’t drive down without power, and the nozzle can be raised by hand. The plunger can’t pull back without power, so the tip may drip. Take the hand out, press green, home again, and set the pump’s starting point again because its position is no longer known.
 - **A software stop has its own command.** FluidNC acts on its hold and reset characters as soon as they arrive, while ordinary commands wait in line. The stop button is still the real stop.
@@ -245,7 +245,7 @@ The first five fit in the working copy of the 3D model, which isn’t published 
 - **All four E4 motor drivers and all three of its switch inputs are used.** Anything added later goes on the Pico.
 - **The pump has no home switch.** Set its starting point by hand at each refill.
 - **Touch down slowly when measuring tip height.** The touch signal goes from the Pico to the laptop to the E4, which adds a small delay.
-- **Give the servos their own 5 V supply**, with its ground joined to both boards.
+- **Give the servos their own 5 V supply**, with its ground joined to both boards. The lean servo needs a metal-gear type of about 9 kg-cm, which can briefly draw 2 to 3 A (from memory, so check its data sheet). Allow at least 3 A at 5 V, with its own fuse.
 - **Cost:** I found the E4 at [$43.90](https://www.esp32s.com/product/3d-printer-motherboard-e4-v1-0-esp32-motherboard-control-board-integrated-tmc2209-driver-with-wifi/) and [$48.68](https://www.newegg.com/p/2S7-09SZ-005R9) before delivery, and the extra driver is about $6. The Jackpot3 is about $77 with six drivers. If delivery brings the E4 close to that, buy the Jackpot3.
 
 ### Still unknown
