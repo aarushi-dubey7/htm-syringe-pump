@@ -16,6 +16,11 @@
    "collar_low",
    "bearing",
    "collar_top",
+   "spacer_low",
+   "spacer_top",
+   "keeper0",
+   "keeper1",
+   "clip",
    "rod0",
    "rod1",
    "carriage",
@@ -481,7 +486,7 @@
      "t": "0.4 s",
      "for": "0.5 s",
      "drive": "clamp_knob_j",
-     "to": "4 mm",
+     "to": "1 mm",
      "hold": "999 s",
      "button": "Swap the syringe"
     },
@@ -489,7 +494,7 @@
      "t": "0.4 s",
      "for": "0.5 s",
      "drive": "end_knob_j",
-     "to": "6 mm",
+     "to": "1 mm",
      "hold": "999 s"
     },
     {
@@ -748,7 +753,7 @@
      "t": "0.4 s",
      "for": "0.5 s",
      "drive": "clamp_knob_j",
-     "to": "4 mm",
+     "to": "1 mm",
      "hold": "999 s",
      "button": "Take it apart"
     },
@@ -756,7 +761,7 @@
      "t": "0.4 s",
      "for": "0.5 s",
      "drive": "end_knob_j",
-     "to": "6 mm",
+     "to": "1 mm",
      "hold": "999 s"
     },
     {

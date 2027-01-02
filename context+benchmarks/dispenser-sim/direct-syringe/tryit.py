@@ -35,7 +35,7 @@ S.append({'title':'Draw and stop','duration':'11 s','camera':WIDE,'props':{**lin
 out=[drv(1.8,1.2,'syringe_j','85 mm'),drv(1.8,1.2,'plunger_j','85 mm')]
 S.append({'title':'Refill','duration':'11 s','camera':cam(6,98,330,'-32 deg','16 deg'),
  'joints':{'carriage_j':{**m,'start':'2 mm'}},
- 'steps':[chg(0,.05,'henna',scale=[1,1,.05]),drv(.4,.5,'clamp_knob_j','4 mm','Swap the syringe'),drv(.4,.5,'end_knob_j','6 mm'),drv(1,.6,'toe_j','90 deg'),*out,
+ 'steps':[chg(0,.05,'henna',scale=[1,1,.05]),drv(.4,.5,'clamp_knob_j','1 mm','Swap the syringe'),drv(.4,.5,'end_knob_j','1 mm'),drv(1,.6,'toe_j','90 deg'),*out,
   chg(3.2,.3,'syringe',opacity=0),chg(3.2,.3,'plunger',opacity=0),chg(3.2,.3,'rubber',opacity=0),chg(3.2,.3,'tip',opacity=0),chg(3.2,.3,'henna',opacity=0),chg(3.2,.3,'henna_tip',opacity=0),chg(3.2,.3,'henna_end',opacity=0),
   drv(3.7,1.8,'carriage_j','40 mm'),drv(3.7,1.8,'screw_j','6840 deg'),chg(4.6,.5,'henna',scale=[1,1,1]),
   *[chg(5.8,.4,n,opacity=1) for n in('syringe','plunger','rubber','tip','henna','henna_tip','henna_end')],
@@ -45,7 +45,7 @@ S.append({'title':'Refill','duration':'11 s','camera':cam(6,98,330,'-32 deg','16
  'expect':['joint of syringe_j under 1 mm','joint of carriage_j over 39 mm']})
 S.append({'title':'Wash','duration':'8 s','camera':cam(6,76,400,'-32 deg','14 deg'),
  'joints':{'carriage_j':{**m,'start':'2 mm'}},
- 'steps':[chg(0,.05,'henna',scale=[1,1,.05]),chg(0,.05,'skin',opacity=0),drv(.4,.5,'clamp_knob_j','4 mm','Take it apart'),drv(.4,.5,'end_knob_j','6 mm'),drv(1,.6,'toe_j','90 deg'),*out,
+ 'steps':[chg(0,.05,'henna',scale=[1,1,.05]),chg(0,.05,'skin',opacity=0),drv(.4,.5,'clamp_knob_j','1 mm','Take it apart'),drv(.4,.5,'end_knob_j','1 mm'),drv(1,.6,'toe_j','90 deg'),*out,
   drv(3.3,1,'tip_j','14 mm'),drv(4.4,1.8,'carriage_j','44 mm'),drv(4.4,1.8,'screw_j','7560 deg'),
   chg(6,.5,'henna',opacity=0),chg(6,.5,'henna_tip',opacity=0),chg(6,.5,'henna_end',opacity=0)],
  'electronics':{'outputs':[mark('Plunger',-14,140,'pull it all the way out by hand and wash it',y=-85),mark('Syringe',-14,70,'rinse between refills, new one for each person',y=-95),

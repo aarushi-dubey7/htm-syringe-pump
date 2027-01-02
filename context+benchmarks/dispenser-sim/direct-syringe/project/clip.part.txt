@@ -1,0 +1,12 @@
+partdown 3
+part "Printed syringe clip" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  color "#d9a441"
+  // why: a separate piece printed lying flat, so its two arms bend along the layers and do not split.
+  sketch plan on xy(68 mm) { outline = circle(r: 9.3 mm) + rect(18 mm, 6.5 mm, center: [0, 23.25 mm]) + rect(8 mm, 15 mm, center: [0, 14 mm]) - circle(r: 6.9 mm) - rect(30 mm, 10 mm, center: [0, -7.3 mm]) }
+  clip = extrude(plan, 10 mm, down: true)
+  s0 = cut(along: [[-5 mm, 27.5 mm, 63 mm], [-5 mm, 17.5 mm, 63 mm]], d: 2.6 mm)
+  s1 = cut(along: [[5 mm, 27.5 mm, 63 mm], [5 mm, 17.5 mm, 63 mm]], d: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
