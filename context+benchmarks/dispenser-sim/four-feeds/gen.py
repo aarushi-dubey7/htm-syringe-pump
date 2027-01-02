@@ -28,7 +28,7 @@ def cut_z(n,x,y,d,z0,z1): return f'sketch {n}_plan on xy({f(z1)}) {{ outline = c
 
 # ---------- shared parts ----------
 # tip: opening at z = 0
-write('tip','Tapered tip','Polypropylene',RED,rev('tip',[(.25,0),(.9,0),(4,27),(4.8,27),(4.8,33),(2.15,33),(2.15,26)])+'\n'+HALF,buy('Tapered plastic dispensing tip, 0.5 mm opening, 32 mm, luer lock'))
+write('tip','Tapered tip','Polypropylene',RED,rev('tip',[(.25,0),(.9,0),(4,27),(4.8,27),(4.8,33),(2.1,33),(2.1,26)])+'\n'+HALF,buy('Tapered plastic dispensing tip, 0.5 mm opening, 32 mm, luer lock'))
 # 10 ml syringe: z = 0 is the inside of the bottom
 def syringe(name,title,idd,od,L,fl,des):
     r,R=idd/2,od/2
@@ -40,7 +40,7 @@ def plunger(name,title,idd,L,disc,stem):
     write(name,title,'Polypropylene',GREY,f'''// z = 0 is the rubber's lower face. The disc ends level with the arm that pushes it.
 {rev('stem',[(0,6),(stem,6),(stem,L+4.5),(disc,L+4.5),(disc,L+6),(0,L+6)])}
 {HALF}''',buy('Comes with the '+title.split(' plunger')[0]))
-def rubber(name,idd): write(name,'Rubber seal of the plunger','Nitrile rubber','#26292c',rev('rubber',[(0,0),(idd/2-.05,0),(idd/2-.05,6),(0,6)])+'\n'+HALF,buy('Comes with the syringe'))
+def rubber(name,idd): write(name,'Rubber seal of the plunger','Nitrile rubber','#26292c',rev('rubber',[(0,0),(idd/2,0),(idd/2,6),(0,6)])+'\n'+HALF,buy('Comes with the syringe'))
 rubber('rubber_big',14.5); rubber('rubber_small',4.8)
 plunger('plunger_big','10 ml syringe plunger',14.5,75,10,2.5)
 plunger('plunger_small','1 ml syringe plunger',4.8,62,6,1.3)
@@ -77,20 +77,20 @@ def tap_body(name,title,left,low):
     if left: b+=f'\nsketch side_half on xz {{ outline = {poly([(-10,0),(-10,4),(-13,4),(-13,2),(-21,2),(-21,0)])} }}\nside_barb = revolve(side_half, axis: x)'
     b+='\nflow = cut(along: [[0, 0, 25 mm], [0, 0, -25 mm]], d: 3 mm)'
     if left: b+='\nside_flow = cut(along: [[-25 mm, 0, 0], [0, 0, 0]], d: 3 mm)'
-    b+='\n'+f'sketch seat_plan on xz {{ outline = circle(d: 16.1 mm) }}\nseat = cut(seat_plan, depth: 12 mm)\nsketch key_plan on xz {{ outline = circle(d: 5 mm) }}\nkey_hole = cut(key_plan, depth: 20 mm)'
+    b+='\n'+f'sketch seat_plan on xz {{ outline = circle(d: 16 mm) }}\nseat = cut(seat_plan, depth: 12 mm)\nsketch key_plan on xz {{ outline = circle(d: 5 mm) }}\nkey_hole = cut(key_plan, depth: 20 mm)'
     b+='\n'+HALF
     write(name,title,'Polypropylene',WHITE,b,buy(title+', medical luer type'))
 tap_body('tap','One-way tap',False,True); tap_body('tap_three_way','Three-way tap',True,False)
 def plug(name,title,tee):
     b='// z points at the viewer here: the plug turns about it, and the bore lies in the cut face.\n'
-    b+=cyl_y('plug',0,0,16,0,12)+'\n'+cyl_y('key',0,0,4.6,11.5,16)+'\n'+box('lever',5.5,28,-4,-.2,-2.5,2.5,1.2)+'\n'+box('lever_foot',5.6,7.4,-1,.5,-2.2,2.2)
+    b+=cyl_y('plug',0,0,16,0,12)+'\n'+cyl_y('key',0,0,4.8,11.5,15)+'\n'+box('lever',-5,28,14.6,18.8,-4.5,4.5,2)+'\nsketch horn_plan on xz(-16 mm) { outline = circle(d: 4.9 mm) }\nhorn_hole = cut(horn_plan, depth: 3.5 mm)'
     b+='\nflow = cut(along: [[0, 0, 12 mm], [0, 0, -12 mm]], d: 3 mm)'
-    if tee: b+='\nside_flow = cut(along: [[0, 0, 0], [7.9 mm, 0, 0]], d: 3 mm)'
+    if tee: b+='\nside_flow = cut(along: [[0, 0, 0], [9 mm, 0, 0]], d: 3 mm)'
     write(name,title,'Polypropylene',BLUE,b,buy('Part of the '+('three-way' if tee else 'one-way')+' tap'),{'turn':((0,0,0),(0,-1,0),(1,0,0))})
 plug('plug','Turning plug',False); plug('plug_tee','Turning plug, T bore',True)
 def slug(name,tee):
     b='flow = tube(along: [[0, 0, 7.7 mm], [0, 0, -7.7 mm]], d: 2.96 mm)'
-    if tee: b+='\nside_flow = tube(along: [[0, 0, 0], [5.4 mm, 0, 0]], d: 2.96 mm)'
+    if tee: b+='\nside_flow = tube(along: [[0, 0, 0], [7.7 mm, 0, 0]], d: 2.96 mm)'
     write(name,'Henna in the tap','Henna paste',HENNA,b+'\n'+HALF,'made by "filled by hand"')
 slug('henna_plug',False); slug('henna_plug_tee',True)
 def henna_rev(name,title,pts): write(name,title,'Henna paste',HENNA,rev('henna',pts)+'\n'+HALF,'made by "filled by hand"')
@@ -180,21 +180,21 @@ chan='[[0, 0, 25 mm], [0, 0, 8 mm], [8 mm, 0, 8 mm], [8 mm, 0, 0]]'
 vb+=f'''
 way_in = cut(along: {chan}, d: 3 mm, bend: 2 mm)
 way_out = cut(along: [[0, 0, 0], [0, 0, -25 mm]], d: 3 mm)
-sketch bore_half on xz {{ outline = {poly([(-6,0),(-6,3.5),(2,3.5),(2,1.55),(5,1.55),(5,3.5),(11,3.5),(11,1.6),(13,1.6),(13,3.5),(16,3.5),(16,1.6),(21,1.6),(21,0)])} }}
+sketch bore_half on xz {{ outline = {poly([(-6,0),(-6,3.5),(2,3.5),(2,1.5),(5,1.5),(5,3.5),(11,3.5),(11,1.6),(13,1.6),(13,3.5),(16,3.5),(16,1.6),(21,1.6),(21,0)])} }}
 // why: the plug on the pin shuts the 3 mm seat, and pulling it further in draws henna back up the tip.
 bore = cut(bore_half, axis: x)
 {HALF}'''
 write('valve','Pull-back valve body','PA12',WHITE,vb,PRINT+'\nor made by machine, material "6061-T6"')
-hv=f'''way_in = tube(along: {chan.replace('25 mm','20.9 mm')}, d: 2.96 mm, bend: 2 mm)
-sketch in_half on xz {{ outline = {poly([(2.01,0),(2.01,1.52),(5.05,1.52),(5.05,3.45),(10.95,3.45),(10.95,0)])} }}
+PS=f"sketch pin_half on xz {{ outline = {poly([(-7,0),(-7,1.5),(12,1.5),(12,0)])} }}\npin_space = cut(pin_half, axis: x)\n{HALF}"
+write('henna_valve_in','Henna before the seat','Henna paste',HENNA,f"""way_in = tube(along: {chan.replace('25 mm','20.9 mm')}, d: 2.96 mm, bend: 2 mm)
+sketch in_half on xz {{ outline = {poly([(5.05,0),(5.05,3.45),(10.95,3.45),(10.95,0)])} }}
 in_room = revolve(in_half, axis: x)
-sketch out_half on xz {{ outline = {poly([(-5.95,0),(-5.95,3.45),(1.95,3.45),(1.95,1.52),(2.1,1.52),(2.1,0)])} }}
+{PS}""",'made by "filled by hand"')
+write('henna_valve_out','Henna after the seat','Henna paste',HENNA,f"""sketch out_half on xz {{ outline = {poly([(-5.95,0),(-5.95,3.45),(1.95,3.45),(1.95,0)])} }}
 out_room = revolve(out_half, axis: x)
 way_out = tube(along: [[0, 0, 0], [0, 0, -8 mm]], d: 2.96 mm)
-sketch pin_half on xz {{ outline = {poly([(-7,0),(-7,1.51),(12,1.51),(12,0)])} }}
-pin_space = cut(pin_half, axis: x)
-{HALF}'''
-write('henna_valve','Henna in the valve','Henna paste',HENNA,hv,'made by "filled by hand"')
+{PS}""",'made by "filled by hand"')
+write('henna_neck_pin','Henna around the thin neck of the pin','Henna paste',HENNA,f"sketch ring_half on xz {{ outline = {poly([(-1,.8),(-1,1.49),(8,1.49),(8,.8)])} }}\nring = revolve(ring_half, axis: x)\n{HALF}",'made by "filled by hand"')
 write('pin','Sliding pin','304 stainless',BLUE,f'''// The pin is drawn in its open place. It slides 3.6 mm to the right: 3 mm shuts the seat, 0.6 mm sucks back.
 sketch pin_half on xz {{ outline = {poly([(-4,0),(-4,1.5),(-1,1.5),(-1,.8),(8,.8),(8,1.5),(32,1.5),(32,0)])} }}
 pin = revolve(pin_half, axis: x)
@@ -204,9 +204,10 @@ slot = cut(slot_plan)''','made by machine',{'slide':((0,0,0),X,(0,0,1))})
 import math as m
 ang=m.radians(90+36.87); cx,cz=3*m.cos(ang),3*m.sin(ang)
 write('crank','Servo crank','PA12',DARK,cyl_y('disc',0,0,16,8,16)+'\n'+cyl_y('stud',cx,cz,4,-3,9),PRINT,{'turn':((0,0,0),Fm,X)})
-write('o_ring','Rubber seal','Nitrile rubber','#26292c',f'sketch ring_half on xz {{ outline = circle(d: 1.9 mm, center: [0, 2.53 mm]) }}\nring = revolve(ring_half, axis: x)\n{HALF}',buy('O-ring, 3 mm inside, 2 mm thick'))
-b.put('valve','valve',(0,0,zc)); b.put('valve_henna','henna_valve',(0,0,zc)); b.put('seal','o_ring',(14.5,0,zc))
+write('o_ring','Rubber seal','Nitrile rubber','#26292c',f'sketch ring_half on xz {{ outline = circle(d: 1.9 mm, center: [0, 2.45 mm]) }}\nring = revolve(ring_half, axis: x)\n{HALF}',buy('O-ring, 3 mm inside, 2 mm thick'))
+b.put('valve','valve',(0,0,zc)); b.put('henna_in','henna_valve_in',(0,0,zc)); b.put('henna_out','henna_valve_out',(0,0,zc)); b.put('seal','o_ring',(14.5,0,zc))
 b.put('pin','pin',(0,0,zc),'prismatic',z=X,x=Z,pf='slide',extra=', limit: 0..3.6 mm, at: 0 mm')
+b.put('henna_neck','henna_neck_pin',None,parent='pin')
 b.fr['f_crank']=((36.8-1.8+1.8-.0,0,zc),Fm,X)
 uses.append('  use b_crank = part("crank.part")')
 b.put('servo','servo',(36.8,16,zc),z=Fm,x=(0,0,1))
@@ -249,7 +250,7 @@ body.append(f'sketch outlet_half on xz {{ outline = {poly([(0,25),(1.5,25),(1.5,
 body.append(f'sketch room_half on xz {{ outline = {poly([(0,82),(8,82),(8,100),(2.6,100),(2.6,101.5),(4.6,101.5),(4.6,104),(2.6,104),(2.6,107),(0,107)])} }}\nroom = cut(room_half, axis: y)')
 body.append('inlet_way = cut(along: [[-25 mm, 0, 90 mm], [-5 mm, 0, 90 mm]], d: 3 mm)')
 n=int((zs1-zs0)/1.0)+1; names=[]
-W=d_+.12; off=2*e_
+W=d_; off=2*e_
 for i in range(n):
     z=zs0+(zs1-zs0)*i/(n-1); a=360*z/(2*RP)
     body.append(f'sketch s{i} on xy({f(z)}) {{ outline = turn(slot(from: {P(-off,0)}, to: {P(off,0)}, width: {f(W)}), {a%360 if False else a:.2f} deg) }}'); names.append(f's{i}')
@@ -260,15 +261,21 @@ rb_=[]; names=[]; n=int((zs1-zs0)/.5)+1
 for i in range(n):
     z=zs0+(zs1-zs0)*i/(n-1); t=2*math.pi*z/RP
     rb_.append(f'sketch r{i} on xy({f(z)}) {{ outline = circle(d: {f(d_)}, center: {P(e_*math.cos(t),e_*math.sin(t))}) }}'); names.append(f'r{i}')
-rb_.append(f'rotor = loft([{", ".join(names)}])'); rb_.append(cyl_z('stem',0,0,3.4,82,96)); rb_.append(cyl_z('collar',0,0,7.4,82,83.5))
+rb_.append(f'rotor = loft([{", ".join(names)}])'); rb_.append(cyl_z('head',0,0,7.4,82,87.5)); rb_.append(cut_z('socket',0,0,5.2,83.4,88))
 write('rotor','Twisting rotor','304 stainless','#b4bcc2','\n'.join(rb_),'made by machine')
-write('orbit_ring','Ring that lets the rotor wobble','PA12','#e8c24a',f'{cyl_z("ring",e_,0,6,92,95)}\n{cut_z("hole_",e_,0,3.5,91,96)}',PRINT,{'rotor_axis':((e_,0,0),Z,X)})
-write('drive_cup','Drive shaft with cup','304 stainless',GREY,cyl_z('cup',0,0,11.4,90.5,99)+'\n'+cut_z('cup_bore',0,0,9.2,90,97)+'\n'+cyl_z('shaft',0,0,5,98.5,112),'made by turn')
+write('link','Link with a universal joint at each end','304 stainless','#e0b93c',f"""// It carries the turning from the centred motor shaft to the rotor, whose middle wobbles in a 3 mm circle.
+// rough: the cross pins of the two joints are left out.
+rod = tube(along: [{P(0,0,95)}, {P(e_,0,86)}], d: 2.4 mm)
+sketch top_half on xz {{ outline = path([0, 92.5 mm], arc([0, 97.5 mm], through: [2.5 mm, 95 mm])) }}
+top_ball = revolve(top_half, axis: y)
+sketch low_half on xz {{ outline = path([{f(e_)}, 83.5 mm], arc([{f(e_)}, 88.5 mm], through: [{f(e_+2.5)}, 86 mm])) }}
+low_ball = revolve(low_half, axis: y, at: {f(e_)})""",buy('Small double universal joint'),{'rotor_axis':((e_,0,0),Z,X)})
+write('drive_cup','Drive shaft','304 stainless',GREY,cyl_z('cup',0,0,8,92.5,99.5)+'\n'+cut_z('cup_bore',0,0,5.2,92,97.6)+'\n'+cyl_z('shaft',0,0,5,99,112),'made by turn')
 e.put('pump','pump_body',(0,0,0))
-e.put('orbit','orbit_ring',(0,0,0),'revolute',extra=', at: -90 deg')
+e.put('orbit','link',(0,0,0),'revolute',extra=', at: -90 deg')
 e.put('rotor','rotor',None,'revolute',parent='orbit',pframe='rotor_axis',extra=', follows: e_orbit_j, ratio: -2, at: 180 deg')
 e.put('cup','drive_cup',(0,0,0),'revolute',extra=', follows: e_orbit_j, ratio: -1, at: 90 deg')
-write('shaft_seal','Shaft seal','Nitrile rubber','#26292c',rev('ring',[(2.55,101.7),(4.55,101.7),(4.55,103.8),(2.55,103.8)])+'\n'+HALF,buy('Rubber shaft seal, 5 mm'))
+write('shaft_seal','Shaft seal','Nitrile rubber','#26292c',rev('ring',[(2.5,101.7),(4.55,101.7),(4.55,103.8),(2.5,103.8)])+'\n'+HALF,buy('Rubber shaft seal, 5 mm'))
 e.put('shaft_seal','shaft_seal',(0,0,0))
 e.put('motor','motor_17_down',(0,0,120),z=(0,0,-1),x=X)
 ex=-58
